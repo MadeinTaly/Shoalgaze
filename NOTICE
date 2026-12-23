@@ -2,15 +2,21 @@ Shoalgaze
 Copyright (c) 2026 MadeinTaly
 https://github.com/MadeinTaly/Shoalgaze
 
-Licensed under the Creative Commons Attribution 4.0 International License (CC BY 4.0).
-You may share and adapt this work, also commercially, as long as you credit the author.
-Please keep this credit, visible to the people who use your work:
+This program is free software: you can redistribute it and/or modify it under the terms of the
+GNU Affero General Public License, version 3, as published by the Free Software Foundation.
+It is distributed WITHOUT ANY WARRANTY. See the LICENSE file for details.
 
-    Based on Shoalgaze by MadeinTaly (https://github.com/MadeinTaly/Shoalgaze), CC BY 4.0
+Additional terms under section 7 of the GNU AGPL version 3:
 
-and say whether you changed it.
+1. Section 7(b): modified and unmodified versions must preserve this author attribution, both in the
+   source and in the legal notices shown by the user interface:
 
-Third-party material is NOT covered by this license and keeps its own:
+       Shoalgaze by MadeinTaly - https://github.com/MadeinTaly/Shoalgaze
+
+2. Additional permission: you may link or combine this program with the Rockchip RKNN runtime
+   (librknnrt) and convey the result, without the runtime itself being covered by the GNU AGPL.
+
+Third-party material is not covered by the copyright above and keeps its own license:
 
 - VitTrack model (app/src/main/assets/vit.rknn, converted to RKNN), from OpenCV Zoo: Apache License 2.0
   https://github.com/opencv/opencv_zoo/tree/main/models/object_tracking_vittrack

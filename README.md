@@ -2,7 +2,7 @@
 
 # Shoalgaze
 
-**Created by [MadeinTaly](https://github.com/MadeinTaly)** · Copyright © 2026 MadeinTaly · [CC BY 4.0](LICENSE)
+**Created by [MadeinTaly](https://github.com/MadeinTaly)** · Copyright © 2026 MadeinTaly · [AGPL-3.0](LICENSE)
 
 Point a USB PTZ camera at your aquariums and watch your fish from any browser. Shoalgaze turns an
 Android device with a USB host port into a camera server that finds the tanks in the room, follows
@@ -41,8 +41,8 @@ The first run downloads and patches libusb, libuvc and the Rockchip runtime. The
 
 ## The fish detector is not included
 
-The roll call works best with a fish detection network, which is not distributed here because of its
-license. Without it the app relies on movement alone. To use your own, convert a single-class YOLO11
+The roll call works best with a fish detection network, which is not distributed here because its
+weights have no clear license. Without it the app relies on movement alone. To use your own, convert a single-class YOLO11
 detector (320 × 320, int8) with RKNN Toolkit 2.3.2 and save it as `app/src/main/assets/fish.rknn`
 before building.
 
@@ -60,10 +60,16 @@ The proxy must always overwrite that header, and port 8080 must never be exposed
 
 ## License and credit
 
-Copyright © 2026 **MadeinTaly**. Released under
-[Creative Commons Attribution 4.0 International](LICENSE): use it, change it and sell what you build
-with it, as long as you credit the author. Keep this line where your users can see it:
+Copyright © 2026 **MadeinTaly**. Free software under the
+[GNU Affero General Public License, version 3](LICENSE).
 
-> Based on [Shoalgaze](https://github.com/MadeinTaly/Shoalgaze) by [MadeinTaly](https://github.com/MadeinTaly), CC BY 4.0
+- You may use, change and sell it.
+- If you distribute it, or let people use a modified version over a network, you must give them the
+  complete source code under the same license.
+- As an additional term (section 7(b)), you must keep the author credit in the page and in this
+  repository:
 
-If you changed something, say so. Third-party parts keep their own licenses, listed in [NOTICE](NOTICE).
+> Shoalgaze by [MadeinTaly](https://github.com/MadeinTaly) · https://github.com/MadeinTaly/Shoalgaze
+
+If you changed something, say so. The additional terms and the licenses of third-party parts are in
+[NOTICE](NOTICE).
