@@ -5,6 +5,7 @@ import android.hardware.usb.UsbDevice
 import android.hardware.usb.UsbDeviceConnection
 import android.hardware.usb.UsbManager
 import android.os.ParcelFileDescriptor
+import android.os.SystemClock
 import android.util.Log
 import org.json.JSONArray
 import org.json.JSONObject
@@ -130,10 +131,17 @@ object UvcNative : PtzPort {
         rootPfd = null
     }
 
+    /** Da quando e' in corso uno stop, 0 = nessuno: libuvc aspetta senza limite i trasferimenti USB. */
+    @Volatile var stoppingSince = 0L; private set
+    private fun halt(stop: () -> Unit) {
+        stoppingSince = SystemClock.elapsedRealtime()
+        try { stop() } finally { stoppingSince = 0L }
+    }
+
     @Synchronized
     fun start(w: Int, h: Int, fps: Int): Boolean {
         if (!opened) return false
-        if (streaming) nativeStop()
+        if (streaming) halt { nativeStop() }
         val r = nativeStart(w, h, fps)
         streaming = (r == 0); failed = !streaming
         if (streaming) {
@@ -152,7 +160,7 @@ object UvcNative : PtzPort {
     fun resetCamera(): Boolean {
         val ctx = appCtx ?: return false
         if (streaming) failed = true     // se la camera non si riapre subito, il watchdog deve sapere che lo stream era voluto
-        try { nativeClose() } catch (_: Throwable) {}
+        try { halt { nativeClose() } } catch (_: Throwable) {}
         opened = false; streaming = false
         CamPose.onRel(0, 0); CamPose.onZoomRel(0)   // a camera chiusa niente si muove piu'
         releaseFd()
@@ -191,7 +199,7 @@ object UvcNative : PtzPort {
     fun retry(reset: Boolean) { if (opened && failed && !restart() && reset) resetCamera() }
 
     @Synchronized
-    fun stop() { failed = false; if (streaming) { nativeStop(); streaming = false } }
+    fun stop() { failed = false; if (streaming) { halt { nativeStop() }; streaming = false } }
 
     @Synchronized
     override fun setPanTilt(pan: Int, tilt: Int): Boolean = (opened && nativeSetPanTilt(pan, tilt) == 0).also { if (it) CamPose.onAbs(pan, tilt) }

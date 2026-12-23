@@ -28,6 +28,7 @@ class StreamingService : Service() {
         private const val SOCKET_READ_TIMEOUT_MS = 10_000
         private const val CH_ID = "hwstream"
         private const val NOTIF_ID = 1
+        private const val STOP_HANG_MS = 8_000L   // uno stop normale dura meno di 2 s, i trasferimenti USB scadono dopo 5
         private const val HANG_MS = 45_000L   // un giro normale, reset USB compreso, sta sotto i 20 s
 
         fun start(ctx: Context) {
@@ -110,8 +111,10 @@ class StreamingService : Service() {
         // non si sblocca. Si chiude il processo, START_STICKY lo rialza in pochi secondi con la camera.
         Thread {
             while (watchdogRunning) {
-                try { Thread.sleep(5000) } catch (_: InterruptedException) { break }
-                if (SystemClock.elapsedRealtime() - beat > HANG_MS) { Log.e(TAG, "camera bloccata: riavvio il processo"); Process.killProcess(Process.myPid()) }
+                try { Thread.sleep(1000) } catch (_: InterruptedException) { break }
+                val now = SystemClock.elapsedRealtime(); val stop = UvcNative.stoppingSince
+                val why = if (stop > 0 && now - stop > STOP_HANG_MS) "stop del video appeso" else if (now - beat > HANG_MS) "camera bloccata" else continue
+                Log.e(TAG, "$why: riavvio il processo"); Process.killProcess(Process.myPid())
             }
         }.apply { name = "guardiano"; isDaemon = true; start() }
     }
