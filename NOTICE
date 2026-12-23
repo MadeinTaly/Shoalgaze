@@ -1,0 +1,24 @@
+Shoalgaze
+Copyright (c) 2026 MadeinTaly
+https://github.com/MadeinTaly/Shoalgaze
+
+Licensed under the Creative Commons Attribution 4.0 International License (CC BY 4.0).
+You may share and adapt this work, also commercially, as long as you credit the author.
+Please keep this credit, visible to the people who use your work:
+
+    Based on Shoalgaze by MadeinTaly (https://github.com/MadeinTaly/Shoalgaze), CC BY 4.0
+
+and say whether you changed it.
+
+Third-party material is NOT covered by this license and keeps its own:
+
+- VitTrack model (app/src/main/assets/vit.rknn, converted to RKNN), from OpenCV Zoo: Apache License 2.0
+  https://github.com/opencv/opencv_zoo/tree/main/models/object_tracking_vittrack
+- Caprasimo and Alegreya Sans fonts: SIL Open Font License 1.1 (app/src/main/assets/fonts-OFL.txt)
+- Gradle wrapper: Apache License 2.0
+
+Downloaded by setup-native.sh, not included here:
+
+- libusb: LGPL 2.1 or later, https://github.com/libusb/libusb
+- libuvc: BSD 3-Clause, https://github.com/libuvc/libuvc
+- Rockchip RKNN runtime: see https://github.com/airockchip/rknn-toolkit2

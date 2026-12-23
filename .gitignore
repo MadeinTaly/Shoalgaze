@@ -1,0 +1,38 @@
+# Android / Gradle build
+app/build/
+build/
+.gradle/
+*.apk
+*.ap_
+*.dex
+local.properties
+!local.properties.example
+
+# Android SDK (scaricato localmente, enorme)
+android-sdk/
+
+# Build nativo (CMake/ninja)
+app/.cxx/
+
+# Sorgenti libusb/libuvc clonati (third-party, ricreabili via git clone — vedi skill)
+libusb/
+libuvc/
+rknn/
+app/src/main/jniLibs/
+
+# Toolchain / binari Rockchip (grandi, ricreabili)
+tools/
+
+# Immagini firmware / boot (enormi)
+*.img
+*.bin
+*.raw
+
+# Artefatti temporanei di sessione
+*.log
+
+# IDE / OS
+.idea/
+*.iml
+.DS_Store
+Thumbs.db

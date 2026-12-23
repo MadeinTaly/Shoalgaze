@@ -1,0 +1,1408 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Shoalgaze</title>
+<meta name="theme-color" content="#0A1230">
+<meta name="mobile-web-app-capable" content="yes">
+<!-- senza cookie il proxy risponde col login e Chrome non propone l'installazione -->
+<link rel="manifest" href="/manifest.json" crossorigin="use-credentials">
+<link rel="apple-touch-icon" href="/icon-192.png">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 512 512%22%3E%3Cdefs%3E%3ClinearGradient id=%22na%22 x1=%220%22 y1=%220%22 x2=%220%22 y2=%221%22%3E%3Cstop stop-color=%22%231A2966%22/%3E%3Cstop offset=%221%22 stop-color=%22%230A1230%22/%3E%3C/linearGradient%3E%3ClinearGradient id=%22ia%22 gradientUnits=%22userSpaceOnUse%22 x1=%22256%22 y1=%2270%22 x2=%22256%22 y2=%22442%22%3E%3Cstop stop-color=%22%23F3ECDD%22/%3E%3Cstop offset=%22.55%22 stop-color=%22%23F3ECDD%22/%3E%3Cstop offset=%221%22 stop-color=%22%23A9B6F2%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width=%22512%22 height=%22512%22 rx=%22112%22 fill=%22url(%23na)%22/%3E%3Cg transform=%22translate(256 256) scale(1.0) translate(-256 -256)%22%3E%3Cpath fill=%22%23F3ECDD%22 d=%22M416.8 117.0L411.5 115.4L404.8 109.9L396.5 101.1L385.5 89.9L372.6 79.4L356.9 70.4L344.7 65.6L333.4 61.6L322.3 57.7L311.7 53.4L300.5 49.6L289.3 46.4L277.2 43.7L264.4 41.7L250.9 40.8L237.8 41.1L225.1 42.2L212.6 44.2L200.3 46.9L188.0 50.5L175.2 55.3L162.8 61.2L149.1 69.9L136.9 80.0L126.1 91.5L117.2 103.4L109.5 116.3L102.8 131.2L98.0 148.3L96.3 169.6L99.2 190.1L104.8 206.9L112.1 221.7L120.5 234.9L129.5 246.3L139.8 257.2L152.3 267.8L165.6 276.6L177.5 283.0L188.5 288.2L198.8 292.7L208.3 296.6L217.1 300.1L225.0 303.4L232.2 306.7L243.0 311.5L253.4 315.7L263.0 319.4L271.9 322.8L279.8 325.9L286.8 328.8L292.5 331.5L295.9 333.2L298.6 335.2L302.2 338.3L305.8 342.1L308.5 345.2L310.5 347.9L311.7 349.6L312.1 348.6L312.7 347.0L312.8 349.0L312.0 352.4L310.3 356.9L308.1 361.3L306.0 364.7L303.6 367.9L301.1 370.5L296.1 374.0L290.8 377.2L284.5 380.3L277.9 383.0L271.1 385.4L264.3 387.2L257.6 388.6L251.4 389.4L244.6 389.6L237.1 389.3L229.0 388.4L221.1 387.2L212.9 385.5L205.4 382.6L198.6 378.8L193.2 374.5L192.7 372.2L192.0 368.4L191.6 363.5L189.9 355.2L186.7 343.7L180.8 329.0L151.7 384.1L95.2 395.0L100.5 396.6L107.2 402.1L115.5 410.9L126.5 422.1L139.4 432.6L155.1 441.6L167.3 446.4L178.6 450.4L189.7 454.3L200.3 458.6L211.5 462.4L222.7 465.6L234.8 468.3L247.6 470.3L261.1 471.2L274.2 470.9L286.9 469.8L299.4 467.8L311.7 465.1L324.0 461.5L336.8 456.7L349.2 450.8L362.9 442.1L375.1 432.0L385.9 420.5L394.8 408.6L402.5 395.7L409.2 380.8L414.0 363.7L415.7 342.4L412.8 321.9L407.2 305.1L399.9 290.3L391.5 277.1L382.5 265.7L372.2 254.8L359.7 244.2L346.4 235.4L334.5 229.0L323.5 223.8L313.2 219.3L303.7 215.4L294.9 211.9L287.0 208.6L279.8 205.3L269.0 200.5L258.6 196.3L249.0 192.6L240.1 189.2L232.2 186.1L225.2 183.2L219.5 180.5L216.1 178.8L213.4 176.8L209.8 173.7L206.2 169.9L203.5 166.8L201.5 164.1L200.3 162.4L199.9 163.4L199.3 165.0L199.2 163.0L200.0 159.6L201.7 155.1L203.9 150.7L206.0 147.3L208.4 144.1L210.9 141.5L215.9 138.0L221.2 134.8L227.5 131.7L234.1 129.0L240.9 126.6L247.7 124.8L254.4 123.4L260.6 122.6L267.4 122.4L274.9 122.7L283.0 123.6L290.9 124.8L299.1 126.5L306.6 129.4L313.4 133.2L318.8 137.5L319.3 139.8L320.0 143.6L320.4 148.5L322.1 156.8L325.3 168.3L331.2 183.0L360.3 127.9Z%22/%3E%3Cpath fill=%22%23E8432F%22 stroke=%22%230A1230%22 stroke-width=%2220%22 stroke-linejoin=%22round%22 paint-order=%22stroke%22 d=%22M324.4 286.4C313.9 250.5 287.5 226.0 261.0 221.4C238.8 217.6 222.0 228.2 213.1 230.5C207.7 218.4 207.6 202.1 205.1 193.0C197.3 212.8 180.3 239.9 160.2 251.3C177.8 255.2 193.7 247.2 207.4 243.8C212.4 251.9 217.8 271.3 234.6 283.2C257.6 300.2 292.3 300.4 324.4 286.4Z%22/%3E%3C/g%3E%3C/svg%3E">
+<style>
+  @font-face{ font-family:Caprasimo; src:url(/caprasimo.woff2) format("woff2"); font-display:swap; }
+  @font-face{ font-family:"Alegreya Sans"; font-weight:500; src:url(/alegreya-sans.woff2) format("woff2"); font-display:swap; }
+  @font-face{ font-family:"Alegreya Sans"; font-weight:700; src:url(/alegreya-sans-bold.woff2) format("woff2"); font-display:swap; }
+  /* Il rosso (--live) vale una cosa sola: il pesce seguito o cercato. --stop e' lo stesso colore per fermare. */
+  :root{
+    color-scheme: dark;
+    --bg:#0A1230; --bg2:#121d4d; --bg3:#1A2966; --bg2a:#121d4dcc;
+    --line:#26357c; --line2:#3a4c9e; --fg:#F3ECDD; --fg2:#cfd6f8; --mut:#a9b6f2;
+    --accent:#F3ECDD; --on-accent:#0A1230; --live:#E8432F; --stop:#E8432F; --del:#ff9a88;
+    --frost:rgba(10,18,48,.86); --scrim:#0a1230c0; --sig:#a9b6f2; --black:#000;
+    --title:Caprasimo,Georgia,serif; --body:"Alegreya Sans",system-ui,sans-serif;
+  }
+  /* giorno a sinistra, notte a destra; i browser senza light-dark() restano di notte */
+  @supports (color:light-dark(red,red)){
+    :root{
+      color-scheme: light dark;
+      --bg:light-dark(#F1F3FD,#0A1230); --bg2:light-dark(#E0E6FB,#121d4d); --bg3:light-dark(#CDD6F8,#1A2966); --bg2a:light-dark(#E0E6FBcc,#121d4dcc);
+      --line:light-dark(#BCC7F0,#26357c); --line2:light-dark(#B4C0F0,#3a4c9e); --fg:light-dark(#0A1230,#F3ECDD); --fg2:light-dark(#26346F,#cfd6f8); --mut:light-dark(#3F4D94,#a9b6f2);
+      --accent:light-dark(#1A2966,#F3ECDD); --on-accent:light-dark(#F3ECDD,#0A1230); --live:light-dark(#CC331F,#E8432F); --stop:light-dark(#C22F1C,#E8432F); --del:light-dark(#A8281A,#ff9a88);
+      --frost:light-dark(rgba(241,243,253,.92),rgba(10,18,48,.86)); --sig:light-dark(#34458F,#a9b6f2);
+    }
+  }
+  /* sopra il video sempre di notte */
+  #stage, #fab{ color-scheme:dark; color:var(--fg); }
+  *{ box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  html,body{ margin:0; height:100%; }
+  body{
+    font:500 16px var(--body); background:var(--bg); color:var(--fg);
+    overflow:hidden; touch-action:none; user-select:none; -webkit-user-select:none;
+  }
+  :focus-visible{ outline:2px solid var(--fg); outline-offset:2px; }
+  #app{ display:flex; flex-direction:column; height:100vh; height:100dvh; }
+
+  header{
+    display:flex; align-items:center; gap:8px; padding:9px 12px;
+    background:linear-gradient(var(--bg3),var(--bg)); flex:0 0 auto;
+  }
+  header h1{ margin:0; font:400 25px/1 var(--title); display:flex; align-items:center; gap:9px; }
+  header h1 svg{ width:32px; height:38px; fill:var(--fg); }
+  svg .me{ fill:var(--live); }
+  header .sp{ flex:1; }
+  @media (max-width:390px){ header h1{ font-size:20px; } header h1 svg{ width:27px; } }
+  .iconbtn{
+    min-width:40px; height:40px; padding:0 8px; border:0; border-radius:20px;
+    background:var(--bg3); color:var(--fg); font-size:17px; display:grid; place-items:center; cursor:pointer; transition:transform .08s;
+  }
+  .iconbtn:hover{ background:var(--line2); }
+  .iconbtn:active{ transform:scale(.96);box-shadow:0 0 0 var(--line); }
+  .iconbtn.on{ background:var(--accent); color:var(--on-accent); }
+  .btn.on{ background:var(--accent); color:var(--on-accent); }
+
+  #stage{ position:relative; flex:1 1 auto; background:var(--black); min-height:0; overflow:hidden; }
+  #video{ width:100%; height:100%; object-fit:contain; display:block; background:var(--black); }
+  #vcanvas{ position:absolute; inset:0; width:100%; height:100%; object-fit:contain; background:var(--black); z-index:1; }
+  #stat{ position:absolute; top:8px; left:8px; font-size:13px; color:var(--fg);
+         background:var(--scrim); padding:3px 11px; border-radius:12px;
+         pointer-events:none; z-index:2; }
+  #novid{ position:absolute; inset:0; display:grid; place-items:center; padding:0 16px; text-align:center;
+          font:400 21px/1.3 var(--title); color:var(--fg); pointer-events:none; }
+  #chips{ position:absolute; top:8px; right:8px; z-index:2; display:flex; gap:8px; }
+  .chip{ min-width:44px; height:36px; padding:0 10px; display:grid; place-items:center;
+         border:0; border-radius:18px; background:var(--scrim); color:var(--fg);
+         font:700 14px var(--body); cursor:pointer; backdrop-filter:blur(4px); }
+  .chip.on{ background:var(--fg); color:var(--bg); }
+  #tmode{ display:none; }
+  #fs svg{ display:block; }
+  #tbox{ position:absolute; z-index:2; pointer-events:none; display:none; opacity:0;
+          transition:left .12s linear, top .12s linear, width .12s linear, height .12s linear, opacity .4s; }
+  #tbox.fresh{ opacity:1; }
+  /* mandorla attorno al pesce: sborda dal riquadro, che resta la misura vera */
+  #tbox::before{ content:""; position:absolute; inset:-14% -22%; background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M1 50C24 -14 76 -14 99 50C76 114 24 114 1 50Z' fill='none' stroke='%23E8432F' stroke-width='3' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") center/100% 100% no-repeat; }
+  #tbox.search::before{ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M1 50C24 -14 76 -14 99 50C76 114 24 114 1 50Z' fill='none' stroke='%23E8432F' stroke-width='3' stroke-dasharray='7 6' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E"); }
+  #tbox span{ position:absolute; left:50%; transform:translateX(-50%); bottom:114%; margin-bottom:4px; white-space:nowrap; padding:2px 10px;
+          background:var(--scrim); color:var(--fg); font-size:14px; border-radius:12px; }
+  #toast{ position:absolute; left:50%; bottom:12px; transform:translateX(-50%);
+          background:var(--fg); color:var(--bg); padding:8px 18px; border-radius:20px; font-size:16px; font-weight:700; opacity:0; transition:opacity .2s; pointer-events:none; z-index:3; }
+  #toast.show{ opacity:1; }
+  #pick{ position:absolute; left:50%; bottom:12px; transform:translateX(-50%); width:max-content; max-width:calc(100% - 16px); z-index:4;
+         display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:8px; font-size:16px;
+         background:var(--frost); color:var(--fg); padding:9px 14px; border-radius:22px; }
+  #pick .chip{ background:var(--bg3); }
+  #pick[hidden], #pick [hidden]{ display:none; }
+
+  #panel{ flex:0 0 auto; background:var(--bg);
+          padding:12px 16px calc(12px + env(safe-area-inset-bottom)); }
+  #drive{ display:flex; flex-direction:column; align-items:stretch; gap:14px; }
+  #settings{ display:none; }
+  #presets{ display:none; }
+  body.setmode #drive{ display:none; }
+  body.setmode #settings{ display:block; }
+  body.premode #drive, body.premode #settings{ display:none; }
+  body.setmode #stage, body.premode #stage{ flex:0 0 26vh; flex:0 0 26dvh; }
+  body.setmode #panel, body.premode #panel{ flex:1 1 auto; min-height:0; overflow-y:auto;
+                       -webkit-overflow-scrolling:touch; touch-action:pan-y; }
+  body.setmode #imgctrls{ max-height:none; overflow:visible; }
+  body.premode #presets{ display:block; }
+  #telemetry{ display:none; }
+  .driverow{ display:flex; align-items:center; justify-content:center; gap:18px; }
+  #drow{ display:flex; flex-direction:column; gap:11px; }
+  #drow .midcol{ flex-direction:row; justify-content:center; }
+
+  /* Stick: un banco in cerchio, i pesci si girano dove spingi */
+  .stick{ position:relative; align-self:center; width:176px; height:176px; border-radius:50%; background:var(--bg2);
+    touch-action:none; flex:0 0 auto; }
+  .stick svg, .lever svg{ position:absolute; inset:0; width:100%; height:100%; pointer-events:none; }
+  .shoal path{ fill:var(--mut); opacity:.55; transition:transform .25s, opacity .2s, fill .2s; }
+  .shoal path.go{ fill:var(--fg); opacity:1; }
+  .knob{ position:absolute; left:50%; top:50%; width:60px; height:60px; margin:-30px 0 0 -30px; border-radius:50%;
+    background:var(--fg); transition:transform .04s linear; }
+
+  /* Leva zoom */
+  .zoombox{ display:flex; flex-direction:column; align-items:center; gap:6px; flex:0 0 auto; }
+  .lever{ position:relative; width:64px; height:176px; border-radius:32px; background:var(--bg2); touch-action:none; }
+  .lhandle{ position:absolute; left:50%; top:50%; width:48px; height:48px; margin:-24px 0 0 -24px; border-radius:50%;
+    background:var(--fg); transition:transform .04s linear; }
+  .zlabel{ font-size:14px; color:var(--mut); font-variant-numeric:tabular-nums; }
+
+  .midcol{ display:flex; flex-direction:column; gap:8px; flex:0 0 auto; }
+  .mbtn{ min-width:84px; padding:11px 18px; border:0; border-radius:22px;
+    background:var(--bg3); color:var(--fg); font:700 16px var(--body); cursor:pointer;
+    display:flex; align-items:center; justify-content:center; gap:6px; transition:transform .08s; }
+  .mbtn:active{ transform:scale(.96);box-shadow:0 0 0 var(--line); }
+
+  #settings h2, #presets h2{ font:400 24px/1.15 var(--title); margin:22px 0 10px; }
+  #settings section:first-child h2{ margin-top:4px; }
+
+  .plist{ display:flex; flex-direction:column; gap:8px; margin-top:10px; color:var(--mut); }
+  .pitem{ display:flex; align-items:center; gap:8px; padding:10px 12px; border-radius:16px;
+          background:var(--bg2); }
+  #presets .btn, #presets select{ min-height:44px; max-width:100%; }
+  #presets .btn[aria-disabled=true]{ opacity:.5; }
+  #presets p{ margin:12px 0; }
+  .pmain{ display:flex; gap:8px; }
+  .pmain .btn.p{ flex:1 1 auto; }
+  .pwork{ position:sticky; top:0; z-index:2; display:grid; grid-template-columns:auto minmax(0,1fr) auto; gap:8px 14px;
+          align-items:center; margin:12px 0; padding:12px 14px; border-radius:20px;
+          background:var(--bg3); font-size:16px; line-height:1.4; overflow-wrap:anywhere; }
+  .pwork[hidden], .tbody[hidden]{ display:none; }
+  .pwork small{ display:block; color:var(--fg2); font-size:14px; }
+  /* l'avanzamento si vede nella S che si riempie; la barra resta per chi usa un lettore di schermo */
+  .pwork progress{ position:absolute; width:1px; height:1px; opacity:0; }
+  #p-shoal{ width:88px; height:104px; }
+  #p-shoal path{ fill:var(--line2); transition:fill .4s; }
+  #p-shoal path.ok{ fill:var(--fg); } #p-shoal path.me{ fill:var(--live); }
+  .tanks{ display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr)); gap:10px; align-items:start; }
+  .tank{ min-width:0; border-radius:20px; background:var(--bg2); overflow:hidden; }
+  .tank.sel{ background:var(--bg3); }
+  .tank button{ font-family:var(--body); color:var(--fg); cursor:pointer; }
+  .thead{ display:flex; }
+  .tgo, .ffind{ position:relative; min-width:0; padding:0; background:var(--bg3); }
+  .tgo{ flex:0 0 clamp(112px,38%,168px); aspect-ratio:16/9; border:0; }
+  .tgo::before, .ffind::before{ content:"Nessuna foto"; position:absolute; inset:0 4px 24px; display:grid; place-items:center;
+          color:var(--mut); font-size:13px; }
+  .tgo img, .ffind img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+  .tgo span, .ffind span{ position:absolute; left:0; right:0; bottom:0; padding:4px 2px; background:var(--frost);
+          font-size:14px; font-weight:700; text-align:center; }
+  .tgo span{ color:var(--sig); }
+  .tgo:hover span{ background:var(--fg); color:var(--bg); }
+  .thead h3{ flex:1 1 0; min-width:0; display:flex; margin:0; }
+  .ttog{ flex:1 1 auto; min-width:0; min-height:64px; display:flex; align-items:center; gap:10px; padding:8px 14px 8px 12px;
+         border:0; background:none; text-align:left; }
+  .ttog > span{ flex:1 1 0; min-width:0; display:grid; gap:5px; font-size:14px; font-weight:500; }
+  .ttog b{ font:400 21px/1.1 var(--title); }
+  .trow{ display:flex; flex-wrap:wrap; gap:3px; } .trow:empty{ display:none; }
+  .trow svg{ width:19px; height:10px; fill:var(--fg); stroke:var(--fg); stroke-width:0; overflow:visible; }
+  .trow .miss{ fill:none; stroke:var(--del); stroke-width:6; } .trow .hunt{ fill:var(--live); }
+  .ttog b, .fname span{ display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; overflow:hidden; overflow-wrap:anywhere; }
+  .ttog .tsum{ color:var(--fg2); }
+  .ttog i{ flex:0 0 auto; width:10px; height:10px; margin-top:-5px; border:solid var(--sig); border-width:0 3px 3px 0;
+           transform:rotate(45deg); transition:transform .15s; }
+  .ttog[aria-expanded=true] i{ margin-top:5px; transform:rotate(-135deg); }
+  .ttog:hover b, .fname:hover{ color:var(--sig); }
+  .tbody{ padding:10px; border-top:1px solid var(--line); }
+  #presets .tbody p{ margin:0 0 10px; }
+  .fishes{ display:grid; grid-template-columns:repeat(auto-fill,minmax(82px,1fr)); gap:8px; }
+  .fish{ min-width:0; }
+  /* al telefono i pesci scorrono di lato: la scheda resta bassa e l'ultimo, tagliato, fa capire che ce n'e' altri */
+  @media (max-width:820px){
+    .fishes{ display:flex; margin:0 -10px; padding:0 10px 4px; overflow-x:auto; overscroll-behavior-x:contain;
+             scroll-snap-type:x proximity; scroll-padding:0 10px; touch-action:pan-x pan-y; -webkit-overflow-scrolling:touch; }
+    .fish{ flex:0 0 104px; scroll-snap-align:start; }
+  }
+  .ffind{ display:block; width:100%; aspect-ratio:1; border:2px solid transparent; border-radius:16px; overflow:hidden; }
+  .ffind:hover{ border-color:var(--sig); }
+  .fish.miss .ffind{ border-color:var(--del); } .fish.miss .ffind span{ color:var(--del); }
+  .fish.hunt .ffind{ border-color:var(--live); } .fish.hunt .ffind span{ background:var(--live); color:var(--bg); }
+  .fname{ width:100%; min-height:44px; display:flex; align-items:center; justify-content:center; gap:4px; padding:4px 0;
+          border:0; background:none; font-size:15px; line-height:1.2; }
+  .fdel{ width:100%; min-height:44px; border:0; background:none; font-size:14px; }
+  .tank .fdel{ color:var(--mut); }
+  .fname i{ flex:0 0 auto; color:var(--sig); font-style:normal; }
+  .tacts{ display:flex; flex-wrap:wrap; gap:6px; margin:10px 0 3px; }
+  .tacts .btn{ flex:1 1 auto; padding:9px 12px; font-size:15px; }
+  #presets .tacts .del{ color:var(--del); }
+  #p-more{ margin-top:14px; }
+  #p-more summary{ min-height:44px; padding:12px 0; color:var(--fg2); font-size:16px; font-weight:700; cursor:pointer; }
+  .row{ display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
+  select,.btn{ padding:10px 17px; border-radius:22px; border:0; background:var(--bg3);
+    color:var(--fg); font-family:var(--body); font-size:16px; }
+  .tank.sel .btn{ background:var(--line2); }
+  .btn{ font-weight:700; cursor:pointer; transition:transform .08s; }
+  .btn:hover{ background:var(--line2); }
+  .btn:active{ transform:scale(.96);box-shadow:0 0 0 var(--line); }
+  .btn.p, .btn.on, .btn.p:hover{ background:var(--accent); color:var(--on-accent); }
+  .btn.stop, .btn.stop:hover{ background:var(--stop); color:var(--on-accent); }
+  #s-rec.recording{ background:var(--stop) !important; animation:blink-rec 1s infinite; }
+  @keyframes blink-rec{ 0%,49%{ opacity:1; } 50%,100%{ opacity:.5; } }
+  #imgctrls{ max-height:34vh; max-height:34dvh; overflow:auto; }
+  .sg{ display:grid; grid-template-columns:120px 1fr 40px; gap:10px; align-items:center; margin:7px 0; }
+  .sg label{ font-size:16px; color:var(--fg2); }
+  .sg input[type=range]{ width:100%; accent-color:var(--accent); }
+  .sg .v{ font-size:14px; color:var(--sig); text-align:right; font-variant-numeric:tabular-nums; }
+  .tog{ display:inline-flex; gap:6px; }
+  .pill{ font-size:14px; line-height:1.5; color:var(--mut); }
+
+  #fab{ display:none; position:fixed; right:16px; top:14px; z-index:30; }
+
+  @media (orientation:landscape){
+    header{ display:none; }
+    #pick{ top:calc(60px + env(safe-area-inset-top)); bottom:auto; }   /* sotto ci sono stick e leva */
+    #stage{ position:fixed; inset:0; }
+    #panel{ position:fixed; inset:auto 0 0 0; background:transparent; border:0; padding:0; pointer-events:none; }
+    #panel *{ pointer-events:auto; }
+
+    #drive{ background:transparent; color-scheme:dark; }
+    .stick{ position:fixed; left:16px; bottom:16px; width:128px; height:128px; background:var(--bg2a); }
+    .knob{ width:52px; height:52px; margin:-26px 0 0 -26px; }
+    .zoombox{ position:fixed; left:156px; bottom:16px; }
+    .lever{ width:52px; height:128px; background:var(--bg2a); }
+    .lhandle{ width:42px; height:42px; margin:-21px 0 0 -21px; }
+    .zlabel{ display:none; }
+    #drow{ position:fixed; right:12px; bottom:14px; display:flex !important; flex-direction:column;
+           gap:8px; width:210px; }
+    .midcol{ position:fixed; left:50%; transform:translateX(-50%); bottom:16px; flex-direction:row; }
+    .mbtn{ min-width:0; background:var(--bg2a); }
+
+    #settings, #presets{ position:fixed; left:0; right:0; bottom:0; max-height:60vh; max-height:60dvh; overflow:auto;
+               background:var(--frost); backdrop-filter:blur(6px);
+               border-radius:22px 22px 0 0; padding:12px 16px; }
+    #settings{ max-height:48vh; max-height:48dvh; }
+    #imgctrls{ max-height:26vh; max-height:26dvh; }
+    #fab{ display:flex; }
+    #chips{ top:max(14px, env(safe-area-inset-top)); right:calc(72px + env(safe-area-inset-right)); }
+    #fab{ right:calc(16px + env(safe-area-inset-right)); }
+    .stick{ left:calc(16px + env(safe-area-inset-left)); }
+    .zoombox{ left:calc(156px + env(safe-area-inset-left)); }
+    #stat{ left:calc(8px + env(safe-area-inset-left)); }
+    #drive{ transition:opacity .4s; }
+    body.hud-off #drive{ opacity:0; }
+    body.hud-off #drive, body.hud-off #drive *{ pointer-events:none; }
+  }
+
+
+  #lights{ display:flex; flex-wrap:wrap; gap:8px; }
+  #lights .light-btn{ flex:1 1 auto; min-width:140px; }
+  #lights .light-btn:disabled{ opacity:0.5; cursor:not-allowed; }
+  #lights .light-btn.unavail{ background:var(--bg2); }
+
+  @media (min-width:1000px){
+    header{ display:flex; grid-column:1 / -1; padding:10px 16px; }
+    #app{ display:grid; grid-template-columns:1fr clamp(360px,27vw,440px);
+          grid-template-rows:auto 1fr; height:100vh; height:100dvh; }
+
+    #stage{ position:relative; inset:auto; grid-column:1; grid-row:2; }
+    #stat{ font-size:12px; top:12px; left:12px; }
+    #pick{ top:auto; bottom:12px; }
+
+    #panel{ position:relative; inset:auto; grid-column:2; grid-row:2;
+            background:var(--bg); border:0;
+            padding:0; overflow-y:auto; pointer-events:auto;
+            display:flex; flex-direction:column; }
+    #panel > *{ pointer-events:auto; }
+
+    #telemetry{ display:grid; grid-template-columns:repeat(3,1fr); gap:2px;
+                background:var(--line); flex:0 0 auto; }
+    #telemetry .ax{ background:var(--bg); padding:14px 12px; }
+    #telemetry .ax .k{ display:block; font-size:14px; line-height:1; color:var(--mut); }
+    #telemetry .ax .val{ display:block; margin-top:9px; font:400 22px/1 var(--title); }
+    #telemetry .ax .val small{ font-size:14px; color:var(--mut); margin-left:1px; }
+
+    #drive{ align-items:center; gap:20px; color-scheme:inherit;
+            background:transparent; padding:22px 18px; border-bottom:1px solid var(--line); }
+    #drow{ position:static !important; gap:12px;
+           width:100%; align-items:stretch; }
+    .stick{ position:relative !important; left:auto; right:auto; top:auto; bottom:auto;
+            width:190px; height:190px; background:var(--bg3); }
+    .knob{ width:66px; height:66px; margin:-33px 0 0 -33px; }
+    #drive .midcol{ position:relative !important; left:auto; transform:none; bottom:auto;
+                    flex-direction:row; justify-content:center; }
+    #drive .mbtn{ min-width:84px; background:var(--bg3); }
+    #drive .driverow{ gap:20px; }
+    #drive .zoombox{ position:static !important; left:auto; right:auto; bottom:auto; }
+    #drive .lever{ width:56px; height:190px; background:var(--bg3); }
+    #drive .lhandle{ width:48px; height:48px; margin:-24px 0 0 -24px; }
+    #drive .zlabel{ display:block; }
+
+    #settings, #presets{ position:static; max-height:none;
+               background:transparent; backdrop-filter:none; border:0; border-radius:0; padding:18px; }
+    #fab{ display:none !important; }
+
+    #settings .row{ display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr));
+                    gap:8px; margin-bottom:8px; }
+    #settings .row .btn, #settings .row select{ min-width:120px; padding:8px 10px; font-size:15px; }
+    #settings .row .pill{ grid-column:1 / -1; font-size:15px; }
+    #settings .row label{ display:flex; align-items:center; gap:6px; font-size:15px; }
+    #settings .row label input[type=number]{ width:70px; padding:5px 6px; font-size:15px; }
+    #settings .row input[type=number]{ padding:6px 8px; }
+    #imgctrls{ max-height:none; display:grid; grid-template-columns:repeat(2,1fr); gap:12px 8px; }
+    #imgctrls .sg{ grid-column:auto; display:grid; grid-template-columns:1fr 1fr; gap:6px;
+                   align-items:center; margin:0; }
+    #imgctrls .sg label{ font-size:15px; grid-column:1 / -1; }
+    #imgctrls .sg input[type=range]{ grid-column:1 / -1; }
+    #imgctrls .sg .v{ font-size:15px; }
+    #imgctrls .sg .tog{ grid-column:1 / -1; display:flex; gap:4px; }
+    #imgctrls .sg .tog button{ flex:1; font-size:15px; padding:6px 4px; }
+  }
+
+  @media (prefers-reduced-motion:reduce){
+    #s-rec.recording{ animation:none !important; }
+    .btn,.mbtn,.iconbtn,.ttog i,.shoal path,#p-shoal path{ transition:none; }
+    #p-bar:indeterminate{ display:none; }
+  }
+</style>
+<script>
+  // prima del disegno, per non lampeggiare
+  const themeNow=()=>{ try{ return localStorage.getItem('theme')||''; }catch(e){ return ''; } };
+  document.documentElement.style.colorScheme=themeNow();
+</script>
+</head>
+<body>
+<div id="app">
+  <header>
+    <h1><svg id="mark" viewBox="96 62 320 388" aria-hidden="true"></svg>Shoalgaze</h1>
+    <span class="sp"></span>
+    <div class="iconbtn" id="b-pre" title="Acquari" aria-label="Acquari"><svg width="24" height="20" viewBox="-46 -24 84 48" fill="currentColor" aria-hidden="true"><path d="M34 0C18 -20 -8 -20 -24 -5L-42 -17C-37 -6 -37 6 -42 17L-24 5C-8 20 18 20 34 0Z"/></svg></div>
+    <div class="iconbtn" id="b-mode" title="Pilotaggio / Settaggi" aria-label="Pilotaggio / Settaggi"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><path d="M14 4v4M8 10v4M16 16v4"/></svg></div>
+    <div class="iconbtn" id="b-fs" title="Schermo intero"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></div>
+    <div class="iconbtn" id="b-power" title="Avvia/Ferma stream"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 3v9"/><path d="M6.6 6.6a8 8 0 1 0 10.8 0"/></svg></div>
+  </header>
+
+  <div id="stage">
+    <img id="video" alt="">
+    <canvas aria-hidden="true" id="vcanvas" style="display:none"></canvas>
+    <div id="novid">stream fermo — premi il tasto accensione</div>
+    <div id="stat">—</div>
+    <div id="tbox"></div>
+    <div id="chips">
+      <button class="chip" id="tmode" title="Tipo di inseguimento: libero, primo piano, sfondo">Libero</button>
+      <button class="chip" id="hd" title="Massima risoluzione (1080p) finché non ricarichi la pagina">HD</button>
+      <button class="chip" id="fs" title="Schermo intero" aria-label="Schermo intero"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button>
+    </div>
+    <div id="toast"></div>
+    <div id="pick" role="status" hidden><span></span><button class="chip" id="k-name">Dai un nome</button><button class="chip" id="k-other">È un altro</button><button class="chip" id="k-del">Togli</button></div>
+  </div>
+
+  <div id="panel">
+    <!-- HUD telemetria assi (visibile solo nel dock desktop) -->
+    <div id="telemetry">
+      <div class="ax"><span class="k">Pan</span><span class="val" id="t-pan">0<small>°</small></span></div>
+      <div class="ax"><span class="k">Tilt</span><span class="val" id="t-tilt">0<small>°</small></span></div>
+      <div class="ax"><span class="k">Zoom</span><span class="val" id="t-zoom">0<small>%</small></span></div>
+    </div>
+    <!-- PAGINA PILOTAGGIO -->
+    <div id="drive">
+      <div class="driverow">
+        <div class="stick" id="stick">
+          <svg id="shoal" class="shoal" viewBox="0 0 240 240" aria-hidden="true"></svg>
+          <div class="knob" id="knob"></div>
+        </div>
+        <div class="zoombox">
+          <div class="lever" id="lever">
+            <svg id="zshoal" class="shoal" viewBox="0 0 64 176" aria-hidden="true"></svg>
+            <div class="lhandle" id="lhandle"></div>
+          </div>
+          <span class="zlabel" id="zlabel">zoom 0%</span>
+        </div>
+      </div>
+      <div id="drow">
+        <div class="midcol">
+          <button class="mbtn" id="b-home" title="Centro">⌂ Home</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- PAGINA SETTAGGI -->
+    <div id="settings">
+      <section id="sec-camera">
+        <h2>Camera</h2>
+        <div class="row">
+          <button class="btn" id="s-reset">↺ Reset camera</button>
+          <button class="btn" id="s-hires">Scatto HD</button>
+          <button class="btn" id="s-rec">Registra</button>
+          <span class="pill">Fuoco automatico, gestito dalla camera. Reset camera = recovery USB (~4s). Scatto HD = snapshot full-res 1920x1080. Registra = clip video lato client (WebM).</span>
+        </div>
+      </section>
+      <section id="sec-lights">
+        <h2>Luci</h2>
+        <div class="row" id="lights">caricamento…</div>
+      </section>
+      <section id="sec-theme">
+        <h2>Aspetto</h2>
+        <div class="row" id="theme">
+          <button class="btn" data-t="">Auto</button>
+          <button class="btn" data-t="light">Giorno</button>
+          <button class="btn" data-t="dark">Notte</button>
+          <span class="pill">Auto segue il tema del telefono o del computer.</span>
+        </div>
+      </section>
+      <section id="sec-install">
+        <h2>App</h2>
+        <div class="row">
+          <button class="btn" id="s-install">⤓ Installa come app</button>
+          <span class="pill">Icona sulla schermata Home, si apre a schermo intero.</span>
+        </div>
+      </section>
+      <section id="sec-system">
+        <h2>Sistema</h2>
+        <div class="row">
+          <button class="btn" id="s-apprestart">⟳ Riavvia app</button>
+          <button class="btn stop" id="s-reboot">⏻ Riavvia Android</button>
+          <span class="pill">Riavvia app = restart APK (~3s). Riavvia Android = reboot box (~40s).</span>
+        </div>
+      </section>
+      <section id="sec-image">
+        <h2>Regolazioni immagine (anteprima live sopra)</h2>
+        <div id="imgctrls">caricamento…</div>
+        <h2>Luminosità software (post-processing)</h2>
+        <div>
+          <div class="sg"><label>luminosità</label>
+            <input type="range" id="l-gain" min="10" max="300" value="100">
+            <span class="v" id="l-gainv">100%</span></div>
+          <div class="sg"><label>gamma</label>
+            <input type="range" id="l-gamma" min="30" max="300" value="100">
+            <span class="v" id="l-gammav">1.00</span></div>
+          <div class="row"><button class="btn" id="l-ae">Auto: spento</button><button class="btn" id="l-reset">↺ Neutro</button>
+            <span class="pill">Scurisce/schiarisce il canale Y in pipeline (il firmware ignora l'esposizione USB). Agisce su stream, foto e registrazioni. Persiste al riavvio. Con <b>Auto</b> il gain si regola da solo sulla luce della scena e lo slider luminosità diventa il livello desiderato.</span></div>
+        </div>
+      </section>
+      <section id="sec-access">
+        <h2>Accessi — chi è collegato ora</h2>
+        <div class="row"><span class="pill" id="acc-me">—</span></div>
+        <div id="acclist" class="plist">caricamento…</div>
+        <span class="pill" id="acc-hint" style="display:none">Sei l'amministratore: per ogni utente remoto puoi attivare/disattivare le singole capacità o bloccarlo del tutto. L'accesso dalla rete locale (LAN) e l'admin sono sempre pieni e non modificabili.</span>
+      </section>
+    </div>
+
+    <!-- PAGINA POSIZIONI (preset / multi-home) -->
+    <div id="presets">
+      <h2>Acquari</h2>
+      <div class="pmain">
+        <button class="btn p" id="p-find">Trova acquari</button>
+        <button class="btn" id="p-roll">Appello di tutti</button>
+        <button class="btn" id="p-save">Aggiungi vasca</button>
+      </div>
+      <p class="pill">Trova acquari gira la stanza e aggiunge le vasche che mancano; quelle salvate non cambiano. Se ne salta una, inquadrala tu e premi Aggiungi vasca.<br>L'appello conta i pesci: fino a 50 secondi per vasca, meno se ci sono tutti.</p>
+      <div id="p-work" class="pwork" hidden>
+        <svg id="p-shoal" viewBox="96 62 320 388" aria-hidden="true"></svg>
+        <div role="status"><b id="p-what"></b><small id="p-info"></small></div>
+        <button class="btn stop" id="p-stop">Ferma</button>
+        <progress id="p-bar" aria-labelledby="p-what"></progress>
+      </div>
+      <p id="p-empty" class="pill">Carico gli acquari…</p>
+      <div id="plist" class="tanks"></div>
+      <details id="p-more">
+        <summary>Tour</summary>
+        <p class="pill">Tour: Esplora percorre la vasca da vicino, Giro passa da una all'altra. Si ferma appena muovi la camera.</p>
+        <div class="row">
+          <select id="p-mode" aria-label="Tipo di tour"><option value="one">Esplora selezionata</option><option value="all">Esplora tutte</option><option value="cycle">Giro posizioni</option></select>
+          <select id="p-dwell" aria-label="Sosta su ogni posizione"><option value="5">5s</option><option value="10" selected>10s</option><option value="30">30s</option><option value="60">60s</option></select>
+          <button class="btn" id="p-tour">▶ Tour</button>
+        </div>
+      </details>
+    </div>
+  </div>
+</div>
+
+<div class="iconbtn" id="fab" title="Pilotaggio / Settaggi" aria-label="Pilotaggio / Settaggi"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><path d="M14 4v4M8 10v4M16 16v4"/></svg></div>
+
+<script>
+"use strict";
+
+const L = { panMin:-612000, panMax:612000, tiltMin:-108000, tiltMax:324000, zoomMin:0, zoomMax:16384 };
+const st = { pan:0, tilt:0, zoom:0 };
+const input = { jx:0, jy:0, z:0 };
+let streaming = false;
+
+// Stick analogico: il FE manda la deflessione (x,y,z in -1..1), il server la emula a divisione
+// di tempo sul REL (unica velocita' ~6 gradi/s). Ripetuta ogni 250ms come dead-man.
+// Le velocita' servono solo a stimare la telemetria durante il movimento.
+const ZOOM_SPEED = 3400;
+// Il firmware rallenta pan/tilt con lo zoom (gradi/s a zoom 0, 4096, ... 16384, misurati)
+const REL_V=[24.7,20.3,13.2,6.5,1.0];
+const ptSpeed=(z,fast)=>{ const f=clamp(z/4096,0,4), i=Math.min(3,Math.floor(f)), h=hfovAt(z);
+  return 3600*(fast ? (h<16 ? h*0.83 : 37) : REL_V[i]+(REL_V[i+1]-REL_V[i])*(f-i)); };
+const STICK_DEAD = 0.12;   // deflessione minima
+const FAST_AT = 1.5;       // dito oltre il bordo (raggi): marcia veloce, ~6x. Dentro il cerchio quella normale...
+const FULL_AT = 0.7;       // ...piena gia' qui
+// deadzone + curva: sotto il 20% il motore andrebbe a impulsi (divisione di tempo), quindi si
+// parte da li' e si sale progressivi fino al pieno a fondo corsa
+const curve = v => { const a=Math.abs(v); return a<STICK_DEAD ? 0 : Math.sign(v)*(0.2+0.8*((a-STICK_DEAD)/(1-STICK_DEAD))**2); };
+const q2 = v => Math.round(v*20)/20;
+const clamp = (v,a,b)=> v<a?a : v>b?b : v;
+const $ = id => document.getElementById(id);
+const getJson = url => fetch(url).then(r=>r.json());
+const wsUrl = path => `${location.protocol==='https:'?'wss':'ws'}://${location.host}${path}`;
+const zoomRange = () => L.zoomMax-L.zoomMin||1;
+const zoomFrac = (z=st.zoom) => (z-L.zoomMin)/zoomRange();
+const zoomPct = (z=st.zoom) => Math.round(100*zoomFrac(z));
+
+function toast(t){ const e=$('toast'); e.textContent=t; e.classList.add('show'); clearTimeout(e._t); e._t=setTimeout(()=>e.classList.remove('show'),2200); }
+function downloadBlob(blob,name){
+  const url=URL.createObjectURL(blob), a=document.createElement('a');
+  a.href=url; a.download=name; document.body.appendChild(a); a.click(); a.remove();
+  URL.revokeObjectURL(url);
+}
+
+let ws=null, wsReady=false, lastSent=0;
+function wsConnect(){
+  if(ws) try{ ws.close(); }catch(e){}
+  try{ ws=new WebSocket(wsUrl('/ws')); }
+  catch(e){ setTimeout(wsConnect,1500); return; }
+  // Keepalive: i proxy chiudono i WS idle dopo ~100s; a joystick fermo il /ws moriva e i comandi
+  // PTZ non passavano piu' (il video restava vivo perche' ha traffico continuo).
+  ws.onopen = ()=>{ wsReady=true; clearInterval(ws._ping);
+    ws._ping=setInterval(()=>{ try{ ws.send('{"t":"ping"}'); }catch(e){} }, 30000); };
+  ws.onclose = ()=>{ wsReady=false; clearInterval(ws._ping); setTimeout(wsConnect,1200); };
+  ws.onerror = ()=>{ try{ws.close()}catch(e){} };
+  ws.onmessage = (ev)=>{
+    let m; try{ m=JSON.parse(ev.data); }catch(e){ return; }
+    if(m.limits){ Object.assign(L,m.limits); }
+    if(m.pan!==undefined){ st.pan=m.pan; st.tilt=m.tilt; st.zoom=m.zoom; reflectZoom(); }
+    if(m.afReset!==undefined){ toast(m.ok ? 'Camera resettata' : 'Reset fallito'); if(m.ok) setTimeout(restartVideo,1500); }
+    if(m.presets!==undefined){ renderPresets(m.presets); }
+    if(m.fish!==undefined){
+      fishData=m.fish;
+      if(!m.fish.track && trackOn){ trackQ=[]; showTrack(null); }
+      if(m.fish.notFound!==undefined) toast('Non si è fatto vedere in 30 secondi');
+      if(m.fish.done) toast(m.fish.fresh ? (m.fish.fresh===1 ? 'Aggiunta una vasca' : 'Vasche aggiunte: '+m.fish.fresh) : (m.fish.found ? 'Nessuna vasca nuova' : 'Nessun acquario trovato')+'. Se ne manca una, accendi le luci o aggiungila a mano');
+      if(m.fish.noCamera) toast('La camera non risponde: riprova tra poco');
+      if(m.fish.refused) toast('Occupato: riprova tra poco');
+      if(m.fish.picked){
+        const k=m.fish.picked, t=presetList.find(p=>p.id===k.tank);
+        if(k.tank===undefined) toast('Qui non c\'è una vasca salvata: pesce non aggiunto');
+        else showPick(k,(k.new ? 'Aggiunto a ' : 'Già in ')+(t?t.name:'questa vasca')+': '+fishName(k.tank,k.id));
+      }
+      renderPresets(presetList);
+    }
+    if(m.track!==undefined){
+      const t=m.track;
+      if(hwVideoOn && t && t.f!==undefined){ if(trackQ.length && t.f<trackQ[0].f) trackQ=[]; trackQ.push(t); if(trackQ.length>90) trackQ.shift(); }
+      else { trackQ=[]; showTrack(t); }
+    }
+    if(m.perms!==undefined){ applyPerms(m.perms); }
+    if(m.denied!==undefined){ toast('Permesso negato: '+capLabel(m.denied)); }
+  };
+}
+function wsSend(o){ if(wsReady){ try{ ws.send(JSON.stringify(o)); }catch(e){} } }
+function sendAbs(){ wsSend({t:"abs",pan:Math.round(st.pan),tilt:Math.round(st.tilt),zoom:Math.round(st.zoom)}); }
+
+let lastT=performance.now(), mv={x:0,y:0,z:0}, autoVec=null;   // autoVec: stick guidato dal tour
+function stickVec(){
+  const {jx,jy}=input, d=Math.hypot(jx,jy), m=Math.min(1,d/FULL_AT), k=m ? curve(m)/d : 0;
+  return [q2(jx*k), q2(-jy*k)];
+}
+function loop(now){
+  const dt=Math.min(0.05,(now-lastT)/1000); lastT=now;
+  const [x,y]=autoVec||stickVec(), z=autoVec?0:q2(curve(input.z));
+  const act=x||y||z, fast=!autoVec && (input.push||0)>=FAST_AT ? 1 : 0;
+  if(x!==mv.x||y!==mv.y||z!==mv.z||fast!==mv.fast || (act && now-lastSent>250)){
+    mv={x,y,z,fast}; wsSend({t:"move",...mv}); lastSent=now;
+  }
+  if(act){   // stima locale (tempo diviso tra gli assi); allo stop il server manda la posizione reale
+    const m=Math.min(1,Math.hypot(x,y)), s=Math.abs(x)+Math.abs(y)||1, v=ptSpeed(st.zoom,fast);
+    st.pan=clamp(st.pan+Math.sign(x)*m*Math.abs(x)/s*v*dt, L.panMin, L.panMax);
+    st.tilt=clamp(st.tilt+Math.sign(y)*m*Math.abs(y)/s*v*dt, L.tiltMin, L.tiltMax);
+    st.zoom=clamp(st.zoom+z*ZOOM_SPEED*dt, L.zoomMin, L.zoomMax);
+    reflectZoom();
+  }
+  requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+function reflectZoom(){ $('zlabel').textContent='zoom '+zoomPct()+'%'; updateTelemetry(); }
+function updateTelemetry(){
+  $('t-pan').innerHTML=(st.pan/3600).toFixed(1)+'<small>°</small>';
+  $('t-tilt').innerHTML=(st.tilt/3600).toFixed(1)+'<small>°</small>';
+  $('t-zoom').innerHTML=zoomPct()+'<small>%</small>';
+}
+
+// Drag con un solo pointer; move(e) a ogni spostamento, reset() al rilascio.
+function dragPad(el, move, reset){
+  let id=null;
+  const up=e=>{ if(e.pointerId===id){ id=null; reset(); } };
+  el.addEventListener('pointerdown',e=>{ id=e.pointerId; el.setPointerCapture(id); move(e); e.preventDefault(); });
+  el.addEventListener('pointermove',e=>{ if(e.pointerId===id) move(e); });
+  el.addEventListener('pointerup',up); el.addEventListener('pointercancel',up);
+}
+// I pesci del marchio, in ordine da un capo all'altro della S; il 27esimo e' quello rosso.
+const SHOAL=["M338 112C342 121 349 129 355 134C360 139 365 141 367 143C368 147 367 152 369 156C371 151 376 147 381 147C378 144 374 143 370 141C370 138 370 133 367 126C360 116 348 111 338 112Z","M288 93C294 101 303 107 314 110C321 111 326 109 328 109C331 112 332 116 335 119C335 114 338 108 343 105C338 104 334 106 330 106C328 104 324 99 317 96C310 91 297 90 288 93Z","M252 76C260 80 270 84 279 84C286 85 290 84 292 84C295 86 297 89 300 92C299 88 301 83 305 81C301 80 297 81 293 81C291 80 288 76 281 74C272 71 260 72 252 76Z","M234 93C243 96 254 97 263 96C270 95 275 93 277 92C281 94 284 97 287 99C285 95 286 90 290 87C285 87 282 89 278 90C275 89 271 86 263 85C254 84 242 87 234 93Z","M236 108C244 110 255 111 264 109C270 108 274 106 277 105C280 106 283 109 286 110C284 107 285 102 288 99C284 100 280 102 277 103C274 102 270 99 263 98C254 98 243 102 236 108Z","M203 86C212 88 222 87 231 84C237 83 240 79 243 78C246 79 249 82 253 83C251 79 251 73 253 69C249 70 246 73 243 75C240 74 236 71 228 71C219 72 208 78 203 86Z","M186 117C196 116 206 112 214 107C220 103 222 99 224 97C228 97 232 100 236 100C233 96 232 90 233 85C229 87 227 91 224 94C221 94 215 92 208 94C198 97 189 107 186 117Z","M193 135C203 133 212 129 218 123C223 119 226 115 227 113C231 113 235 115 239 115C235 112 233 106 235 101C231 103 229 107 226 110C224 110 218 109 211 111C203 116 195 125 193 135Z","M153 100C163 99 173 94 180 88C185 83 187 78 188 75C193 76 197 78 201 78C197 74 194 67 195 61C191 64 190 69 187 72C184 72 178 71 170 74C161 79 154 90 153 100Z","M163 116C173 114 182 109 188 103C192 99 193 93 195 91C199 91 203 93 207 93C203 90 200 83 200 77C197 80 196 85 193 88C190 88 185 87 178 90C170 95 163 106 163 116Z","M129 149C138 143 145 134 148 125C150 119 148 113 148 110C152 108 157 108 161 106C155 104 148 99 146 93C144 98 145 103 145 108C142 109 136 110 131 117C125 126 124 139 129 149Z","M146 163C154 156 159 148 160 139C162 133 160 128 160 125C163 123 168 123 172 121C166 120 159 115 156 110C155 114 156 119 156 123C154 125 148 126 144 133C139 142 140 154 146 163Z","M165 165C172 157 177 148 179 140C181 133 180 128 181 125C185 124 189 124 193 123C188 120 182 115 181 109C178 114 179 119 178 123C175 124 169 126 164 132C159 142 159 155 165 165Z","M132 203C138 193 140 182 137 173C136 166 131 162 130 159C133 156 138 154 140 150C134 152 124 150 119 146C120 151 124 155 126 159C124 162 119 166 117 174C116 184 122 196 132 203Z","M191 182C193 172 194 163 192 156C192 151 190 146 190 144C193 142 198 142 201 140C196 138 189 134 187 128C186 133 187 138 187 142C184 144 179 147 176 155C175 166 181 178 191 182Z","M158 212C162 202 162 191 158 184C155 178 150 175 148 172C151 169 155 166 157 163C151 165 142 165 136 162C137 166 142 169 144 173C143 176 139 180 139 188C140 198 148 208 158 212Z","M187 213C188 202 185 191 179 185C176 179 170 177 168 174C170 171 174 167 175 164C170 166 161 167 155 164C157 168 161 172 164 175C163 178 160 184 162 192C165 202 176 211 187 213Z","M157 251C158 239 156 228 150 221C146 216 140 214 137 212C138 207 142 203 142 199C137 203 128 206 121 205C124 209 129 211 133 213C132 216 130 222 132 230C135 240 145 249 157 251Z","M191 250C191 239 186 229 179 224C174 220 168 220 165 219C166 214 168 210 168 206C163 211 155 216 148 216C152 219 157 220 162 221C162 224 160 230 164 237C169 246 180 251 191 250Z","M198 287C195 275 188 266 180 261C174 258 168 258 165 257C164 253 166 248 165 243C162 249 154 255 148 257C152 259 157 259 162 260C162 263 162 270 167 276C174 284 186 289 198 287Z","M231 213C228 203 221 194 213 191C207 188 201 189 198 188C198 184 199 180 199 176C195 181 189 186 182 187C186 189 192 190 196 191C196 194 197 200 202 205C209 212 220 215 231 213Z","M231 244C228 233 220 224 212 220C205 217 199 218 196 218C195 214 196 208 195 205C192 210 185 217 179 219C183 221 189 221 193 221C194 224 195 231 200 237C207 244 220 247 231 244Z","M265 200C260 190 251 182 242 180C235 177 229 179 226 179C224 176 223 171 220 168C220 173 216 180 210 183C216 184 220 183 224 182C226 185 228 190 234 195C242 200 255 202 265 200Z","M235 276C231 266 224 257 215 254C209 252 203 254 200 254C199 250 199 244 197 241C196 247 190 255 184 258C188 259 193 258 198 257C199 260 200 266 205 272C212 278 224 280 235 276Z","M276 235C273 225 264 217 255 215C249 213 243 215 240 216C238 212 238 207 235 203C234 210 230 218 225 222C229 222 234 220 238 219C240 222 241 228 247 232C254 238 266 239 276 235Z","M246 312C241 302 232 293 223 291C216 288 210 290 207 290C205 286 205 281 202 278C201 284 196 291 191 295C196 296 201 294 205 294C207 296 208 302 214 307C222 313 235 315 246 312Z","M282 269C278 256 268 246 258 243C250 242 244 245 240 246C238 241 238 234 235 230C234 238 228 249 222 254C227 254 233 251 238 250C239 253 241 261 248 266C256 272 269 273 282 269Z","M280 298C277 288 268 280 260 277C253 276 247 278 244 278C242 275 241 270 239 266C238 273 234 281 229 285C234 286 238 283 242 282C244 285 246 291 251 295C258 300 270 302 280 298Z","M314 225C310 214 301 205 292 202C284 200 278 202 275 202C273 198 272 193 268 190C268 196 265 204 260 209C265 209 269 206 274 206C276 208 277 214 283 218C291 224 302 227 314 225Z","M320 261C318 250 311 240 302 237C295 235 289 237 286 238C284 234 283 228 280 225C280 232 276 240 271 245C275 245 280 242 284 241C285 244 286 250 292 255C298 261 309 263 320 261Z","M354 260C355 248 349 237 340 231C333 228 326 229 323 229C322 224 321 219 318 215C318 222 312 230 307 233C311 234 316 232 321 232C322 235 323 241 327 247C333 254 343 259 354 260Z","M324 298C323 287 316 276 306 272C299 269 293 270 290 271C288 266 287 261 284 258C283 264 279 273 274 277C278 277 283 275 288 274C289 277 290 283 296 288C302 295 312 299 324 298Z","M295 335C290 325 281 318 272 315C264 312 259 314 256 314C253 311 252 306 248 303C249 309 246 316 241 320C246 320 250 318 254 318C256 320 258 325 264 330C272 335 284 338 295 335Z","M353 299C356 288 352 276 344 270C338 266 332 266 329 266C328 261 328 256 326 252C324 258 318 266 312 270C316 270 322 269 326 269C326 272 326 278 329 284C333 291 342 297 353 299Z","M320 329C320 318 314 307 305 303C298 300 292 302 290 302C288 298 287 293 284 289C284 296 280 303 275 307C279 307 283 305 288 305C289 307 290 313 295 318C300 324 310 328 320 329Z","M380 308C385 297 383 284 377 276C372 270 365 268 362 267C362 262 364 257 363 252C359 258 352 264 345 266C349 268 354 268 359 270C359 273 357 279 359 286C362 294 369 303 380 308Z","M347 346C353 336 353 323 347 314C341 307 335 306 332 305C332 300 332 295 330 291C328 297 322 303 316 305C320 306 325 306 329 307C329 310 328 316 330 322C332 330 338 339 347 346Z","M366 348C374 339 376 327 371 317C368 311 362 308 359 307C360 302 362 298 362 293C358 298 350 303 343 304C347 306 352 307 356 308C355 312 352 317 353 323C353 331 358 340 366 348Z","M383 362C392 354 397 342 394 331C392 324 387 320 384 317C386 313 389 309 390 304C385 308 376 311 369 310C372 314 377 315 380 318C379 321 375 326 375 333C373 342 376 353 383 362Z","M350 395C360 392 369 383 371 373C371 365 368 360 367 358C370 354 374 351 376 347C370 350 362 349 356 347C358 350 361 353 363 357C361 359 356 362 353 368C349 374 348 385 350 395Z","M360 411C371 408 381 399 384 389C386 381 383 375 382 372C386 369 391 367 393 363C387 364 378 363 373 359C374 363 377 367 379 371C376 373 371 376 367 382C362 388 359 399 360 411Z","M319 376C329 372 336 361 336 350C334 342 329 339 326 337C327 332 328 328 327 323C324 328 318 333 313 334C316 336 320 336 323 338C323 341 320 345 320 350C318 357 318 367 319 376Z","M327 395C338 393 348 384 351 373C352 365 349 359 348 356C351 353 354 350 356 344C351 348 343 348 338 346C339 349 343 352 345 356C343 358 338 361 335 367C330 374 327 384 327 395Z","M316 442C327 444 339 442 347 434C353 428 353 422 354 419C358 418 364 418 368 416C362 414 356 409 353 404C352 408 353 413 352 417C349 418 343 418 337 421C329 424 321 432 316 442Z","M310 426C320 428 332 425 339 418C344 412 344 406 345 404C349 402 354 402 357 399C352 398 346 394 343 389C342 393 343 397 342 401C340 402 334 402 329 406C322 409 314 417 310 426Z","M277 403C287 406 298 403 306 397C312 392 313 387 314 384C318 383 322 383 326 380C321 380 316 376 314 371C313 375 313 379 312 382C309 383 304 383 299 386C291 389 283 396 277 403Z","M279 419C289 422 302 421 310 415C317 410 318 405 320 402C324 401 329 401 333 399C328 398 323 393 322 388C320 392 320 396 318 400C315 401 310 400 304 403C295 405 286 412 279 419Z","M261 436C269 441 281 442 290 440C297 437 300 433 302 431C306 431 310 433 314 432C310 430 308 424 308 419C305 422 304 425 301 428C298 428 294 426 287 426C278 427 268 430 261 436Z","M226 419C233 425 245 428 255 427C263 426 267 423 269 422C273 423 277 425 282 425C278 422 277 417 279 413C275 415 272 418 269 420C266 419 262 417 255 416C246 415 235 416 226 419Z","M227 407C235 412 246 415 255 413C262 411 266 408 268 407C272 407 276 409 280 409C276 406 275 402 276 398C273 400 271 403 268 405C265 404 261 402 254 402C246 402 235 404 227 407Z","M211 427C217 433 228 438 237 439C244 440 249 438 251 437C255 438 258 441 262 442C259 438 259 434 262 430C258 431 255 433 251 435C249 434 245 431 239 429C231 426 220 425 211 427Z","M175 401C181 407 192 413 201 415C208 418 213 417 216 418C219 420 222 422 226 424C224 421 224 417 228 415C223 415 220 416 216 416C214 414 210 411 204 408C195 404 184 402 175 401Z","M138 362C138 372 142 384 150 392C157 397 162 397 165 397C168 401 169 405 172 408C172 403 175 397 179 394C175 394 171 395 167 395C166 392 164 387 160 382C156 375 148 366 138 362Z"];
+const FISH='M34 0C18 -20 -8 -20 -24 -5L-42 -17C-37 -6 -37 6 -42 17L-24 5C-8 20 18 20 34 0Z';
+$('mark').innerHTML=SHOAL.map((d,i)=>`<path d="${d}"${i===26?' class="me"':''}/>`).join('');
+$('p-shoal').innerHTML=SHOAL.map(d=>`<path d="${d}"/>`).join('');
+function fillShoal(f){ const n=Math.floor(f*SHOAL.length); [...$('p-shoal').children].forEach((e,i)=>e.setAttribute('class', i<n ? 'ok' : i===n ? 'me' : '')); }
+// Stick: due giri di pesci; spingendo, quelli da quella parte si accendono e puntano li'.
+const ring=[];
+for(const [r,n,s,o] of [[103,18,.4,0],[78,13,.34,10]]) for(let k=0;k<n;k++) ring.push({r,s,a:k*360/n+o});
+$('shoal').innerHTML=ring.map(()=>`<path d="${FISH}"/>`).join('');
+$('zshoal').innerHTML=[[22,.58],[49,.4],[128,.32],[153,.22]].map(([y,s])=>`<path d="${FISH}" transform="translate(34 ${y}) scale(${s})"/>`).join('');
+function turnShoal(jx,jy){
+  const on=Math.hypot(jx,jy)>STICK_DEAD, to=Math.atan2(jy,jx)*180/Math.PI;
+  ring.forEach((f,i)=>{
+    const e=$('shoal').children[i], c=f.a*Math.PI/180, go=on && Math.cos(c-to*Math.PI/180)>.45, want=go ? to : f.a+90;
+    f.t=f.t===undefined ? want : f.t+((want-f.t)%360+540)%360-180;   // sempre dal lato piu' corto
+    e.style.transform=`translate(${120+f.r*Math.cos(c)}px,${120+f.r*Math.sin(c)}px) rotate(${f.t}deg) scale(${f.s})`;
+    e.classList.toggle('go',go);
+  });
+}
+const turnZoom=z=>[...$('zshoal').children].forEach((e,i)=>e.classList.toggle('go', i<2 ? z>STICK_DEAD : z<-STICK_DEAD));
+turnShoal(0,0);
+const stick=$('stick'), knob=$('knob'), lever=$('lever'), lhandle=$('lhandle');
+dragPad(stick, e=>{
+  const r=stick.getBoundingClientRect(), R=r.width/2-30;
+  let dx=e.clientX-(r.left+r.width/2), dy=e.clientY-(r.top+r.height/2); const d=Math.hypot(dx,dy);
+  input.push=d/R;
+  if(d>R){ dx*=R/d; dy*=R/d; }
+  knob.style.transform=`translate(${dx}px,${dy}px)`; input.jx=dx/R; input.jy=dy/R; turnShoal(input.jx,input.jy);
+}, ()=>{ knob.style.transform='translate(0,0)'; input.jx=0; input.jy=0; turnShoal(0,0); });
+// La leva zoom (-1..1) e' integrata nel loop come zoom assoluto.
+dragPad(lever, e=>{
+  const r=lever.getBoundingClientRect(), R=r.height/2-28;
+  const dy=clamp(e.clientY-(r.top+r.height/2),-R,R);
+  lhandle.style.transform=`translateY(${dy}px)`; input.z=-dy/R; turnZoom(input.z);
+}, ()=>{ lhandle.style.transform='translateY(0)'; input.z=0; turnZoom(0); });
+
+// FUOCO: nessun controllo. La camera ha un autofocus di fabbrica completo e qualunque
+// comando UVC sul fuoco lo disattiva: il software non lo tocca mai.
+
+// FOV orizzontale reale (gradi) misurato col video a 5 livelli di zoom (2026-12-17):
+// pan noto + spostamento in pixel. In mezzo interpolazione logaritmica.
+const FOV_Z=[0,4096,8192,12288,16384], FOV_H=[80,53,31,15.7,6.15];
+function hfovAt(z){
+  const f=clamp(z,FOV_Z[0],FOV_Z[4])/4096, i=Math.min(3,Math.floor(f)), t=f-i;
+  return Math.exp(Math.log(FOV_H[i])*(1-t)+Math.log(FOV_H[i+1])*t);
+}
+// Punto del video toccato, normalizzato -0.5..0.5 (gestisce letterbox/crop di object-fit).
+function videoGeom(el){
+  const vw = el.tagName==='CANVAS' ? el.width  : (el.naturalWidth||0);
+  const vh = el.tagName==='CANVAS' ? el.height : (el.naturalHeight||0);
+  if(!vw||!vh) return null;
+  const r=el.getBoundingClientRect(), fit=getComputedStyle(el).objectFit||'contain';
+  const s = fit==='cover' ? Math.max(r.width/vw,r.height/vh) : Math.min(r.width/vw,r.height/vh);
+  return {vw,vh,r,dw:vw*s,dh:vh*s};
+}
+function tapPoint(e){
+  if(!streaming) return null;
+  const g=videoGeom(e.target); if(!g) return null;
+  const nx=(e.clientX-g.r.left-(g.r.width -g.dw)/2)/g.dw-0.5;
+  const ny=(e.clientY-g.r.top -(g.r.height-g.dh)/2)/g.dh-0.5;
+  if(Math.abs(nx)>0.5||Math.abs(ny)>0.5) return null;   // tap nel letterbox
+  return {nx,ny,ar:g.vh/g.vw};
+}
+// Doppio tap = la testa si centra li' (FOV calibrato; un secondo doppio tap corregge).
+let centered=0;
+function tapToCenter(e){
+  const p=tapPoint(e); if(!p) return;
+  stopTour(); trackOn=false; centered=Date.now(); toast('Centro qui');
+  wsSend({t:"nudge",x:p.nx,y:-p.ny});   // in quadri: i gradi li calcola il box, che sa posizione e zoom veri
+}
+// Tap singolo = insegue il soggetto (tracker sul box).
+function tapTrack(e){
+  const p=tapPoint(e); if(!p) return;
+  stopTour(); wsSend({t:"track",x:p.nx+0.5,y:p.ny+0.5,f:e.f}); toast('Inseguo…');
+  boxState=null; flashBox();
+}
+// Il riquadro si mostra per poco quando c'e' una novita' (agganciato, perso, ritrovato), poi lascia libera l'immagine.
+let trackOn=false, boxState=null;
+function flashBox(){ const b=$('tbox'); b.classList.add('fresh'); clearTimeout(b._t); b._t=setTimeout(()=>b.classList.remove('fresh'),2500); }
+function showTrack(t){
+  const b=$('tbox');
+  const end=!t || t.lost || t.stopped;
+  trackOn=!end;
+  $('tmode').style.display=end?'none':'grid';
+  if(t && t.mode!==undefined && !end) $('tmode').textContent=TMODES[t.mode];
+  if(t&&t.stopped && Date.now()-centered>1500) toast('Inseguimento fermato');
+  if(end){ boxState=null; b.style.display='none'; if(t&&t.lost) toast(t.empty ? 'Niente da seguire qui: tocca un pesce' : 'Non è tornato: tocca un pesce per seguirlo'); return; }
+  const el=hwVideoOn ? $('vcanvas') : $('video'), g=videoGeom(el); if(!g) return;
+  const sr=$('stage').getBoundingClientRect();
+  const x0=g.r.left-sr.left+(g.r.width-g.dw)/2, y0=g.r.top-sr.top+(g.r.height-g.dh)/2;
+  b.style.left=(x0+(t.x-t.w/2)*g.dw)+'px'; b.style.top=(y0+(t.y-t.h/2)*g.dh)+'px';
+  b.style.width=(t.w*g.dw)+'px'; b.style.height=(t.h*g.dh)+'px'; b.style.display='block';
+  // mentre lo cerca: riquadro tratteggiato dove dovrebbe essere, con lo stato
+  const now=t.search||0;
+  if(now!==boxState){ if(boxState && !now) toast('Ritrovato'); boxState=now; flashBox(); }
+  b.classList.toggle('search',!!t.search);
+  b.innerHTML=t.search ? '<span>'+(t.search===2 ? 'Aspetto che torni…' : 'Lo cerco…')+'</span>' : '';
+}
+// Pagina nascosta (tab in background, schermo spento) = nessuno guarda: niente tour ne'
+// inseguimento a vuoto, e il video si stacca cosi' il box va in risparmio (idle 3 min).
+document.addEventListener('visibilitychange',()=>{
+  if(document.hidden){
+    stopTour(true); if(trackOn||fishData.finding!==undefined) wsSend({t:"trackStop"});
+    if(streaming){ clearTimeout(hwRetry); hwFallback(); $('video').src=''; }
+  } else if(streaming){ $('video').src='/stream/mjpeg?'+Date.now(); setTimeout(initHwVideo,700); }
+});
+// Muovere la camera (non lo zoom) ferma l'inseguimento.
+function endTrack(){ if(trackOn){ trackOn=false; wsSend({t:"trackStop"}); } }
+// Libero = lo zoom resta tuo; Primo piano = zooma finche' il pesce riempie ~1/3 del quadro;
+// Sfondo = tutto largo, il pesce nel suo ambiente. La leva zoom torna a Libero.
+const TMODES=['Libero','Primo piano','Sfondo'];
+$('tmode').onclick=()=>{
+  const m=(TMODES.indexOf($('tmode').textContent)+1)%3;
+  wsSend({t:"trackMode",mode:m}); $('tmode').textContent=TMODES[m]; toast('Inseguimento: '+TMODES[m]);
+};
+// Pizzico = zoom OTTICO. Durante il gesto anteprima digitale (scale CSS attorno alle dita, e
+// spostando le dita la scena le segue); al rilascio un unico comando: zoom col FOV calibrato +
+// pan/tilt perche' il punto tra le dita finisca dove l'hai lasciato (come una mappa).
+// In inseguimento solo zoom, il tracker continua.
+const pts=new Map(); let pinch=null, pinchEnd=0, drag=null;
+// Trascinamento = "afferri" la scena: anteprima con translate, al rilascio un unico ABS pan/tilt
+// (FOV calibrato) cosi' il punto trascinato finisce dove l'hai lasciato.
+const DRAG_MIN=10;   // px: sotto e' un tap
+const vidEl=()=> hwVideoOn ? $('vcanvas') : $('video');
+$('stage').addEventListener('pointerdown',e=>{
+  if(e.target.id!=='video'&&e.target.id!=='vcanvas') return;
+  pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  if(pts.size===1) drag={x0:e.clientX,y0:e.clientY,dx:0,dy:0,on:false};
+  if(pts.size===2){
+    if(drag&&drag.on) vidEl().style.transform='';
+    drag=null;
+    const [a,b]=[...pts.values()];
+    pinch={d0:Math.hypot(a.x-b.x,a.y-b.y)||1, mx:(a.x+b.x)/2, my:(a.y+b.y)/2, r:1, dx:0, dy:0};
+    const el=vidEl(), rc=el.getBoundingClientRect(), g=videoGeom(el);
+    // punto tra le dita in coordinate video, misurato PRIMA che l'anteprima scali l'elemento
+    if(g){ pinch.nx=(pinch.mx-g.r.left-(g.r.width-g.dw)/2)/g.dw-0.5; pinch.ny=(pinch.my-g.r.top-(g.r.height-g.dh)/2)/g.dh-0.5; pinch.dw=g.dw; pinch.dh=g.dh; }
+    el.style.transition='none'; el.style.transformOrigin=`${pinch.mx-rc.left}px ${pinch.my-rc.top}px`;
+    clearTimeout(tapTimer); tapTimer=null;
+  }
+});
+$('stage').addEventListener('pointermove',e=>{
+  if(!pts.has(e.pointerId)) return;
+  pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  if(drag && pts.size===1){
+    drag.dx=e.clientX-drag.x0; drag.dy=e.clientY-drag.y0;
+    if(!drag.on && Math.hypot(drag.dx,drag.dy)>DRAG_MIN){
+      drag.on=true; endTrack(); clearTimeout(tapTimer); tapTimer=null; vidEl().style.transition='none';
+    }
+    if(drag.on) vidEl().style.transform=`translate(${drag.dx}px,${drag.dy}px)`;
+    return;
+  }
+  if(!pinch || pts.size<2) return;
+  const [a,b]=[...pts.values()];
+  const h0=hfovAt(st.zoom);
+  // limiti ottici: FOV tra tele massimo e grandangolo
+  pinch.r=clamp(Math.hypot(a.x-b.x,a.y-b.y)/pinch.d0, h0/hfovAt(L.zoomMin), h0/hfovAt(L.zoomMax));
+  if(!trackOn){ pinch.dx=(a.x+b.x)/2-pinch.mx; pinch.dy=(a.y+b.y)/2-pinch.my; }
+  vidEl().style.transform=`translate(${pinch.dx}px,${pinch.dy}px) scale(${pinch.r})`;
+});
+function pinchCommit(){
+  const p=pinch; pinch=null; pinchEnd=Date.now();
+  const el=vidEl(); el.style.transition='transform 1.2s ease-out'; el.style.transform='';
+  const zoomed=Math.abs(p.r-1)>=0.05;
+  if(!zoomed && Math.hypot(p.dx,p.dy)<DRAG_MIN) return;
+  stopTour(true);
+  if(trackOn){ wsSend({t:"zoomBy",r:p.r}); return; }   // lo porta a termine il box, continuando a inseguire
+  // in quadri, come tapToCenter: il punto tra le dita resta dov'e', e il loro spostamento si misura nell'inquadratura nuova
+  const r=zoomed ? p.r : 1, k=1-1/r, g=p.nx!==undefined;
+  wsSend({t:"nudge", x:g ? p.nx*k-p.dx/p.dw/r : 0, y:g ? p.dy/p.dh/r-p.ny*k : 0, r});
+}
+function dragCommit(){
+  const d=drag; drag=null; pinchEnd=Date.now();
+  const el=vidEl(), g=videoGeom(el);
+  el.style.transition='transform .8s ease-out'; el.style.transform='';
+  if(!g) return;
+  stopTour(true);
+  wsSend({t:"nudge",x:-d.dx/g.dw,y:d.dy/g.dh});
+}
+const ptrUp=e=>{
+  pts.delete(e.pointerId);
+  if(pinch && pts.size<2) pinchCommit();
+  else if(drag && pts.size===0){ if(drag.on) dragCommit(); else drag=null; }
+};
+$('stage').addEventListener('pointerup',ptrUp); $('stage').addEventListener('pointercancel',ptrUp);
+
+let tapTimer=null;
+$('stage').addEventListener('click',e=>{
+  if(e.target.id!=='video'&&e.target.id!=='vcanvas') return;
+  if(pinch || Date.now()-pinchEnd<500) return;   // fine di un pizzico o trascinamento, non un tap
+  if(tapTimer){ clearTimeout(tapTimer); tapTimer=null; tapToCenter(e); return; }
+  // l'inseguimento parte subito: il box aggancia, ma tiene ferma la camera finche' puo' arrivare il secondo tocco
+  tapTimer=setTimeout(()=>{ tapTimer=null; },280);
+  tapTrack({target:e.target,clientX:e.clientX,clientY:e.clientY,f:hwVideoOn?shownSeq:-1});
+});
+
+$('b-home').onclick=()=>wsSend({t:"home"});
+$('s-reset').onclick=()=>{ toast('Reset camera…'); wsSend({t:"afReset"}); };
+$('s-hires').onclick=async()=>{
+  const btn=$('s-hires'); btn.disabled=true; toast('Scatto HD in corso…');
+  try{
+    const r=await fetch('/api/snapshot/hires');
+    // In errore il server risponde 200 con JSON {error}: non e' un'immagine.
+    if(!r.ok || !(r.headers.get('content-type')||'').startsWith('image/')){
+      const d=await r.json().catch(()=>({})); toast('Errore scatto HD: '+(d.error||r.status)); return;
+    }
+    downloadBlob(await r.blob(),'hires-'+Date.now()+'.jpg');
+    toast('Scatto HD salvato');
+  }catch(e){ toast('Errore: '+e.message); }
+  finally{ btn.disabled=false; }
+};
+
+// Chrome offre l'installazione solo in https: dalla LAN (http) resta il collegamento dal suo menu.
+let installer=null;
+window.addEventListener('beforeinstallprompt',e=>{ e.preventDefault(); installer=e; });
+let theme=themeNow();
+function showTheme(){
+  document.documentElement.style.colorScheme=theme;
+  document.querySelectorAll('#theme .btn').forEach(b=>{ const on=b.dataset.t===theme; b.classList.toggle('on',on); b.setAttribute('aria-pressed',on); });
+  document.querySelector('meta[name=theme-color]').content=getComputedStyle(document.body).backgroundColor;
+}
+$('theme').onclick=e=>{ const b=e.target.closest('.btn'); if(!b) return;
+  theme=b.dataset.t; try{ localStorage.setItem('theme',theme); }catch(e){} showTheme(); };
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',showTheme);
+showTheme();
+window.addEventListener('appinstalled',()=>{ $('sec-install').hidden=true; toast('App installata'); });
+$('sec-install').hidden=matchMedia('(display-mode: fullscreen), (display-mode: standalone)').matches && !document.fullscreenElement;
+$('s-install').onclick=()=>{
+  if(installer){ installer.prompt(); installer=null; }
+  else alert('Apri il menu ⋮ di Chrome e scegli "Aggiungi a schermata Home".'+(location.protocol==='https:' ? '' : '\nPer installarla come vera app apri la pagina dal suo indirizzo https.'));
+};
+$('s-apprestart').onclick=()=>{ if(!confirm('Riavviare l\'app?')) return;
+  toast('Riavvio app… (~3s)'); fetch('/api/app/restart').catch(()=>{});
+  setTimeout(()=>location.reload(), 4000); };
+$('s-reboot').onclick=()=>{ if(!confirm('Riavviare il box Android? (~40s)')) return;
+  toast('Riavvio Android… attendi ~40s'); fetch('/api/system/reboot').catch(()=>{}); };
+
+// Video HW (HEVC/H264) via WebCodecs su canvas; fallback MJPEG su <img>.
+let vws=null, vdec=null, hwVideoOn=false, hwGotKey=false, hwTs=0, hwRetry=null;
+let statsTimer=null, lastFrames=0, lastTs=0;
+function restartVideo(){ if(streaming && !hwVideoOn) $('video').src='/stream/mjpeg?'+Date.now(); }
+function hwFallback(){
+  hwVideoOn=false; hwGotKey=false; shownSeq=-1; trackQ=[]; hwSeq.clear();
+  try{ vdec&&vdec.state!=='closed'&&vdec.close(); }catch(e){} vdec=null;
+  try{ vws&&vws.close(); }catch(e){} vws=null;
+  $('vcanvas').style.display='none'; const img=$('video'); img.style.display='block';
+  if(streaming && !document.hidden) img.src='/stream/mjpeg?'+Date.now();
+}
+// Numero del frame camera sullo schermo: il tap lo manda al tracker e il riquadro aspetta il suo frame.
+const hwSeq=new Map(); let shownSeq=-1, trackQ=[];
+function hwDraw(frame){
+  const q=hwSeq.get(frame.timestamp); if(q!==undefined){ shownSeq=q; for(const k of hwSeq.keys()) if(k<=frame.timestamp) hwSeq.delete(k); }
+  const cv=$('vcanvas'); if(cv.width!==frame.displayWidth){ cv.width=frame.displayWidth; cv.height=frame.displayHeight; }
+  cv.getContext('2d').drawImage(frame,0,0); frame.close();
+  if(!hwVideoOn){ hwVideoOn=true; $('novid').style.display='none';
+    cv.style.display='block'; const img=$('video'); img.src=''; img.style.display='none'; }
+  let t=null; while(trackQ.length && trackQ[0].f<=shownSeq) t=trackQ.shift();
+  if(t) showTrack(t);
+}
+async function initHwVideo(){
+  if(!('VideoDecoder' in window)){ return; }              // niente WebCodecs -> resta MJPEG
+  if(vws) try{ vws.close(); }catch(e){}
+  try{
+    vws=new WebSocket(wsUrl('/video')); vws.binaryType='arraybuffer';
+    vws.onmessage=async ev=>{
+      if(typeof ev.data==='string'){                       // setup {video,mime}
+        const m=JSON.parse(ev.data); const codec=(m.mime==='video/hevc')?'hev1.1.6.L123.B0':'avc1.640028';   // livello 4.1/4.0: fino a 1080p
+        try{ const sup=await VideoDecoder.isConfigSupported({codec,optimizeForLatency:true});
+          if(!sup.supported){ toast('Codec non supportato dal browser → MJPEG'); hwFallback(); return; }
+        }catch(e){ hwFallback(); return; }
+        vdec=new VideoDecoder({output:hwDraw, error:e=>{ console.warn('vdec',e); hwFallback(); }});
+        try{ vdec.configure({codec,optimizeForLatency:true}); }catch(e){ hwFallback(); return; }
+        hwGotKey=false; hwTs=0; return;
+      }
+      if(!vdec||vdec.state!=='configured') return;
+      const u=new Uint8Array(ev.data), key=u[0]===1, seq=new DataView(ev.data).getUint32(1), data=u.subarray(5);
+      if(!hwGotKey){ if(!key) return; hwGotKey=true; }      // parti da un keyframe
+      hwSeq.set(hwTs,seq);
+      try{ vdec.decode(new EncodedVideoChunk({type:key?'key':'delta',timestamp:hwTs++,data})); }
+      catch(e){ hwFallback(); }
+    };
+    vws.onclose=()=>{ hwFallback();
+      // stream ancora attivo (drop tunnel / WS idle): ritenta HW dopo 2s
+      if(streaming && !document.hidden){ clearTimeout(hwRetry); hwRetry=setTimeout(()=>{ if(streaming&&!hwVideoOn&&!document.hidden) initHwVideo(); }, 2000); } };
+  }catch(e){ hwFallback(); }
+}
+// 720p di norma (HEVC adattivo: miglior qualita'/banda da mobile); HD = 1080p finche' non si
+// ricarica la pagina. Lo stream e' unico: la risoluzione vale per tutti i viewer.
+const RES_STD=[1280,720], RES_HD=[1920,1080];
+let hd=false;
+const canStream=()=> !window.PERMS || (window.PERMS.caps&&window.PERMS.caps.stream);
+function setRes([w,h]){
+  // senza permesso "stream" si vede comunque: /video e /stream/mjpeg riattivano l'ultima risoluzione
+  if(canStream()) return fetch(`/stream/start?w=${w}&h=${h}&fps=30`).catch(()=>{});
+}
+function startStream(){
+  setRes(hd?RES_HD:RES_STD);
+  const img=$('video'); img.onload=()=>{ $('novid').style.display='none'; };
+  img.src='/stream/mjpeg?'+Date.now();
+  streaming=true; $('b-power').classList.add('on');
+  if(!statsTimer) statsTimer=setInterval(loadStats,1000);
+  setTimeout(initHwVideo, 700);   // prova HEVC HW; se va, sostituisce MJPEG col canvas
+}
+function stopStream(){
+  streaming=false; clearTimeout(hwRetry); hwRetry=null;
+  hwFallback(); $('video').src=''; fetch('/stream/stop').catch(()=>{});
+  $('b-power').classList.remove('on'); $('novid').style.display='grid';
+  $('stat').textContent='—'; clearInterval(statsTimer); statsTimer=null;
+  stopRecord();
+}
+$('b-power').onclick=()=> streaming?stopStream():startStream();
+$('hd').onclick=async()=>{
+  if(!canStream()){ toast('Permesso negato: '+capLabel('stream')); return; }
+  hd=!hd; $('hd').classList.toggle('on',hd);
+  toast(hd?'HD 1080p…':'720p…');
+  if(streaming){ await setRes(hd?RES_HD:RES_STD); restartVideo(); } else startStream();
+};
+
+async function loadStats(){
+  try{ const s=await getJson('/api/stream/stats');
+    const now=Date.now(),df=s.frames-lastFrames,dt=(now-lastTs)/1000;
+    const fps=dt>0?df/dt:0; lastFrames=s.frames; lastTs=now;
+    const txt=`${s.width}×${s.height} · ${fps.toFixed(0)} fps`;
+    $('stat').textContent=txt;
+  }catch(e){}
+}
+const nm=s=>s.replace(/_/g,' ');
+async function loadControls(){
+  try{ const d=await getJson('/api/controls'); const box=$('imgctrls');
+    if(!d.controls||!d.controls.length){ box.textContent='(nessun controllo / stream non aperto)'; return; }
+    // Il firmware del clone IGNORA questi (pixel-test 2026-06-24 + sweep V4L2 2026-07-03,
+    // gain incluso: delta luma ~0 a 0/4/8/14). Vivo solo backlight (e solo al rialzo).
+    // zoom: doppione della leva
+    const DEAD=new Set(['brightness','contrast','hue','white_balance','sharpness','power_line_freq','gain','zoom']);
+    const ctrls=d.controls.filter(c=>!DEAD.has(c.name));
+    if(!ctrls.length){ box.textContent='(nessun controllo efficace su questo firmware)'; return; }
+    box.innerHTML=ctrls.map(c=> c.toggle
+      ? `<div class="sg"><label>${nm(c.name)}</label><span class="tog">
+           <button class="btn" onclick="setCtrl(${c.id},1)">On</button>
+           <button class="btn" onclick="setCtrl(${c.id},0)">Off</button></span><span class="v"></span></div>`
+      : `<div class="sg"><label>${nm(c.name)}</label>
+           <input type="range" min="${c.min}" max="${c.max}" value="${c.cur}"
+                  oninput="this.nextElementSibling.textContent=this.value"
+                  onchange="setCtrl(${c.id},this.value)">
+           <span class="v">${c.cur}</span></div>`
+    ).join('');
+  }catch(e){ $('imgctrls').textContent='errore: '+e.message; }
+}
+function setCtrl(id,val){ wsSend({t:"ctrl",id:+id,value:+val}); }
+
+// Luminosita'/gamma software sul canale Y in pipeline, persistita sul box. Con AE attivo il
+// gain lo pilota il nativo (loop su luma media) e lo slider diventa il target.
+let lumaAe=false;
+function reflectAe(){ $('l-ae').classList.toggle('on',lumaAe); $('l-ae').textContent=lumaAe?'Auto: acceso':'Auto: spento'; }
+function lumaLabels(){
+  $('l-gainv').textContent=$('l-gain').value+'%';
+  $('l-gammav').textContent=($('l-gamma').value/100).toFixed(2);
+}
+async function loadLuma(){
+  try{ const d=await getJson('/api/luma');
+    $('l-gain').value=d.gain; $('l-gamma').value=d.gamma; lumaLabels();
+    lumaAe=!!d.ae; reflectAe();
+  }catch(e){}
+}
+async function setLuma(){
+  const d=await getJson(`/api/luma?gain=${$('l-gain').value}&gamma=${$('l-gamma').value}&ae=${lumaAe?1:0}`).catch(()=>null);
+  if(!(d&&d.ok)) toast('Errore luminosità software');
+}
+for(const id of ['l-gain','l-gamma']){ $(id).oninput=lumaLabels; $(id).onchange=setLuma; }
+$('l-ae').onclick=()=>{ lumaAe=!lumaAe; reflectAe(); setLuma(); };
+$('l-reset').onclick=()=>{
+  $('l-gain').value=100; $('l-gamma').value=100; lumaLabels();
+  lumaAe=false; reflectAe();
+  setLuma();
+};
+
+async function loadLights(){
+  try{ const d=await getJson('/api/lights'); const box=$('lights');
+    if(!d.lights||!d.lights.length){ box.textContent='(nessuna luce disponibile)'; return; }
+    box.innerHTML=d.lights.map(light=>{
+      const isOn=light.state==='on'; const isUnavail=light.state==='unavailable';
+      const btnClass=`btn light-btn${isOn?' on':''}${isUnavail?' unavail':''}`;
+      return `<button class="${btnClass}" onclick="toggleLight('${light.entityId}')" ${isUnavail?'disabled':''}>
+        ${light.label}${isUnavail?' (non disponibile)':isOn?' accesa':''}</button>`;
+    }).join('');
+  }catch(e){ $('lights').textContent='errore: '+e.message; }
+}
+function toggleLight(id){
+  getJson('/api/lights/toggle?id='+encodeURIComponent(id)).then(d=>{
+    if(d.ok){ toast('Luce aggiornata'); loadLights(); }
+    else toast('Errore: '+(d.error||'?'));
+  }).catch(()=>toast('Errore toggleLight'));
+}
+
+// Accessi: l'identita' arriva dall'header scritto dal proxy con login. I permessi sono applicati lato server; qui la UI li riflette soltanto.
+window.PERMS=null;
+const CAP_LABELS={ptz:'PTZ',stream:'Stream',image:'Immagine',snapshot:'Foto',presets:'Preset',lights:'Luci',system:'Sistema'};
+function capLabel(c){ return CAP_LABELS[c]||c; }
+function show(id,on){ $(id).style.display=on?'':'none'; }
+
+async function loadWhoami(){
+  try{ applyPerms(await getJson('/api/access/whoami')); }catch(e){}
+}
+function applyPerms(w){
+  if(!w||!w.caps) return; window.PERMS=w; const c=w.caps;
+  if(w.blocked){ showBlocked(); return; }
+  show('hd', c.stream);
+  show('sec-lights', c.lights);
+  show('sec-system', c.system);
+  show('sec-image', c.image);
+  // Camera: bottoni misti (reset=stream, foto=snapshot); sezione nascosta se nulla e' permesso
+  show('s-reset', c.stream); show('s-hires', c.snapshot); show('s-rec', c.snapshot);
+  show('sec-camera', c.stream||c.snapshot);
+  setDriveEnabled('stick', c.ptz); setDriveEnabled('lever', c.ptz);
+  show('b-home', c.ptz);
+  show('b-pre', c.presets);
+  const role=w.admin?'amministratore':(w.lan?'LAN':'utente');
+  $('acc-me').textContent='Sei: '+(w.display||'?')+' — '+role;
+  show('acc-hint', w.admin);
+}
+function setDriveEnabled(id,on){ const el=$(id);
+  el.style.opacity=on?'':'0.35'; el.style.pointerEvents=on?'':'none'; }
+
+let blockedShown=false;
+function showBlocked(){
+  if(blockedShown) return; blockedShown=true;
+  try{ stopStream(); }catch(e){}
+  const d=document.createElement('div');
+  d.style.cssText='position:fixed;inset:0;z-index:999;display:grid;place-items:center;text-align:center;'+
+    'background:var(--bg);color:var(--fg);padding:24px;';
+  d.innerHTML='<div><h2 style="margin:12px 0;font:400 30px var(--title)">Accesso bloccato</h2>'+
+    '<p style="color:var(--mut);max-width:340px">L\'amministratore ha bloccato questo accesso. '+
+    'Contatta il proprietario della camera.</p></div>';
+  document.body.appendChild(d);
+}
+
+// Lista utenti collegati + gestione (admin), in poll finche' la vista settaggi e' aperta.
+let accTimer=null;
+async function loadAccess(){
+  try{ renderAccess(await getJson('/api/access/list')); }
+  catch(e){ $('acclist').textContent='errore caricamento accessi'; }
+}
+function renderAccess(d){
+  const box=$('acclist'); box.innerHTML='';
+  const admin=!!d.admin;
+  if(!d.users||!d.users.length){ box.textContent=admin?'nessun utente':'nessun altro collegato'; return; }
+  d.users.forEach(u=>{
+    const row=document.createElement('div'); row.className='pitem'; row.style.flexWrap='wrap';
+    const dot=u.connected?'●':'○';
+    const tags=[]; if(u.you)tags.push('tu'); if(u.lan)tags.push('LAN'); if(u.isAdmin)tags.push('admin');
+    if(u.blocked)tags.push('<span style="color:var(--del)">bloccato</span>');
+    const head=document.createElement('div');
+    head.style.cssText='flex:1 1 100%;display:flex;align-items:center;gap:8px;min-width:0;';
+    head.innerHTML=`<span>${dot}</span><b style="word-break:break-all">${esc(u.display)}</b>`+
+      (tags.length?` <small style="color:var(--mut)">(${tags.join(', ')})</small>`:'');
+    row.appendChild(head);
+    // Gestione: solo admin, solo su email remote diverse da se stesso e non protette
+    if(admin && u.email && !u.you && !u.locked){
+      const ctr=document.createElement('div');
+      ctr.style.cssText='flex:1 1 100%;display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;';
+      (d.capList||[]).forEach(cap=>{
+        const on=u.caps&&u.caps[cap]; const b=document.createElement('button');
+        b.className='btn'+(on?' p':''); b.textContent=capLabel(cap);
+        b.style.cssText='padding:5px 9px;font-size:12px;'+(u.blocked?'opacity:.4;':'');
+        b.disabled=!!u.blocked;
+        b.onclick=()=>toggleCap(u,cap,!on,d);
+        ctr.appendChild(b);
+      });
+      const blk=document.createElement('button');
+      blk.className='btn'+(u.blocked?'':' stop'); blk.textContent=u.blocked?'Sblocca':'Blocca';
+      blk.style.cssText='padding:5px 9px;font-size:12px;';
+      blk.onclick=()=>setAccess(u.email,{blocked:u.blocked?'0':'1'});
+      ctr.appendChild(blk);
+      row.appendChild(ctr);
+    }
+    box.appendChild(row);
+  });
+}
+function toggleCap(u,cap,on,d){
+  const caps=(d.capList||[]).filter(c=> c===cap ? on : (u.caps&&u.caps[c]));
+  setAccess(u.email,{caps:caps.join(',')});
+}
+function setAccess(email,params){
+  const q=new URLSearchParams(Object.assign({email},params)).toString();
+  getJson('/api/access/set?'+q).then(r=>{
+    toast(r.ok?'Permessi aggiornati':'Modifica rifiutata'); loadAccess();
+  }).catch(()=>toast('Errore aggiornamento'));
+}
+function startAccPoll(){ loadAccess(); clearInterval(accTimer); accTimer=setInterval(loadAccess,4000); }
+function stopAccPoll(){ clearInterval(accTimer); accTimer=null; }
+
+// Viste mutuamente esclusive: drive (default) | settings | presets
+function toggleMode(){
+  document.body.classList.remove('premode'); $('b-pre').classList.remove('on');
+  const on=document.body.classList.toggle('setmode');
+  $('b-mode').classList.toggle('on',on); $('fab').classList.toggle('on',on);
+  if(on){ loadControls(); loadLuma(); loadWhoami(); startAccPoll(); } else stopAccPoll();
+}
+function togglePre(){
+  document.body.classList.remove('setmode'); $('b-mode').classList.remove('on'); $('fab').classList.remove('on');
+  stopAccPoll();
+  const on=document.body.classList.toggle('premode');
+  $('b-pre').classList.toggle('on',on);
+  if(on) wsSend({t:"presetList"});
+}
+$('b-mode').onclick=toggleMode; $('fab').onclick=toggleMode;
+$('b-pre').onclick=togglePre;
+
+let presetList=[], selPreset=null, fishData={};
+let openTanks=null;   // null = mai scelto: si apre la prima vasca
+try{ const a=JSON.parse(localStorage.getItem('openTanks')); if(Array.isArray(a)) openTanks=new Set(a); }catch(e){}
+const tankOf=id=>(fishData.tanks||{})[id];
+const SMALL='99';   // la voce del branco di piccoli
+const fishName=(id,c)=>{ const t=tankOf(id)||{}; return (t.names||{})[c] || (String(c)===SMALL ? 'Piccoli' : 'Pesce '+(Object.keys(t.fish||{}).indexOf(String(c))+1)); };
+const plural=(n,one,many)=>n+' '+(n===1?one:many);
+const setText=(el,t)=>{ if(el.textContent!==t) el.textContent=t; };
+// Qualsiasi comando alla camera interrompe la ricerca, che dura anche 20 minuti.
+function searching(){ if(fishData.busy!==-3) return false; toast('Ricerca in corso: prima premi Ferma'); return true; }
+
+// Le schede restano nel DOM e si aggiornano sul posto: arrivano messaggi ogni pochi secondi e
+// ricrearle farebbe sfarfallare le foto e perdere il focus.
+function syncKids(box,keys,make){
+  const old=box._kids||(box._kids=new Map());
+  old.forEach((el,k)=>{ if(!keys.includes(k)){ el.remove(); old.delete(k); } });
+  keys.forEach((k,i)=>{
+    let el=old.get(k); if(!el) old.set(k,el=make(k));
+    if(box.children[i]!==el) box.insertBefore(el,box.children[i]||null);
+  });
+  return old;
+}
+function setPic(img,url){
+  if(img._url===url) return;
+  img._url=url; img.onload=()=>{ img._ok=true; img.hidden=false; }; img.onerror=()=>{ img._ok=false; img.hidden=true; };
+  img.src=url;
+}
+function renderPresets(list){
+  presetList=list||[];
+  if(!openTanks && presetList.length) openTanks=new Set([presetList[0].id]);
+  const cards=syncKids($('plist'),presetList.map(p=>p.id),makeTank);
+  presetList.forEach(p=>updateTank(cards.get(p.id),p));
+  $('p-empty').hidden=!!presetList.length;
+  setText($('p-empty'), fishData.busy===-3 ? 'Le vasche trovate compariranno qui.'
+    : 'Nessun acquario salvato. Accendi le luci delle vasche e premi Trova acquari.');
+  renderWork();
+}
+function makeTank(id){
+  const card=document.createElement('article'); card.className='tank';
+  card.innerHTML=`<div class="thead"><button class="tgo"><img alt="" hidden><span>Vai qui</span></button>
+    <h3><button class="ttog" aria-controls="tank-${+id}"><span><b></b><span class="trow" aria-hidden="true"></span><span class="tsum"></span></span><i aria-hidden="true"></i></button></h3></div>
+    <div class="tbody" id="tank-${+id}"><p class="pill tnote"></p><p class="pill thint">Tocca un pesce nel video per aggiungerlo. Tocca la foto per cercare e seguire il pesce, il nome per cambiarlo. Due voci con lo stesso nome diventano una sola.</p>
+    <div class="fishes"></div>
+    <div class="tacts"><button class="btn troll">Appello qui</button><button class="btn there">Usa questa inquadratura</button><button class="btn tren">Rinomina</button><button class="btn del">Elimina</button></div></div>`;
+  const on=(q,f)=>{ card.querySelector(q).onclick=()=>f(card._p); };
+  on('.tgo',p=>{ if(searching()) return; stopTour(); selPreset=id; renderPresets(presetList); wsSend({t:"presetGo",id}); toast('Vado a '+p.name); });
+  on('.ttog',()=>{
+    openTanks.has(id) ? openTanks.delete(id) : openTanks.add(id);
+    try{ localStorage.setItem('openTanks',JSON.stringify([...openTanks])); }catch(e){}
+    updateTank(card,card._p);
+  });
+  on('.troll',p=>{ if(searching()) return; stopTour(); selPreset=id; renderPresets(presetList); wsSend({t:"rollCall",id}); toast('Appello: '+p.name); });
+  on('.there',p=>{ if(searching()) return; if(confirm('Salvare l\'inquadratura attuale come posizione di "'+p.name+'"?')){ wsSend({t:"presetHere",id}); toast('Posizione aggiornata'); } });
+  on('.tren',p=>{ const n=prompt('Nome posizione:',p.name); if(n!==null) wsSend({t:"presetRename",id,name:n}); });
+  on('.del',p=>{ if(confirm('Eliminare "'+p.name+'"?')) wsSend({t:"presetDel",id}); });
+  return card;
+}
+function updateTank(card,p){
+  card._p=p;
+  const q=s=>card.querySelector(s), tk=tankOf(p.id), fish=(tk&&tk.fish)||{}, cls=Object.keys(fish);
+  const busy=fishData.busy===p.id, finding=busy && fishData.finding!==undefined, open=openTanks.has(p.id);
+  const big=cls.filter(c=>c!==SMALL), small=(fish[SMALL]||{}).n||0, miss=big.filter(c=>!fish[c].seen).length, sm=fish[SMALL]||{};
+  const of=(s,n,one,many)=>s<n ? s+' '+many+' su '+n : plural(n,one,many);   // quanti se ne sono visti, di quanti sono
+  card.classList.toggle('sel',p.id===selPreset);
+  setPic(q('.tgo img'),`/api/fish/thumb?p=${p.id}&v=${p.pan}_${p.tilt}_${p.zoom}_${(tk&&tk.at)||0}`);
+  q('.tgo').setAttribute('aria-label','Vai qui: '+p.name);
+  q('.ttog').setAttribute('aria-expanded',open);
+  q('.tbody').hidden=!open;
+  setText(q('.ttog b'),p.name);
+  setText(q('.tsum'), finding ? 'Cerco un pesce…' : busy ? 'Appello in corso…'
+    : cls.length ? [big.length ? of(big.length-miss,big.length,'pesce','pesci') : '', small ? of(sm.seen||0,small,'piccolo','piccoli') : ''].filter(Boolean).join(' · ') : tk ? 'Nessun pesce visto' : fishData.tanks ? 'Appello da fare' : '');
+  // un pesciolino per ogni pesce: vuoto se all'appello non s'e' visto, rosso se lo sto cercando
+  const row=big.slice(0,24).map(c=>finding && +fishData.finding===+c ? 'hunt' : fish[c].seen ? '' : 'miss');
+  if(card._row!==row.join()){ card._row=row.join(); q('.trow').innerHTML=row.map(k=>`<svg viewBox="-42 -20 76 40" class="${k}"><path d="${FISH}"/></svg>`).join(''); }
+  setText(q('.tnote'), finding ? 'Cerco '+fishName(p.id,fishData.finding)+', fino a 30 secondi…' : busy ? 'Appello in corso…'
+    : !tk ? 'Pesci mai contati. Premi Appello qui per iniziare.'
+    : !tk.at && !tk.tried ? 'Pesci aggiunti toccandoli nel video. Premi Appello qui per contarli tutti.'
+    : !tk.at ? 'Nessun pesce visto: forse la luce era spenta. Riprova a vasca accesa.'
+    : 'Ultimo appello: '+ago(tk.at)+'.'+(tk.tried>tk.at ? ' Poi un tentativo al buio, senza vedere pesci.' : cls.length ? '' : ' Nessun pesce visto.'));
+  q('.thint').hidden=!cls.length;
+  const tiles=syncKids(q('.fishes'),cls,c=>makeFish(p.id,c));
+  cls.forEach(c=>{
+    const el=tiles.get(c), f=fish[c], nm=fishName(p.id,c), hunt=finding && +fishData.finding===+c, img=el.querySelector('img');
+    el.classList.toggle('miss',!f.seen); el.classList.toggle('hunt',hunt);
+    // la foto non cambia piu' dopo la prima cattura: si richiede solo se mancava
+    if(!img._ok) setPic(img,`/api/fish/thumb?p=${p.id}&c=${c}&v=${tk.at||0}`);
+    setText(el.querySelector('.ffind span'), hunt ? 'Cerco…' : c===SMALL ? plural(f.seen||0,'visto','visti')+(f.seen<f.n ? ' su '+f.n : '') : f.seen ? 'Visto' : f.last ? 'Visto '+ago(f.last) : 'Non visto');
+    el.querySelector('.ffind').setAttribute('aria-label','Cerca e segui '+nm+(f.seen ? '' : ', non visto all\'ultimo appello'));
+    setText(el.querySelector('.fname span'),nm);
+    el.querySelector('.fname').setAttribute('aria-label','Rinomina '+nm);
+    el.querySelector('.fdel').setAttribute('aria-label','Togli '+nm);
+  });
+}
+// Dopo un tocco: in che voce e' finito il pesce, e i modi per correggere subito.
+let pick=null;
+function showPick(k,text){
+  pick=k; const b=$('pick'); b.firstElementChild.textContent=text; b.hidden=false;
+  $('k-other').hidden=k.new; $('k-del').hidden=!k.new;
+  clearTimeout(b._t); b._t=setTimeout(()=>b.hidden=true,8000);
+}
+const pickDone=o=>{ $('pick').hidden=true; wsSend({...o,id:pick.tank,cls:pick.id}); };
+$('k-name').onclick=()=>{ const n=prompt('Nome di questo pesce:',fishName(pick.tank,pick.id)); if(n!==null) pickDone({t:"fishName",name:n}); };
+$('k-other').onclick=()=>pickDone({t:"fishOther"});
+$('k-del').onclick=()=>pickDone({t:"fishDel"});
+function makeFish(id,c){
+  const el=document.createElement('div'); el.className='fish';
+  el.innerHTML='<button class="ffind"><img alt="" hidden><span></span></button><button class="fname"><span></span><i aria-hidden="true">✎</i></button><button class="fdel">Togli</button>';
+  const rename=()=>{
+    const p=presetList.find(x=>x.id===id), n=prompt('Nome di questo pesce in "'+(p?p.name:'')+'":',fishName(id,c));
+    if(n!==null) wsSend({t:"fishName",id,cls:+c,name:n});
+  };
+  el.querySelector('.ffind').onclick=()=>{ if(searching()) return; stopTour(); selPreset=id; renderPresets(presetList);
+    wsSend({t:"fishFind",id,cls:+c}); toast('Cerco '+fishName(id,c)+', fino a 30 secondi…'); };
+  el.querySelector('.fname').onclick=rename;
+  el.querySelector('.fdel').onclick=()=>{ if(confirm('Togliere "'+fishName(id,c)+'" da questo acquario?')) wsSend({t:"fishDel",id,cls:+c}); };
+  el.oncontextmenu=e=>{ e.preventDefault(); rename(); };
+  return el;
+}
+function renderWork(){
+  const d=fishData, on=d.busy!==undefined && d.busy!==-1, scan=d.busy===-3;
+  const p=presetList.find(x=>x.id===d.busy), where=p ? p.name : 'vasca';
+  $('p-work').hidden=!on;
+  $('p-find').setAttribute('aria-disabled',on); $('p-roll').setAttribute('aria-disabled',on); $('p-save').setAttribute('aria-disabled',on);
+  if(!on) return;
+  const step=d.fishing||(scan && d.step), [i,n]=step ? String(step).split('/').map(Number) : [];
+  setText($('p-what'), scan ? d.fishing ? `Fase 2 di 2: raccolgo i pesci, vasca ${i} di ${n}` : 'Fase 1 di 2: cerco le vasche'+(step ? `, ${i} di ${n}` : '…')
+    : d.finding!==undefined ? 'Cerco '+fishName(d.busy,d.finding)+' in '+where : 'Appello: '+where+(n>1 ? `, ${i} di ${n}` : ''));
+  setText($('p-info'), scan ? (d.found ? plural(d.found,'vasca trovata','vasche trovate')+'. ' : '')+'Se muovi la camera, la ricerca si ferma.'
+    : d.finding!==undefined ? 'Fino a 30 secondi.' : d.busy>=0 ? (d.count ? plural(d.count,'pesce visto','pesci visti')+' finora. ' : '')+'Fino a 50 secondi per vasca. Se muovi la camera, si ferma.' : '');
+  const bar=$('p-bar');   // il passo i e' ancora in corso: piena solo a lavoro finito
+  if(n>0){ bar.max=n; bar.value=Math.max(0,i-1); } else bar.removeAttribute('value');
+  const k=[d.busy,step,d.finding].join(); if(work.k!==k) work={k,t:Date.now()};
+  work.i=Math.max(0,(i||1)-1); work.n=n||1; work.ms=scan && !d.fishing ? 0 : d.finding!==undefined ? 30000 : 50000;
+  growShoal();
+}
+// Il box dice solo a che vasca e': dentro la vasca la S cresce col tempo previsto, senza mai arrivare in fondo da sola.
+let work={};
+function growShoal(){ if(!$('p-work').hidden) fillShoal((work.i+(work.ms ? Math.min(.95,(Date.now()-work.t)/work.ms) : 0))/work.n); }
+setInterval(growShoal,1000);
+function ago(t){ const m=Math.round((Date.now()-t)/60000); return m<1 ? 'adesso' : m<60 ? m+' min fa' : m<1440 ? Math.round(m/60)+' h fa' : Math.round(m/1440)+' g fa'; }
+function esc(s){ const d=document.createElement('div'); d.textContent=s==null?'':s; return d.innerHTML; }
+$('p-find').onclick=()=>{ if(searching()) return;
+  stopTour(); wsSend({t:"findTanks"}); toast('Cerco gli acquari nella stanza…'); };
+$('p-stop').onclick=()=>{ stopTour(); wsSend({t:"trackStop"}); };
+$('p-roll').onclick=()=>{ if(searching()) return; if(!presetList.length){ toast('Prima trova gli acquari'); return; } stopTour(); wsSend({t:"rollCall"}); toast('Appello di tutti gli acquari…'); };
+$('p-save').onclick=()=>{ if((fishData.busy??-1)!==-1){ toast('Lavoro in corso: prima premi Ferma'); return; } const n=prompt('Nome della vasca (vuoto = automatico):',''); if(n===null) return; wsSend({t:"presetSave",name:n||undefined}); toast('Vasca aggiunta: ora premi Appello qui per contare i pesci'); };
+
+// Tour lato FE (vive quanto la pagina); si ferma al toggle o al primo comando manuale.
+// "Esplora": dal FOV stimato allo zoom del preset (stesso modello del tap-to-center) ricava un
+// post-zoom che rende il riquadro ~2,5 inquadrature di larghezza, poi lo percorre a serpentina
+// guidando lo stick analogico (open-loop sulla velocita' REL; ogni giro riparte da un ABS).
+let tourRun=0, tourOn=false;
+const tourWait=(ms,run)=>new Promise(r=>setTimeout(r,ms)).then(()=>{ if(run!==tourRun) throw 'stop'; });
+
+async function explore(p, run){
+  const H1=hfovAt(p.zoom), V1=H1*9/16;
+  let z2=p.zoom; while(z2<L.zoomMax && hfovAt(z2)>H1/2.5) z2=Math.min(L.zoomMax,z2+64);
+  const H2=hfovAt(z2), V2=H2*9/16;
+  const W=Math.max(0,H1-H2), Hh=Math.max(0,V1-V2);   // escursione del centro, gradi
+  const rel=ptSpeed(z2,0)/3600;                     // gradi/s dello stick pieno a questo zoom
+  const sp=clamp(H2/8, 0.25*rel, rel);              // un'inquadratura in ~8s
+  const k=sp/rel;
+  st.pan=clamp(p.pan-W/2*3600, L.panMin, L.panMax);
+  st.tilt=clamp(p.tilt+Hh/2*3600, L.tiltMin, L.tiltMax);
+  st.zoom=z2; sendAbs(); reflectZoom();
+  await tourWait(4500,run);   // ABS e zoom arrivano
+  const rows=Hh>1 ? Math.ceil(Hh/(0.7*V2))+1 : 1, step=rows>1 ? Hh/(rows-1) : 0;
+  for(let r=0;r<rows;r++){
+    if(W>1){ autoVec=[(r%2?-1:1)*k,0]; await tourWait(W/sp*1000,run); }
+    if(r<rows-1){ autoVec=[0,-k]; await tourWait(step/sp*1000,run); }
+    autoVec=null; await tourWait(600,run);
+  }
+  if(W<=1 && Hh<=1) await tourWait(8000,run);   // riquadro gia' piu' stretto dell'inquadratura
+}
+
+async function startTour(){
+  if(!presetList.length){ toast('Nessuna posizione salvata'); return; }
+  stopTour(true); const run=tourRun; tourOn=true;
+  $('p-tour').classList.add('on'); $('p-tour').textContent='■ Tour';
+  const mode=$('p-mode').value, dwell=(+$('p-dwell').value||10)*1000;
+  try{
+    if(mode==='one'){
+      const p=presetList.find(x=>x.id===selPreset)||presetList[0];
+      toast('Esploro '+p.name); for(;;) await explore(p,run);
+    }
+    for(let i=0;;i++){
+      const p=presetList[i%presetList.length];
+      if(mode==='all'){ toast('Esploro '+p.name); await explore(p,run); }
+      else { wsSend({t:"presetGo",id:p.id}); toast('Tour: '+p.name); await tourWait(dwell,run); }
+    }
+  }catch(e){}
+}
+function stopTour(silent){
+  tourRun++; autoVec=null;
+  if(!tourOn) return;
+  tourOn=false;
+  $('p-tour').classList.remove('on'); $('p-tour').textContent='▶ Tour';
+  if(!silent) toast('Tour fermato');
+}
+$('p-tour').onclick=()=>{ if(tourOn) stopTour(); else if(!searching()) startTour(); };
+$('p-mode').onchange=()=>{ show('p-dwell', $('p-mode').value==='cycle'); };
+show('p-dwell', false);
+document.addEventListener('pointerdown',e=>{
+  if(tourOn && e.target.closest('#stick,#lever,#b-home')) stopTour();
+});
+// Schermo intero: nasconde le barre del browser e, dove si puo' (Android), blocca l'orizzontale.
+async function toggleFs(){
+  const el=document.documentElement;
+  try{
+    if(!document.fullscreenElement){
+      await (el.requestFullscreen ? el.requestFullscreen({navigationUI:'hide'}) : el.webkitRequestFullscreen());
+      try{ await screen.orientation.lock('landscape'); }catch(e){}
+    } else {
+      try{ screen.orientation.unlock(); }catch(e){}
+      await (document.exitFullscreen ? document.exitFullscreen() : document.webkitExitFullscreen());
+    }
+  }catch(e){ toast('Schermo intero non disponibile'); }
+}
+document.addEventListener('fullscreenchange',()=>{
+  const on=!!document.fullscreenElement; $('fs').classList.toggle('on',on); $('b-fs').classList.toggle('on',on);
+});
+$('b-fs').onclick=toggleFs; $('fs').onclick=toggleFs;
+// Schermo intero: dopo 5 s senza tocchi stick e leva spariscono; il primo tocco li fa solo
+// ricomparire (non deve partire un inseguimento o un centraggio sul video).
+let hudT=null, eatClick=false;
+function hudWake(){
+  document.body.classList.remove('hud-off'); clearTimeout(hudT);
+  if(document.fullscreenElement) hudT=setTimeout(function hide(){
+    if(input.jx||input.jy||input.z) hudT=setTimeout(hide,1000); else document.body.classList.add('hud-off');
+  },5000);
+}
+document.addEventListener('pointerdown',e=>{
+  eatClick=document.body.classList.contains('hud-off');
+  if(eatClick) e.stopPropagation();
+  hudWake();
+},true);
+document.addEventListener('pointerup',()=>{ if(!eatClick) hudWake(); },true);
+document.addEventListener('click',e=>{ if(eatClick){ eatClick=false; e.stopPropagation(); } },true);
+document.addEventListener('fullscreenchange',hudWake);
+
+// Registrazione clip lato client (MediaRecorder, WebM)
+let mediaRecorder=null, recordChunks=[], isRecording=false, recordTimer=null, recordAnimId=null;
+
+function startRecord(){
+  const cv=$('vcanvas'), img=$('video');
+  let src=cv, ctx=null;
+  if(!(hwVideoOn && cv.style.display!=='none')){   // fallback MJPEG: canvas d'appoggio che copia l'<img>
+    src=document.createElement('canvas');
+    src.width=img.naturalWidth||640; src.height=img.naturalHeight||480;
+    ctx=src.getContext('2d');
+  }
+  const mimeType=['video/webm;codecs=vp9','video/webm;codecs=vp8','video/webm'].find(t=>MediaRecorder.isTypeSupported(t));
+  if(!mimeType){ toast('Nessun codec WebM supportato'); return; }
+
+  recordChunks=[];
+  mediaRecorder=new MediaRecorder(src.captureStream(25),{mimeType});
+  mediaRecorder.ondataavailable=e=>{ if(e.data.size>0) recordChunks.push(e.data); };
+  mediaRecorder.onstop=()=>{
+    downloadBlob(new Blob(recordChunks,{type:mimeType}),'clip-'+Date.now()+'.webm');
+    toast('Clip salvata');
+    mediaRecorder=null;
+  };
+  mediaRecorder.start();
+  isRecording=true;
+  if(ctx){
+    const copyFrame=()=>{
+      if(!isRecording) return;
+      if(img.naturalWidth>0) try{ ctx.drawImage(img,0,0); }catch(e){}
+      recordAnimId=requestAnimationFrame(copyFrame);
+    };
+    recordAnimId=requestAnimationFrame(copyFrame);
+  }
+
+  const btn=$('s-rec'); let seconds=0;
+  btn.textContent='⏹ Stop'; btn.classList.add('recording');
+  recordTimer=setInterval(()=>{ btn.textContent=`⏹ Stop (${++seconds}s)`; },1000);
+}
+function stopRecord(){
+  if(!isRecording) return;
+  isRecording=false;
+  clearInterval(recordTimer); recordTimer=null;
+  if(mediaRecorder && mediaRecorder.state!=='inactive') mediaRecorder.stop();
+  cancelAnimationFrame(recordAnimId); recordAnimId=null;
+  const btn=$('s-rec'); btn.textContent='Registra'; btn.classList.remove('recording');
+}
+$('s-rec').onclick=()=> isRecording?stopRecord():startRecord();
+
+(async()=>{ await loadWhoami(); wsConnect(); startStream(); updateTelemetry(); loadLights(); })();
+</script>
+</body>
+</html>

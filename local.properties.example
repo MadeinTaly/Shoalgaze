@@ -1,0 +1,17 @@
+# Copy to local.properties (never committed). Everything here is optional except sdk.dir.
+sdk.dir=/path/to/Android/Sdk
+
+# Remote access through a reverse proxy with login. Leave empty: the app answers only on the local network.
+# The proxy MUST always overwrite these headers, or a remote client could forge them.
+#   Cloudflare Access:  cf-access-authenticated-user-email   cf-connecting-ip
+#   Authelia:           remote-email                         x-forwarded-for
+#   oauth2-proxy:       x-forwarded-email                    x-forwarded-for
+access.email.header=
+access.ip.header=
+# This user is always an administrator
+admin.email=
+
+# Home Assistant switches shown in the page: Label=switch.entity;Other=switch.other
+ha.url=
+ha.token=
+ha.lights=
