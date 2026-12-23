@@ -31,6 +31,13 @@ class StreamingService : Service() {
         private const val STOP_HANG_MS = 8_000L   // uno stop normale dura meno di 2 s, i trasferimenti USB scadono dopo 5
         private const val HANG_MS = 45_000L   // un giro normale, reset USB compreso, sta sotto i 20 s
 
+        /** Perche' il processo va riavviato, null = tutto bene. [stop] = inizio dello stop in corso, 0 = nessuno. */
+        internal fun hung(now: Long, stop: Long, beat: Long) = when {
+            stop > 0 && now - stop > STOP_HANG_MS -> "stop del video appeso"
+            now - beat > HANG_MS -> "camera bloccata"
+            else -> null
+        }
+
         fun start(ctx: Context) {
             val svc = Intent(ctx, StreamingService::class.java)
             if (Build.VERSION.SDK_INT >= 26) ctx.startForegroundService(svc) else ctx.startService(svc)
@@ -112,8 +119,7 @@ class StreamingService : Service() {
         Thread {
             while (watchdogRunning) {
                 try { Thread.sleep(1000) } catch (_: InterruptedException) { break }
-                val now = SystemClock.elapsedRealtime(); val stop = UvcNative.stoppingSince
-                val why = if (stop > 0 && now - stop > STOP_HANG_MS) "stop del video appeso" else if (now - beat > HANG_MS) "camera bloccata" else continue
+                val why = hung(SystemClock.elapsedRealtime(), UvcNative.stoppingSince, beat) ?: continue
                 Log.e(TAG, "$why: riavvio il processo"); Process.killProcess(Process.myPid())
             }
         }.apply { name = "guardiano"; isDaemon = true; start() }
