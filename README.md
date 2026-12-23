@@ -71,5 +71,4 @@ Copyright © 2026 **MadeinTaly**. Free software under the
 
 > Shoalgaze by [MadeinTaly](https://github.com/MadeinTaly) · https://github.com/MadeinTaly/Shoalgaze
 
-If you changed something, say so. The additional terms and the licenses of third-party parts are in
-[NOTICE](NOTICE).
+If you changed something, say so. The full terms and the third-party notices are in [NOTICE](NOTICE).
