@@ -10,6 +10,10 @@ the fish you tap and keeps a roll call of who lives where.
 
 - **Live video**: hardware H.265 or H.264 decoded in the browser, MJPEG as a fallback, bitrate that
   adapts to each viewer.
+- **Lit by your tank**: the page is water, drawn in WebGL and coloured by what the camera sees. A 3D shoal of
+  tropical fish circles the joystick and turns the way you push. Six shoals to choose from, day and night themes.
+- **The video stays whole**: in full screen, or on a phone held
+  sideways, the controls fade after five seconds and only the camera is left.
 - **Pan, tilt, zoom**: joystick, pinch, tap to center, saved positions with an automatic tour.
 - **Follow a subject**: tap it and the camera keeps it framed (Rockchip NPU required).
 - **Tanks and roll call** *(experimental)*: finds the tanks by the movement of the fish, then keeps a
@@ -17,7 +21,6 @@ the fish you tap and keeps a roll call of who lives where.
   fish are counted as a group. Fish hidden behind rocks stay on the list as not seen.
 - **Always on**: starts at boot, reopens the camera when it drops, stops when nobody is watching.
 - **Permissions per user**, when you put it behind a proxy with login. Any provider works.
-- **Home Assistant** switches in the page, optional.
 
 The interface is in Italian.
 

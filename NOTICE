@@ -20,7 +20,7 @@ Third-party material is not covered by the copyright above and keeps its own lic
 
 - VitTrack model (app/src/main/assets/vit.rknn, converted to RKNN), from OpenCV Zoo: Apache License 2.0
   https://github.com/opencv/opencv_zoo/tree/main/models/object_tracking_vittrack
-- Caprasimo and Alegreya Sans fonts: SIL Open Font License 1.1 (app/src/main/assets/fonts-OFL.txt)
+- Archivo font: SIL Open Font License 1.1 (app/src/main/assets/fonts-OFL.txt)
 - Gradle wrapper: Apache License 2.0
 
 Downloaded by setup-native.sh, not included here:

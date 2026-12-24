@@ -23,7 +23,7 @@ object AccessControl {
     private val BOOTSTRAP_ADMIN: String = BuildConfig.ADMIN_EMAIL.trim().lowercase().ifEmpty { "\u0000none" }
 
     /** Capacita' granulari attivabili/disattivabili per singola email. */
-    private val CAPS = listOf("ptz", "stream", "image", "snapshot", "presets", "lights", "system")
+    private val CAPS = listOf("ptz", "stream", "image", "snapshot", "presets", "system")
 
     /** Default per un'email vista per la prima volta: permissiva tranne "system". */
     private val DEFAULT_CAPS = CAPS.toSet() - "system"

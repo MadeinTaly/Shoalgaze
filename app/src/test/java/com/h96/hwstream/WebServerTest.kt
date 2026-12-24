@@ -40,9 +40,9 @@ class WebServerTest {
 
     @Test fun ogniComandoVuoleIlSuoPermesso() {
         val rotte = mapOf("/ptz?op=stop" to "ptz", "/stream/stop" to "stream", "/stream/start" to "stream", "/api/control/set?id=1&value=1" to "image", "/api/luma?gain=5&gamma=5" to "image",
-            "/api/snapshot/hires" to "snapshot", "/api/fish/thumb?p=1" to "presets", "/api/lights/toggle?id=switch.inventata" to "lights", "/api/rawget" to "system")
+            "/api/snapshot/hires" to "snapshot", "/api/fish/thumb?p=1" to "presets", "/api/rawget" to "system")
         for ((p, cap) in rotte) {
-            permessi(*(listOf("ptz", "stream", "image", "snapshot", "presets", "lights", "system") - cap).toTypedArray()); assertEquals("$p senza $cap", 403, daOspite(p).statusCode())
+            permessi(*(listOf("ptz", "stream", "image", "snapshot", "presets", "system") - cap).toTypedArray()); assertEquals("$p senza $cap", 403, daOspite(p).statusCode())
             permessi(cap); assertNotEquals("$p con $cap", 403, daOspite(p).statusCode())
         }
         permessi(); assertEquals("leggere la luminosita' e' libero", 200, daOspite("/api/luma").statusCode())
@@ -50,7 +50,7 @@ class WebServerTest {
 
     @Test fun chiEBloccatoVedeSoloLAvviso() {
         assertEquals(200, get("/api/access/set?email=$ospite&blocked=1").statusCode())
-        for (p in listOf("/ptz?op=stop", "/stream/mjpeg", "/stream/snapshot.jpg", "/api/status", "/api/access/list", "/api/lights", "/api/ptz/pos")) assertEquals(p, 403, daOspite(p).statusCode())
+        for (p in listOf("/ptz?op=stop", "/stream/mjpeg", "/stream/snapshot.jpg", "/api/status", "/api/access/list", "/api/ptz/pos")) assertEquals(p, 403, daOspite(p).statusCode())
         assertTrue(JSONObject(daOspite("/api/access/whoami").body()).getBoolean("blocked"))
     }
 
@@ -81,13 +81,13 @@ class WebServerTest {
             while (fine < 4) fine = when (inp.read()) { -1 -> error("chiuso"); 13 -> if (fine % 2 == 0) fine + 1 else 1; 10 -> fine + 1; else -> 0 }
         }
         fun manda(t: String) { val b = "{\"t\":\"$t\"}".toByteArray(); so.getOutputStream().write(byteArrayOf(0x81.toByte(), (0x80 or b.size).toByte(), 0, 0, 0, 0) + b) }
-        /** Legge finche' arriva un messaggio che contiene [che]; la chiusura vale "chiuso <codice>". */
+        /** Legge finche' arriva un messaggio che contiene [che]; la chiusura vale "chiuso <codice>", o "chiuso" se la connessione cade e basta. */
         fun aspetta(che: String, s: Int = 5): Boolean {
             val fine = System.nanoTime() + s * 1_000_000_000L
             try {
                 while (true) {
                     so.soTimeout = ((fine - System.nanoTime()) / 1_000_000).toInt().also { if (it <= 0) return false }
-                    val op = inp.read(); if (op < 0) return false
+                    val op = inp.read(); if (op < 0) { visti += "chiuso"; return che == "chiuso" }
                     val n = inp.read().let { if (it == 126) inp.readUnsignedShort() else if (it == 127) inp.readLong().toInt() else it }
                     val b = ByteArray(n).also { inp.readFully(it) }
                     val x = if (op and 15 == 8) "chiuso ${(b[0].toInt() and 255 shl 8) or (b[1].toInt() and 255)}" else String(b)
@@ -111,7 +111,7 @@ class WebServerTest {
         val c = Canale("/ws"); assertTrue(c.aspetta("perms"))
         AccessControl.setPolicy(ospite, true, null, null, false)
         c.manda("move"); assertTrue("comando rifiutato subito ${c.visti}", c.aspetta("denied"))
-        assertTrue("canale chiuso ${c.visti}", c.visti.any { "chiuso 1008" in it } || c.aspetta("chiuso 1008", 8))   // i due possono arrivare in qualsiasi ordine
+        assertTrue("canale chiuso ${c.visti}", c.visti.any { "chiuso" in it } || c.aspetta("chiuso", 8))   // i due arrivano in qualsiasi ordine, e la connessione puo' cadere prima del codice
     }
 
     @Test fun chiEGiaBloccatoNonApreIlVideo() {

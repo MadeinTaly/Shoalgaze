@@ -17,12 +17,7 @@ import java.io.ByteArrayInputStream
 import java.io.ByteArrayOutputStream
 import java.io.IOException
 import java.io.InputStream
-import java.util.concurrent.Callable
-import java.util.concurrent.ExecutionException
 import java.util.concurrent.Executors
-import java.util.concurrent.FutureTask
-import java.util.concurrent.TimeUnit
-import java.util.concurrent.TimeoutException
 import java.util.concurrent.atomic.AtomicInteger
 
 /** Server HTTP + WebSocket (stessa porta): UI web, API REST, `/ws` controllo PTZ, `/video` stream HW. */
@@ -157,7 +152,8 @@ class WebServer(
                 "/", "/index.html" -> serveAsset("index.html", "text/html")
                 "/manifest.json" -> serveAsset("manifest.json", "application/manifest+json")
                 "/icon-192.png", "/icon-512.png" -> serveAsset(session.uri.substring(1), "image/png")
-                "/caprasimo.woff2", "/alegreya-sans.woff2", "/alegreya-sans-bold.woff2" -> serveAsset(session.uri.substring(1), "font/woff2")
+                "/archivo.woff2" -> serveAsset("archivo.woff2", "font/woff2")
+                "/shoal.js" -> serveAsset("shoal.js", "text/javascript")
                 "/api/access/whoami" -> json(AccessControl.whoamiJson(ident))
                 "/api/access/list" -> json(AccessControl.listJson(ident))
                 "/api/access/set" -> handleAccessSet(session)
@@ -185,8 +181,6 @@ class WebServer(
                 "/api/luma" -> handleLuma(session)
                 "/api/vfd" -> handleVfd(session)
                 "/api/fish/thumb" -> serveThumb(session)
-                "/api/lights" -> json(obj("lights" to HaLights.all()))
-                "/api/lights/toggle" -> handleLightsToggle(session)
                 "/api/app/restart" -> handleAppRestart()
                 "/api/system/reboot" -> handleSystemReboot()
                 else -> text(Status.NOT_FOUND, "404")
@@ -222,7 +216,6 @@ class WebServer(
         "/api/luma" -> if (session.params().containsKey("gain")) "image" else null   // senza, si legge soltanto
         "/api/snapshot/hires" -> "snapshot"
         "/api/fish/thumb" -> "presets"
-        "/api/lights/toggle" -> "lights"
         "/api/app/restart", "/api/system/reboot" -> "system"
         // control transfer raw / diagnostica USB: potenzialmente distruttivi
         "/api/rawset", "/api/rawget", "/api/probe", "/api/vfd", "/api/debug" -> "system"
@@ -606,34 +599,4 @@ class WebServer(
         val ok = UvcNative.setControl(id, value)
         return json(obj("id" to id, "value" to value, "success" to ok))
     }
-
-    /** Toggle di una luce Home Assistant (/api/lights/toggle?id=<entityId>) su thread di lavoro, attesa max 6s. */
-    private fun handleLightsToggle(session: IHTTPSession): Response {
-        val entityId = session.params()["id"] ?: return jsonErr("id mancante")
-        if (!HaLights.isKnown(entityId)) return jsonErr("luce non configurata")
-        val task = FutureTask(Callable {
-            val prevState = HaLights.state(entityId)
-            val ok = HaLights.toggle(entityId)
-            var newState = "unknown"
-            if (ok) {
-                for (i in 1..3) {
-                    Thread.sleep(400)
-                    newState = HaLights.state(entityId)
-                    if (newState != prevState && newState != "unknown") break
-                }
-            }
-            obj("ok" to ok, "state" to newState)
-        })
-        Thread(task).start()
-        return try {
-            json(task.get(6, TimeUnit.SECONDS))
-        } catch (_: TimeoutException) {
-            jsonErr("timeout")
-        } catch (_: InterruptedException) {
-            jsonErr("interrupted")
-        } catch (e: ExecutionException) {
-            jsonErr(e.cause?.message ?: "unknown error")
-        }
-    }
-
 }

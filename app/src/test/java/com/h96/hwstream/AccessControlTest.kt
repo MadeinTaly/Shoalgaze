@@ -48,7 +48,7 @@ class AccessControlTest {
         AccessControl.attach(Memoria()); assertFalse("memoria vuota", AccessControl.isBlocked(remoto))
         AccessControl.attach(m); assertTrue(AccessControl.isBlocked(remoto))
         AccessControl.setPolicy(email, false, null, null, false); AccessControl.attach(m)
-        assertTrue(AccessControl.can(remoto, "ptz")); assertFalse(AccessControl.can(remoto, "lights")); assertFalse(AccessControl.can(remoto, "inventato"))
+        assertTrue(AccessControl.can(remoto, "ptz")); assertFalse(AccessControl.can(remoto, "image")); assertFalse(AccessControl.can(remoto, "inventato"))
         AccessControl.attach(Memoria())
     }
 

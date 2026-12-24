@@ -18,16 +18,13 @@ android {
         applicationId = "com.h96.hwstream"
         minSdk = 24
         targetSdk = 30       // evita restrizioni foreground/boot di API 31+ sulle TV box
-        versionCode = 14
-        versionName = "0.5.9"
+        versionCode = 17
+        versionName = "0.6.2"
         // Config privata/opzionale da local.properties (mai nel repo), vedi README
         fun prop(k: String) = "\"" + localProps.getProperty(k, "").replace("\\", "\\\\").replace("\"", "\\\"") + "\""
         buildConfigField("String", "ADMIN_EMAIL", prop("admin.email"))
         buildConfigField("String", "ACCESS_EMAIL_HEADER", prop("access.email.header"))
         buildConfigField("String", "ACCESS_IP_HEADER", prop("access.ip.header"))
-        buildConfigField("String", "HA_URL", prop("ha.url"))
-        buildConfigField("String", "HA_TOKEN", prop("ha.token"))
-        buildConfigField("String", "HA_LIGHTS", prop("ha.lights"))
 
         ndk {
             abiFilters += listOf("arm64-v8a", "armeabi-v7a")   // telefoni/box ARM 64 e 32 bit

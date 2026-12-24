@@ -10,8 +10,3 @@ access.email.header=
 access.ip.header=
 # This user is always an administrator
 admin.email=
-
-# Home Assistant switches shown in the page: Label=switch.entity;Other=switch.other
-ha.url=
-ha.token=
-ha.lights=

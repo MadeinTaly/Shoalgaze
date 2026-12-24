@@ -4,340 +4,222 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Shoalgaze</title>
-<meta name="theme-color" content="#0A1230">
+<meta name="theme-color" content="#031a26">
 <meta name="mobile-web-app-capable" content="yes">
 <!-- senza cookie il proxy risponde col login e Chrome non propone l'installazione -->
 <link rel="manifest" href="/manifest.json" crossorigin="use-credentials">
 <link rel="apple-touch-icon" href="/icon-192.png">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 512 512%22%3E%3Cdefs%3E%3ClinearGradient id=%22na%22 x1=%220%22 y1=%220%22 x2=%220%22 y2=%221%22%3E%3Cstop stop-color=%22%231A2966%22/%3E%3Cstop offset=%221%22 stop-color=%22%230A1230%22/%3E%3C/linearGradient%3E%3ClinearGradient id=%22ia%22 gradientUnits=%22userSpaceOnUse%22 x1=%22256%22 y1=%2270%22 x2=%22256%22 y2=%22442%22%3E%3Cstop stop-color=%22%23F3ECDD%22/%3E%3Cstop offset=%22.55%22 stop-color=%22%23F3ECDD%22/%3E%3Cstop offset=%221%22 stop-color=%22%23A9B6F2%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width=%22512%22 height=%22512%22 rx=%22112%22 fill=%22url(%23na)%22/%3E%3Cg transform=%22translate(256 256) scale(1.0) translate(-256 -256)%22%3E%3Cpath fill=%22%23F3ECDD%22 d=%22M416.8 117.0L411.5 115.4L404.8 109.9L396.5 101.1L385.5 89.9L372.6 79.4L356.9 70.4L344.7 65.6L333.4 61.6L322.3 57.7L311.7 53.4L300.5 49.6L289.3 46.4L277.2 43.7L264.4 41.7L250.9 40.8L237.8 41.1L225.1 42.2L212.6 44.2L200.3 46.9L188.0 50.5L175.2 55.3L162.8 61.2L149.1 69.9L136.9 80.0L126.1 91.5L117.2 103.4L109.5 116.3L102.8 131.2L98.0 148.3L96.3 169.6L99.2 190.1L104.8 206.9L112.1 221.7L120.5 234.9L129.5 246.3L139.8 257.2L152.3 267.8L165.6 276.6L177.5 283.0L188.5 288.2L198.8 292.7L208.3 296.6L217.1 300.1L225.0 303.4L232.2 306.7L243.0 311.5L253.4 315.7L263.0 319.4L271.9 322.8L279.8 325.9L286.8 328.8L292.5 331.5L295.9 333.2L298.6 335.2L302.2 338.3L305.8 342.1L308.5 345.2L310.5 347.9L311.7 349.6L312.1 348.6L312.7 347.0L312.8 349.0L312.0 352.4L310.3 356.9L308.1 361.3L306.0 364.7L303.6 367.9L301.1 370.5L296.1 374.0L290.8 377.2L284.5 380.3L277.9 383.0L271.1 385.4L264.3 387.2L257.6 388.6L251.4 389.4L244.6 389.6L237.1 389.3L229.0 388.4L221.1 387.2L212.9 385.5L205.4 382.6L198.6 378.8L193.2 374.5L192.7 372.2L192.0 368.4L191.6 363.5L189.9 355.2L186.7 343.7L180.8 329.0L151.7 384.1L95.2 395.0L100.5 396.6L107.2 402.1L115.5 410.9L126.5 422.1L139.4 432.6L155.1 441.6L167.3 446.4L178.6 450.4L189.7 454.3L200.3 458.6L211.5 462.4L222.7 465.6L234.8 468.3L247.6 470.3L261.1 471.2L274.2 470.9L286.9 469.8L299.4 467.8L311.7 465.1L324.0 461.5L336.8 456.7L349.2 450.8L362.9 442.1L375.1 432.0L385.9 420.5L394.8 408.6L402.5 395.7L409.2 380.8L414.0 363.7L415.7 342.4L412.8 321.9L407.2 305.1L399.9 290.3L391.5 277.1L382.5 265.7L372.2 254.8L359.7 244.2L346.4 235.4L334.5 229.0L323.5 223.8L313.2 219.3L303.7 215.4L294.9 211.9L287.0 208.6L279.8 205.3L269.0 200.5L258.6 196.3L249.0 192.6L240.1 189.2L232.2 186.1L225.2 183.2L219.5 180.5L216.1 178.8L213.4 176.8L209.8 173.7L206.2 169.9L203.5 166.8L201.5 164.1L200.3 162.4L199.9 163.4L199.3 165.0L199.2 163.0L200.0 159.6L201.7 155.1L203.9 150.7L206.0 147.3L208.4 144.1L210.9 141.5L215.9 138.0L221.2 134.8L227.5 131.7L234.1 129.0L240.9 126.6L247.7 124.8L254.4 123.4L260.6 122.6L267.4 122.4L274.9 122.7L283.0 123.6L290.9 124.8L299.1 126.5L306.6 129.4L313.4 133.2L318.8 137.5L319.3 139.8L320.0 143.6L320.4 148.5L322.1 156.8L325.3 168.3L331.2 183.0L360.3 127.9Z%22/%3E%3Cpath fill=%22%23E8432F%22 stroke=%22%230A1230%22 stroke-width=%2220%22 stroke-linejoin=%22round%22 paint-order=%22stroke%22 d=%22M324.4 286.4C313.9 250.5 287.5 226.0 261.0 221.4C238.8 217.6 222.0 228.2 213.1 230.5C207.7 218.4 207.6 202.1 205.1 193.0C197.3 212.8 180.3 239.9 160.2 251.3C177.8 255.2 193.7 247.2 207.4 243.8C212.4 251.9 217.8 271.3 234.6 283.2C257.6 300.2 292.3 300.4 324.4 286.4Z%22/%3E%3C/g%3E%3C/svg%3E">
 <style>
-  @font-face{ font-family:Caprasimo; src:url(/caprasimo.woff2) format("woff2"); font-display:swap; }
-  @font-face{ font-family:"Alegreya Sans"; font-weight:500; src:url(/alegreya-sans.woff2) format("woff2"); font-display:swap; }
-  @font-face{ font-family:"Alegreya Sans"; font-weight:700; src:url(/alegreya-sans-bold.woff2) format("woff2"); font-display:swap; }
-  /* Il rosso (--live) vale una cosa sola: il pesce seguito o cercato. --stop e' lo stesso colore per fermare. */
+  @font-face{ font-family:Archivo; font-weight:100 900; font-stretch:62% 125%; src:url(/archivo.woff2) format("woff2"); font-display:swap; }
+  /* --luce e' il colore medio della vasca, misurato dal video. Il corallo vale tre cose: pesce seguito o cercato, registrazione, ferma. */
   :root{
-    color-scheme: dark;
-    --bg:#0A1230; --bg2:#121d4d; --bg3:#1A2966; --bg2a:#121d4dcc;
-    --line:#26357c; --line2:#3a4c9e; --fg:#F3ECDD; --fg2:#cfd6f8; --mut:#a9b6f2;
-    --accent:#F3ECDD; --on-accent:#0A1230; --live:#E8432F; --stop:#E8432F; --del:#ff9a88;
-    --frost:rgba(10,18,48,.86); --scrim:#0a1230c0; --sig:#a9b6f2; --black:#000;
-    --title:Caprasimo,Georgia,serif; --body:"Alegreya Sans",system-ui,sans-serif;
+    color-scheme:light dark; --luce:120 170 190;
+    --page:light-dark(#d9ebef,#031a26); --fg:light-dark(#042836,#f0f7f9); --mut:light-dark(#2b515f,#c9dfe7);
+    --velo:light-dark(#ffffffa8,#dff3ff2b); --velo2:light-dark(#ffffffd9,#04222fc4); --filo:light-dark(#0428362e,#e0f4fb4d); --tocco:light-dark(#ffffffd9,#dff3ff47); --lama:light-dark(#ffffff,#eafaffb8);
+    --pieno:light-dark(#07445a,#eef6f8); --su-pieno:light-dark(#ffffff,#04202d); --corallo:light-dark(#c4321c,#ff6a52); --su-corallo:light-dark(#ffffff,#2a0500);
+    --ombra:light-dark(#0428362e,#00000066);
+    /* vetro: la lama di luce sul bordo alto, la luce della vasca che esce da sotto */
+    --vetro:inset 0 1.5px 0 var(--lama), inset 0 0 0 1px var(--filo), inset 0 -12px 16px -12px rgb(var(--luce) / .75), 0 14px 20px -12px rgb(var(--luce) / .55), 0 3px 8px -3px var(--ombra);
   }
-  /* giorno a sinistra, notte a destra; i browser senza light-dark() restano di notte */
-  @supports (color:light-dark(red,red)){
-    :root{
-      color-scheme: light dark;
-      --bg:light-dark(#F1F3FD,#0A1230); --bg2:light-dark(#E0E6FB,#121d4d); --bg3:light-dark(#CDD6F8,#1A2966); --bg2a:light-dark(#E0E6FBcc,#121d4dcc);
-      --line:light-dark(#BCC7F0,#26357c); --line2:light-dark(#B4C0F0,#3a4c9e); --fg:light-dark(#0A1230,#F3ECDD); --fg2:light-dark(#26346F,#cfd6f8); --mut:light-dark(#3F4D94,#a9b6f2);
-      --accent:light-dark(#1A2966,#F3ECDD); --on-accent:light-dark(#F3ECDD,#0A1230); --live:light-dark(#CC331F,#E8432F); --stop:light-dark(#C22F1C,#E8432F); --del:light-dark(#A8281A,#ff9a88);
-      --frost:light-dark(rgba(241,243,253,.92),rgba(10,18,48,.86)); --sig:light-dark(#34458F,#a9b6f2);
-    }
-  }
-  /* sopra il video sempre di notte */
-  #stage, #fab{ color-scheme:dark; color:var(--fg); }
   *{ box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  [hidden]{ display:none !important; }
   html,body{ margin:0; height:100%; }
-  body{
-    font:500 16px var(--body); background:var(--bg); color:var(--fg);
-    overflow:hidden; touch-action:none; user-select:none; -webkit-user-select:none;
+  html{ background:linear-gradient(color-mix(in oklab, rgb(var(--luce)) 34%, var(--page)), var(--page) 80%) fixed var(--page); }
+  body{ font:470 15px/1.35 Archivo,system-ui,sans-serif; color:var(--fg); word-spacing:.1em; overflow:hidden; touch-action:pan-x pan-y; user-select:none; -webkit-user-select:none; }
+  button,input{ font:inherit; color:inherit; } button{ border:0; background:none; padding:0; cursor:pointer; touch-action:manipulation; }
+  :focus-visible{ outline:3px solid var(--fg); outline-offset:3px; border-radius:10px; }
+  svg.i{ width:24px; height:24px; fill:none; stroke:currentColor; stroke-width:1.9; stroke-linecap:round; stroke-linejoin:round; flex:0 0 auto; }
+  #water{ position:fixed; inset:0; width:100%; height:100%; z-index:-1; pointer-events:none; }
+  /* testo posato sull'acqua: un velo del colore del fondo lo tiene leggibile ovunque passi un raggio */
+  #tanks span, #titolo{ text-shadow:0 0 2px var(--page), 0 0 5px var(--page), 0 0 10px var(--page), 0 0 16px var(--page); }
+  .testa, .fish span, .nav, .aiuto, .voce, .crediti, .dice, .chi, .scheda label{ text-shadow:0 0 3px var(--page), 0 0 10px var(--page), 0 0 18px var(--page); }
+
+  /* ---------- struttura: il video intero, la mensola delle vasche, l'acqua, la barra ---------- */
+  #app{ height:100dvh; display:grid; grid-template:"video" min(56.25vw,50dvh) "riga" 104px "acqua" minmax(0,1fr) "barra" auto / minmax(0,1fr); }
+  #scena{ grid-area:video; container-type:size; display:grid; place-items:center; min-width:0; min-height:0; }
+  #stage{ position:relative; width:min(100cqw,177.778cqh); aspect-ratio:16/9; overflow:hidden; box-shadow:0 1px 2px 1px #ffffff8c, 0 6px 26px 2px rgb(var(--luce) / .6); }  /* la luce esce dal bordo, mai sopra l'immagine */
+  #riga{ grid-area:riga; min-width:0; position:relative; } #titolo{ display:none; padding:14px 18px; font-size:20px; font-weight:740; } #bar{ grid-area:barra; }
+  #panel{ grid-area:acqua; min-height:0; min-width:0; position:relative; }
+  #panel > section{ position:absolute; inset:0; display:none; }
+  body[data-view=drive] #drive, body[data-view=presets] #presets, body[data-view=settings] #settings{ display:flex; }
+  body[data-view=settings] #app{ grid-template-rows:min(56.25vw,50dvh) 56px minmax(0,1fr) auto; } body[data-view=settings] :is(#tanks,.poi){ display:none; } body[data-view=settings] #titolo:has(+ [hidden]){ display:block; }
+  body.lavoro:not([data-view=settings]) #p-work{ display:flex; } body.lavoro:not([data-view=settings]) :is(#drive,#presets){ display:none; }
+  /* l'unico movimento: si scende, e quello che c'e' sotto viene su intero */
+  .scende #panel > section{ animation:emerge .55s cubic-bezier(.16,.9,.3,1); }
+  @keyframes emerge{ from{ transform:translateY(90px) scale(.96); opacity:0; } }
+
+  #video, #vcanvas{ position:absolute; inset:0; width:100%; height:100%; object-fit:contain; display:block; touch-action:none; }
+  #novid{ position:absolute; inset:0; display:grid; place-items:center; padding:0 24px; text-align:center; font-weight:600; background:var(--velo2); pointer-events:none; }
+  /* si mostra solo quando c'e' una novita', poi lascia libera l'immagine */
+  #tbox{ position:absolute; pointer-events:none; display:none; opacity:0; transition:left .12s linear, top .12s linear, width .12s linear, height .12s linear, opacity .4s; } #tbox.fresh{ opacity:1; }
+  #tbox svg{ position:absolute; inset:-14% -22%; width:144%; height:128%; fill:none; stroke:#ff6a52; stroke-width:3; overflow:visible; } #tbox.search svg{ stroke-dasharray:4 8; stroke-width:3.5; }
+  #lampo{ position:absolute; inset:0; background:#fff; opacity:0; pointer-events:none; } #lampo.via{ animation:lampo .3s; } @keyframes lampo{ from{ opacity:.8; } }
+
+  .btn{ min-height:46px; padding:0 16px; border-radius:15px; background:var(--velo); box-shadow:var(--vetro); font-weight:620; white-space:nowrap; display:inline-flex; align-items:center; justify-content:center; gap:8px; transition:transform .12s; }
+  .btn:active, .nav:active{ transform:translateY(2px) scale(.98); } @media (hover:hover){ .btn:hover{ background-color:var(--tocco); } }
+  .btn.p, .btn.p:hover{ background:linear-gradient(color-mix(in oklab, var(--pieno) 86%, #fff), var(--pieno)); color:var(--su-pieno); }
+  .btn.stop, .btn.stop:hover{ background:linear-gradient(color-mix(in oklab, var(--corallo) 84%, #fff), var(--corallo)); color:var(--su-corallo); box-shadow:inset 0 1.5px 0 #ffffff99, 0 14px 20px -12px var(--corallo); }
+  .btn.lieve, .btn.lieve:hover{ background:none; box-shadow:none; }
+
+  /* avvisi e foto appena fatta: nell'acqua, mai sul video */
+  #avvisi{ grid-area:acqua; align-self:end; justify-self:center; z-index:5; display:grid; justify-items:center; gap:8px; pointer-events:none; max-width:calc(100% - 24px); padding-bottom:6px; }
+  #toast{ padding:10px 16px; border-radius:14px; background:var(--pieno); color:var(--su-pieno); font-weight:600; text-align:center; opacity:0; transition:opacity .2s; } #toast.show{ opacity:1; } #toast:not(.show){ position:absolute; bottom:0; }
+  #scatto{ display:flex; align-items:center; gap:12px; padding:6px 18px 6px 6px; border-radius:16px; background:var(--velo2); box-shadow:var(--vetro); font-weight:640; animation:posa .5s cubic-bezier(.2,.9,.25,1.08); }
+  #scatto img{ width:112px; aspect-ratio:16/9; border-radius:11px; display:block; } @keyframes posa{ from{ transform:translateY(-46vh) scale(2.6); opacity:0; } }
+
+  /* ---------- mensola: ogni vasca e' una teca, la sua luce cade sul ripiano ---------- */
+  #tanks{ height:104px; margin-right:58px; display:flex; gap:3px; justify-content:space-between; padding:0 0 0 8px; overflow:auto hidden; scrollbar-width:none; }
+  .vasca{ flex:0 0 auto; width:80px; display:grid; grid-template-rows:76px auto; justify-items:center; font-size:13px; line-height:1.25; font-weight:600; color:color-mix(in oklab, var(--fg) 70%, var(--mut)); perspective:340px; perspective-origin:50% -30%; }
+  .vasca.corta{ width:46px; } .vasca span{ max-width:100%; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .teca{ --l:66px; --a:39px; --p:24px; position:relative; align-self:end; margin-bottom:9px; width:var(--l); height:var(--a); transform-style:preserve-3d; transform:rotateX(-13deg) rotateY(-24deg); transition:transform .5s cubic-bezier(.2,.9,.3,1.1); }
+  .corta .teca{ --l:34px; --a:36px; --p:18px; }
+  .vasca:not([aria-current=true],.corta) :is(.fronte,.fianco){ filter:brightness(.8); }
+  .teca > *{ position:absolute; left:0; top:0; }
+  .teca .fronte{ width:100%; height:100%; background:var(--f,none) center/100% 100%; transform:translateZ(calc(var(--p) / 2)); box-shadow:inset 0 0 0 1px #ffffff5c, inset 0 2px 0 #ffffffb0; display:grid; place-items:center; color:var(--fg); }
+  .teca .fianco{ width:var(--p); height:100%; left:100%; margin-left:calc(var(--p) / -2); background:linear-gradient(90deg,#0000,#0007), var(--f,none) right/500% 100%; transform:rotateY(90deg); box-shadow:inset 0 0 0 1px #ffffff40; }
+  .teca .pelo{ width:100%; height:var(--p); margin-top:calc(var(--p) / -2); background:linear-gradient(#ffffff30,#ffffff9c), rgb(var(--k,var(--luce)) / .75); transform:rotateX(90deg); box-shadow:inset 0 0 0 1px #ffffff80; }
+  .teca .retro{ width:100%; height:100%; transform:translateZ(calc(var(--p) / -2)); box-shadow:inset 0 0 0 1px #ffffff40; background:var(--velo); }
+  .teca .ripiano{ width:150%; left:-25%; top:auto; bottom:-15px; height:30px; background:radial-gradient(closest-side, rgb(var(--k,var(--luce)) / .85), transparent); transform:translateZ(-1px) rotateX(80deg); opacity:.45; }
+  .corta :is(.fianco,.pelo,.fronte,.retro){ background:light-dark(#0a5a751f,#dff3ff2b); box-shadow:inset 0 0 0 1.5px light-dark(#2f6f86,#ffffff80); } .corta .pelo{ background:light-dark(#ffffffb8,#ffffff4d); }
+  .vasca[aria-current=true]{ color:var(--fg); font-weight:720; } .vasca[aria-current=true] .teca{ transform:rotateX(-9deg) rotateY(-7deg) scale(1.1); } .vasca[aria-current=true] .ripiano{ opacity:1; }
+  .vasca[aria-current=true] .pelo{ background:linear-gradient(#ffffffa0,#fff); }
+
+  /* una sola barra per tutto quello che la camera sta facendo da sola: chi, che cosa, Ferma */
+  #stato{ display:grid; grid-template-columns:auto minmax(0,1fr) auto; align-items:center; gap:0 11px; padding:6px 62px 0 14px; } #stato .btn.stop{ min-width:84px; }
+  .poi{ grid-column:1 / -1; margin-right:-50px; min-height:44px; display:flex; gap:8px; align-items:center; font-size:14px; } .poi .btn{ min-height:44px; padding:0 13px; border-radius:13px; font-size:14px; } #p-step{ font-size:15px; font-weight:600; text-shadow:0 0 3px var(--page), 0 0 10px var(--page); }
+  .chi{ flex:1 1 0; min-width:0; line-height:1.25; } .chi b{ display:block; font-size:18px; font-weight:680; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; } .chi small{ font-size:13px; color:var(--mut); }
+  /* bolla: vetro tondo con spessore. La usano i pesci, il muso nella riga e lo scatto */
+  .bolla{ position:relative; display:block; border-radius:50%; overflow:hidden; background:var(--velo) center/cover; box-shadow:0 14px 18px -12px rgb(var(--luce) / .7); }
+  .bolla img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; border-radius:50%; }
+  .bolla::after{ content:""; position:absolute; inset:0; border-radius:50%; pointer-events:none; background:radial-gradient(ellipse 34% 15% at 33% 15%, #ffffffd9, #fff0 100%), radial-gradient(circle at 50% 50%, #fff0 58%, #ffffff24 65%, #ffffff59 70%), radial-gradient(ellipse 60% 22% at 58% 97%, rgb(var(--luce) / .8), #fff0); box-shadow:inset 0 0 0 1.5px #ffffff8c, inset 0 -7px 12px -4px #ffffff4d, inset 0 9px 14px -6px #00141e80; }
+  .muso{ width:46px; height:46px; margin:3px; } #stato.pesce .muso{ outline:3px solid var(--corallo); outline-offset:2px; }
+
+  /* ---------- guida ---------- */
+  #drive{ align-items:center; justify-content:space-evenly; padding:0 10px 0 6px; }
+  .stick{ position:relative; flex:0 1 auto; height:min(86%, 100vw - 134px); aspect-ratio:1; touch-action:none; cursor:grab; }
+  .stick canvas{ position:absolute; inset:0; width:100%; height:100%; pointer-events:none; }
+  #c-stick{ opacity:.85; transition:opacity .25s; } .stick.dito #c-stick, .stick:hover #c-stick{ opacity:1; }
+  .knob, .lhandle{ position:absolute; left:50%; top:50%; width:var(--d); height:var(--d); margin:calc(var(--d) / -2); border-radius:50%; pointer-events:none; transition:transform .3s cubic-bezier(.2,1.5,.4,1);
+    background:radial-gradient(ellipse 34% 15% at 34% 17%, #ffffffcc, #fff0), radial-gradient(circle, #fff0 52%, #ffffff3d 70%), radial-gradient(ellipse 60% 26% at 56% 95%, rgb(var(--luce) / .9), #fff0), color-mix(in oklab, var(--page) 26%, transparent); box-shadow:inset 0 0 0 2px light-dark(#07445ab8,#ffffffa6), inset 0 -8px 14px -6px #ffffff66, 0 16px 20px -12px rgb(var(--luce) / .8); }
+  .knob{ --d:82px; display:grid; place-items:center; } .knob svg{ width:36px; height:36px; stroke-width:1.7; opacity:.9; } .lhandle{ --d:60px; display:grid; place-items:center; font-size:15px; font-weight:700; font-variant-numeric:tabular-nums; text-shadow:0 0 6px var(--page), 0 0 2px var(--page); } .dito > .knob, .dito > .lhandle{ transition:none; background-color:color-mix(in oklab, var(--page) 60%, transparent); }
+  .zoombox{ flex:0 0 76px; height:min(100%,314px); display:grid; grid-template-rows:auto minmax(0,1fr) auto auto; justify-items:center; gap:4px; } .zoombox .btn{ width:46px; min-height:44px; padding:0; border-radius:14px; } .zoombox .nome{ font-size:13px; font-weight:600; text-shadow:0 0 3px var(--page), 0 0 10px var(--page); }
+  .lever{ position:relative; width:76px; touch-action:none; cursor:ns-resize; }
+  .lhandle{ background-color:color-mix(in oklab, var(--page) 88%, transparent); }
+  .lever::before{ content:""; position:absolute; inset:2px 32px; border-radius:6px; background:var(--velo2); box-shadow:inset 0 2px 5px var(--ombra), inset 0 0 0 1px var(--mut); }
+    .avvisa .aiuto{ visibility:hidden; } .aiuto{ position:absolute; left:16px; right:96px; bottom:16px; text-align:center; font-size:13px; font-weight:560; color:var(--mut); pointer-events:none; }
+  #b-fs{ position:absolute; right:10px; top:8px; width:44px; height:44px; min-height:0; padding:0; border-radius:14px; }
+  .piatto{ display:none; } .flat .piatto{ display:block; position:absolute; inset:0; width:100%; height:100%; fill:none; stroke:var(--mut); stroke-width:1.5; stroke-linecap:round; stroke-linejoin:round; pointer-events:none; }
+  .piatto .d{ stroke-width:3; } .piatto .d.go{ stroke:var(--fg); stroke-width:5; } .piatto .t{ fill:var(--velo); stroke:none; }
+
+  /* ---------- pesci ---------- */
+  #presets{ flex-direction:column; padding:0 14px; }
+  .testa{ flex:0 0 46px; display:flex; align-items:center; justify-content:space-between; gap:10px; color:var(--mut); font-size:14px; } .testa .btn{ margin-right:-14px; color:var(--fg); } .esito{ color:var(--fg); font-weight:640; } .scheda label{ grid-template-columns:1fr auto; } .scheda label input{ grid-column:1 / -1; } .domanda{ display:grid; gap:10px; } .domanda p{ margin:0; font-weight:600; } .domanda div{ display:flex; gap:10px; } .domanda .btn{ flex:1; }
+  .fishes{ flex:1 1 auto; min-height:0; overflow-y:auto; overscroll-behavior:contain; display:grid; grid-template-columns:repeat(auto-fill,minmax(80px,1fr)); gap:9px 10px; align-content:start; padding:4px 4px 14px; scrollbar-width:none; }
+  .fish{ position:relative; min-width:0; display:grid; gap:5px; align-content:start; font-size:13px; line-height:1.2; font-weight:580; text-align:center; }   .fish .bolla{ aspect-ratio:1; width:min(100%,66px); justify-self:center; transition:transform .2s; } .fish:active .bolla{ transform:scale(.94); }
+  .fish > span{ overflow:hidden; text-overflow:ellipsis; white-space:nowrap; } .fish.miss .bolla{ opacity:.8; filter:saturate(.7) brightness(1.35); box-shadow:none; outline:2px dashed var(--mut); outline-offset:1px; } .fish.miss .bolla::after{ background:none; box-shadow:none; }
+  .fish small{ position:absolute; left:50%; top:46px; transform:translateX(-50%); padding:2px 8px; border-radius:8px; background:var(--pieno); color:var(--su-pieno); font-size:12px; font-weight:640; white-space:nowrap; }
+  .fish.hunt .bolla{ outline:3px solid var(--corallo); outline-offset:2px; }
+  .fish em, .fish u{ position:absolute; right:3px; top:-3px; min-width:28px; height:28px; padding:0 6px; border-radius:14px; display:grid; place-items:center; background:var(--pieno); color:var(--su-pieno); font:700 13px Archivo; text-decoration:none; } .fish em svg{ width:15px; height:15px; }
+  .azioni{ flex:0 0 auto; display:flex; gap:10px; padding:6px 0 16px; } .azioni .btn{ flex:1 1 auto; padding:0 12px; }
+  .scelta{ display:grid; gap:14px; align-content:start; } .scelta .btn{ min-height:70px; justify-content:flex-start; text-align:left; white-space:normal; } .scelta small{ display:block; color:var(--mut); font-weight:470; }
+  .scheda{ flex:1 1 auto; min-height:0; display:grid; grid-template-columns:minmax(0,158px) minmax(0,1fr); gap:12px 18px; align-content:start; overflow-y:auto; padding:2px 4px 8px; }
+  .scheda .foto{ grid-row:1 / 3; display:grid; gap:8px; grid-template-columns:repeat(3,1fr); align-content:start; } .scheda .foto .bolla{ aspect-ratio:1; } .scheda .foto .bolla:first-child{ grid-column:1 / -1; } .scheda .foto > img{ grid-column:1 / -1; width:100%; aspect-ratio:16/9; border-radius:8px; }
+  .scheda label{ display:grid; gap:5px; font-size:13px; color:var(--mut); } .scheda .giu{ display:grid; gap:12px; align-content:start; }
+  input[type=text]{ width:100%; height:48px; padding:0 14px; border-radius:14px; border:0; background:var(--velo2); box-shadow:inset 0 2px 5px var(--ombra), inset 0 0 0 1.5px var(--mut); color:var(--fg); font-size:17px; font-weight:620; user-select:text; -webkit-user-select:text; }
+
+  #foglio{ display:contents; } .indietro{ margin:0 0 0 -14px !important; } .vuoto{ grid-column:1 / -1; margin:14px 0; font-size:16px; line-height:1.45; max-width:34ch; } .azioni.sola, .sola{ padding:16px 0; }
+  .fuori{ position:fixed; inset:0; z-index:99; display:grid; place-items:center; text-align:center; padding:24px; background:var(--page); } .fuori h2{ margin:0 0 10px; font-size:28px; } .fuori p{ margin:0; max-width:34ch; color:var(--mut); }
+
+  /* ---------- appello ---------- */
+  #p-work{ align-items:center; gap:6px; padding:0 18px 0 6px; }
+  .esse{ position:relative; height:min(100%,340px); aspect-ratio:.86; flex:0 1 auto; min-width:0; } .esse canvas, .esse svg{ position:absolute; inset:0; width:100%; height:100%; } .esse svg{ padding:9%; } .esse canvas{ pointer-events:none; }
+  .esse path{ fill:var(--mut); opacity:.35; } .esse path.ok{ fill:var(--fg); opacity:1; } .esse path.me{ fill:var(--corallo); opacity:1; } html:not(.flat) .esse svg{ display:none; }
+  .dice{ flex:1 1 0; min-width:120px; display:grid; justify-items:start; line-height:1.25; } .dice b{ font-size:20px; } .dice .n{ font-size:76px; font-weight:760; font-stretch:118%; line-height:.95; font-variant-numeric:tabular-nums; } .dice b{ font-weight:680; margin-top:4px; }
+
+  /* ---------- altro ---------- */
+  #settings{ flex-direction:column; overflow-y:auto; padding:8px 18px 0; scrollbar-width:none; }
+  #settings, .fishes{ mask:linear-gradient(#000 calc(100% - 18px), #0000); }
+  .voce{ flex:0 0 auto; min-height:49px; width:100%; display:flex; align-items:center; gap:12px; border-bottom:1px solid var(--filo); text-align:left; font-size:17px; font-weight:600; }
+  .voce > span{ flex:1 1 auto; min-width:0; } .voce small{ display:block; font-size:13px; font-weight:470; color:var(--mut); } .voce > svg:last-child{ width:18px; color:var(--mut); } .voce.ultima{ border:0; } .gruppo{ margin-top:14px; border-top:1px solid var(--filo); } .voce:has(input:disabled) input{ opacity:.45; } .solo-pc{ display:none; }
+  .sw{ flex:0 0 auto; width:56px; height:32px; border-radius:16px; position:relative; background:var(--velo); box-shadow:inset 0 2px 5px var(--ombra), inset 0 0 0 1.5px var(--mut); } .sw::after{ content:""; position:absolute; left:4px; top:4px; width:24px; height:24px; border-radius:50%; background:radial-gradient(circle at 34% 26%, #fff, #c9dbe1 60%, #8fb0bb); box-shadow:0 2px 5px var(--ombra); transition:transform .2s cubic-bezier(.2,1.4,.4,1); }
+  [aria-checked=true] .sw{ background:var(--pieno); box-shadow:0 8px 16px -8px rgb(var(--luce)); } [aria-checked=true] .sw::after{ transform:translateX(24px); background:light-dark(#fff,#07445a); }
+  .voce canvas{ flex:0 0 132px; width:132px; height:44px; }
+  .seg{ display:flex; border-radius:14px; background:var(--velo); box-shadow:var(--vetro); padding:3px; } .seg button{ min-height:40px; min-width:52px; padding:0 12px; border-radius:11px; font-size:14px; font-weight:620; text-shadow:none; } .seg [aria-pressed=true]{ background:var(--pieno); color:var(--su-pieno); }
+  input[type=range]{ flex:1 1 90px; min-width:70px; height:44px; margin:0; appearance:none; background:none; cursor:pointer; }
+  input[type=range]::-webkit-slider-runnable-track{ height:10px; border-radius:5px; background:var(--velo2); box-shadow:inset 0 2px 4px var(--ombra), inset 0 0 0 1px var(--mut); }
+  input[type=range]::-moz-range-track{ height:10px; border-radius:5px; background:var(--velo2); box-shadow:inset 0 2px 4px var(--ombra), inset 0 0 0 1px var(--mut); }
+  input[type=range]::-webkit-slider-thumb{ appearance:none; width:30px; height:30px; margin-top:-10px; border:0; border-radius:50%; background:radial-gradient(circle at 34% 26%, #fff, #c9dbe1 60%, #8fb0bb); box-shadow:0 4px 10px -1px var(--ombra), 0 0 14px rgb(var(--luce) / .8); }
+  input[type=range]::-moz-range-thumb{ width:30px; height:30px; border:0; border-radius:50%; background:radial-gradient(circle at 34% 26%, #fff, #c9dbe1 60%, #8fb0bb); box-shadow:0 4px 10px -1px var(--ombra), 0 0 14px rgb(var(--luce) / .8); } .voce .btn{ text-shadow:none; }
+  .nota{ margin:0; font-size:14px; font-weight:600; color:var(--mut); } .crediti{ margin:auto 0 0; padding:8px 0 14px; font-size:12.5px; color:var(--mut); } .crediti a{ color:inherit; }
+  .punto{ width:10px; height:10px; border-radius:50%; box-shadow:inset 0 0 0 2px var(--mut); flex:0 0 auto; } .punto.on{ background:var(--fg); box-shadow:0 0 10px rgb(var(--luce)); }
+
+  /* ---------- barra: lo scatto e' una lente, dentro c'e' la vasca capovolta ---------- */
+  /* tre viste con la pillola, due azioni di vetro. Etichette tutte sulla stessa riga, altezza fissa */
+  #bar{ display:grid; grid-template-columns:1fr 1fr 92px 1fr 1fr; align-items:end; justify-items:center; height:calc(104px + env(safe-area-inset-bottom)); padding:0 4px calc(10px + env(safe-area-inset-bottom)); }
+  .nav{ width:100%; min-height:60px; display:grid; gap:4px; justify-items:center; align-content:end; font-size:13px; line-height:16px; font-weight:620; color:color-mix(in oklab, var(--fg) 75%, var(--mut)); font-variant-numeric:tabular-nums; transition:transform .12s; }
+  .pil{ display:grid; place-items:center; width:58px; height:34px; border-radius:17px; } .nav[aria-pressed=true]{ color:var(--fg); font-weight:740; } .nav[aria-pressed=true] .pil{ background:var(--pieno); color:var(--su-pieno); }
+  .centro{ display:grid; justify-items:center; gap:4px; } .sotto{ font-size:13px; line-height:16px; font-weight:700; text-shadow:0 0 2px var(--page), 0 0 4px var(--page), 0 0 8px var(--page), 0 0 14px var(--page); }
+  #s-hires{ width:74px; height:74px; box-shadow:0 0 0 1.5px light-dark(#07445a,#ffffff80), 0 -4px 30px -4px rgb(var(--luce) / .8), 0 8px 10px -7px rgb(var(--luce) / .8); transition:transform .14s; }
+  #s-hires canvas{ position:absolute; inset:0; width:100%; height:100%; }
+  #s-hires::after{ background:radial-gradient(ellipse 30% 13% at 34% 15%, #fff, #fff0 100%), radial-gradient(circle 4px at 73% 79%, #ffffffe0, #fff0), radial-gradient(circle, #fff0 55%, #ffffff30 61%, #ffffffb3 66.5%, #ffffff40 70%); box-shadow:inset 0 0 0 3px #ffffffd9, inset 0 0 0 5px #00141e40, inset 0 -10px 16px -4px #ffffff8c, inset 0 12px 18px -6px #00141e8c; }
+  #s-hires:active, #s-hires[aria-busy=true]{ transform:scale(.9); }
+  .tondo{ width:46px; height:46px; border-radius:50%; display:grid; place-items:center; background:var(--velo); box-shadow:var(--vetro), 0 0 0 1.5px var(--mut); } .tondo::before{ content:""; width:18px; height:18px; border-radius:50%; background:currentColor; transition:border-radius .15s; }
+  #s-rec.recording{ color:var(--corallo); } #s-rec.recording .tondo{ background:var(--corallo); } #s-rec.recording .tondo::before{ border-radius:4px; background:var(--su-corallo); } #s-rec.recording span{ font-weight:760; }
+
+  /* ---------- camera spenta ---------- */
+  #off{ position:fixed; inset:0; z-index:20; display:none; grid-template-rows:minmax(0,1fr) auto; justify-items:center; padding:3vh 20px calc(30px + env(safe-area-inset-bottom)); }
+  body.spenta #off{ display:grid; } body.spenta #app{ display:none; }
+  #off .esse{ height:100%; justify-self:stretch; margin:0 -20px; aspect-ratio:auto; } #off p{ margin:0; font-size:17px; font-weight:560; text-shadow:0 0 10px var(--page); } #off .giu{ display:grid; justify-items:center; gap:18px; } #off h1{ margin:0; font-size:40px; line-height:1; font-weight:760; font-stretch:120%; } #off .btn{ min-height:58px; padding:0 36px; font-size:18px; border-radius:20px; }
+  .marca{ display:none; }
+
+  /* ---------- telefono di traverso: banco a sinistra, video, zoom, barra. Niente sopra il video ---------- */
+  @media (orientation:landscape) and (max-height:560px), (orientation:landscape) and (max-width:999px){
+    #app{ grid-template:"stick zoom video . barra" minmax(0,1fr) "stick zoom riga . barra" 104px / 166px 70px minmax(0,1fr) 24px 84px; }
+    body:is(.lavoro,[data-view=presets],[data-view=settings]) #app{ grid-template:"video acqua . barra" minmax(0,1fr) "riga acqua . barra" 104px / minmax(0,1fr) 322px 14px 84px; }
+    #scena{ place-items:end center; } body[data-view=settings] #tanks{ display:flex; } body[data-view=settings] .poi{ display:flex; } body[data-view=settings] #titolo{ display:none !important; }
+    #tanks{ justify-content:flex-start; gap:6px; }
+    #bar{ height:auto; grid-template:repeat(5,auto) / 1fr; align-content:space-evenly; padding:4px 4px 4px 0; } .nav{ min-height:54px; gap:2px; } #s-hires{ width:66px; height:66px; } .tondo{ width:40px; height:40px; }
+    body[data-view=drive]:not(.lavoro) :is(#panel,#drive){ display:contents; } .stick{ grid-area:stick; width:100%; height:auto; align-self:center; } .zoombox{ grid-area:zoom; height:270px; align-self:center; } .knob{ --d:60px; } .lhandle{ --d:52px; } .aiuto{ display:none; }
+    #avvisi{ grid-area:riga; align-self:center; } body[data-view=drive] #avvisi{ grid-area:video; padding-bottom:10px; display:none; } .avvisa#app #avvisi{ display:grid; grid-area:riga; }
+    #presets, #settings{ padding-left:20px; padding-right:4px; } .azioni{ gap:8px; padding-bottom:10px; } .azioni .btn{ padding:0 8px; font-size:14px; } .voce{ min-height:46px; }
+    #off{ grid-template:minmax(0,1fr) / 1fr 1fr; align-items:center; padding:10px 40px; } #off .giu{ justify-self:start; justify-items:start; }
   }
-  :focus-visible{ outline:2px solid var(--fg); outline-offset:2px; }
-  #app{ display:flex; flex-direction:column; height:100vh; height:100dvh; }
-
-  header{
-    display:flex; align-items:center; gap:8px; padding:9px 12px;
-    background:linear-gradient(var(--bg3),var(--bg)); flex:0 0 auto;
+  /* ---------- computer: i pesci stanno sempre sotto il video ---------- */
+  @media (min-width:1000px) and (min-height:561px){
+    #app, body[data-view=settings] #app{ grid-template:"video marca" 88px "video acqua" minmax(0,1fr) "riga acqua" 0 "riga conta" 104px "pesci barra" 116px / minmax(0,1fr) 348px; padding:24px 0 0; }
+    #scena{ margin:0 24px; } .marca{ grid-area:marca; align-self:start; display:flex; align-items:center; gap:11px; padding:0 20px 0 0; font-size:25px; font-weight:760; font-stretch:118%; } .marca svg{ width:30px; height:36px; fill:var(--fg); } .marca .me{ fill:var(--corallo); }
+    #panel, #presets{ display:contents !important; } #panel > section{ position:relative; inset:auto; } #riga, #presets > *, #foglio > *{ margin:0 24px; }
+    body[data-view=settings] #tanks{ display:flex; } body[data-view=settings] .poi{ display:flex; } body[data-view=settings] #titolo{ display:none !important; }
+    #drive, #settings, #p-work{ grid-area:acqua; min-height:0; margin-right:20px; } #settings{ grid-row:2 / 5; padding:0; } body[data-view] #drive{ padding:0; } body[data-view=settings] .azioni.conta, .lavoro .azioni.conta{ display:none; }
+    body[data-view=presets]:not(.lavoro) #drive{ display:flex; }   /* qui i pesci stanno sotto il video: i comandi restano */
+    #tanks{ justify-content:flex-start; gap:18px; padding:0; margin:0; width:560px; } #stato{ padding:6px 54px 0 0; } .poi{ margin:0; } #b-fs{ right:0; }
+    #presets .testa{ position:relative; z-index:1; grid-area:riga; align-self:end; justify-self:end; height:44px; } #presets .testa .btn{ margin:0 -14px 0 0; } #presets .azioni.conta{ grid-area:conta; align-self:center; margin:0 20px 0 0; padding:0; }
+    #presets :is(.fishes,.scheda,.scelta){ grid-area:pesci; align-self:center; } .fishes{ display:flex; overflow:auto hidden; padding:6px 4px; gap:16px; mask:none; } .fish{ flex:0 0 82px; } .fish .bolla{ width:76px; } .fish small{ top:54px; }
+    #b-pre, #b-drive{ display:none; } #bar{ grid-template-columns:1fr 92px 1fr; margin-right:20px; } #s-rec{ order:-1; } .solo-pc{ display:flex; }
+    .stick{ height:250px; } .zoombox{ height:310px; } .aiuto{ right:80px; left:0; bottom:0; }
+    #p-work{ flex-direction:column; justify-content:center; padding:0; } #p-work .dice{ flex:0 0 auto; justify-items:center; } #p-work .esse{ height:min(300px,70%); }
+    .scheda{ display:flex; align-items:center; gap:20px; overflow:visible; } .scheda .foto{ display:flex; gap:10px; } .scheda .foto .bolla{ width:84px; } .scheda .foto > img{ width:140px; } .scheda label{ width:210px; } .scheda .giu, .domanda{ display:flex; align-items:center; } .scelta{ display:flex; }
+    #off .giu{ margin-bottom:4vh; }
   }
-  header h1{ margin:0; font:400 25px/1 var(--title); display:flex; align-items:center; gap:9px; }
-  header h1 svg{ width:32px; height:38px; fill:var(--fg); }
-  svg .me{ fill:var(--live); }
-  header .sp{ flex:1; }
-  @media (max-width:390px){ header h1{ font-size:20px; } header h1 svg{ width:27px; } }
-  .iconbtn{
-    min-width:40px; height:40px; padding:0 8px; border:0; border-radius:20px;
-    background:var(--bg3); color:var(--fg); font-size:17px; display:grid; place-items:center; cursor:pointer; transition:transform .08s;
-  }
-  .iconbtn:hover{ background:var(--line2); }
-  .iconbtn:active{ transform:scale(.96);box-shadow:0 0 0 var(--line); }
-  .iconbtn.on{ background:var(--accent); color:var(--on-accent); }
-  .btn.on{ background:var(--accent); color:var(--on-accent); }
-
-  #stage{ position:relative; flex:1 1 auto; background:var(--black); min-height:0; overflow:hidden; }
-  #video{ width:100%; height:100%; object-fit:contain; display:block; background:var(--black); }
-  #vcanvas{ position:absolute; inset:0; width:100%; height:100%; object-fit:contain; background:var(--black); z-index:1; }
-  #stat{ position:absolute; top:8px; left:8px; font-size:13px; color:var(--fg);
-         background:var(--scrim); padding:3px 11px; border-radius:12px;
-         pointer-events:none; z-index:2; }
-  #novid{ position:absolute; inset:0; display:grid; place-items:center; padding:0 16px; text-align:center;
-          font:400 21px/1.3 var(--title); color:var(--fg); pointer-events:none; }
-  #chips{ position:absolute; top:8px; right:8px; z-index:2; display:flex; gap:8px; }
-  .chip{ min-width:44px; height:36px; padding:0 10px; display:grid; place-items:center;
-         border:0; border-radius:18px; background:var(--scrim); color:var(--fg);
-         font:700 14px var(--body); cursor:pointer; backdrop-filter:blur(4px); }
-  .chip.on{ background:var(--fg); color:var(--bg); }
-  #tmode{ display:none; }
-  #fs svg{ display:block; }
-  #tbox{ position:absolute; z-index:2; pointer-events:none; display:none; opacity:0;
-          transition:left .12s linear, top .12s linear, width .12s linear, height .12s linear, opacity .4s; }
-  #tbox.fresh{ opacity:1; }
-  /* mandorla attorno al pesce: sborda dal riquadro, che resta la misura vera */
-  #tbox::before{ content:""; position:absolute; inset:-14% -22%; background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M1 50C24 -14 76 -14 99 50C76 114 24 114 1 50Z' fill='none' stroke='%23E8432F' stroke-width='3' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") center/100% 100% no-repeat; }
-  #tbox.search::before{ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M1 50C24 -14 76 -14 99 50C76 114 24 114 1 50Z' fill='none' stroke='%23E8432F' stroke-width='3' stroke-dasharray='7 6' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E"); }
-  #tbox span{ position:absolute; left:50%; transform:translateX(-50%); bottom:114%; margin-bottom:4px; white-space:nowrap; padding:2px 10px;
-          background:var(--scrim); color:var(--fg); font-size:14px; border-radius:12px; }
-  #toast{ position:absolute; left:50%; bottom:12px; transform:translateX(-50%);
-          background:var(--fg); color:var(--bg); padding:8px 18px; border-radius:20px; font-size:16px; font-weight:700; opacity:0; transition:opacity .2s; pointer-events:none; z-index:3; }
-  #toast.show{ opacity:1; }
-  #pick{ position:absolute; left:50%; bottom:12px; transform:translateX(-50%); width:max-content; max-width:calc(100% - 16px); z-index:4;
-         display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:8px; font-size:16px;
-         background:var(--frost); color:var(--fg); padding:9px 14px; border-radius:22px; }
-  #pick .chip{ background:var(--bg3); }
-  #pick[hidden], #pick [hidden]{ display:none; }
-
-  #panel{ flex:0 0 auto; background:var(--bg);
-          padding:12px 16px calc(12px + env(safe-area-inset-bottom)); }
-  #drive{ display:flex; flex-direction:column; align-items:stretch; gap:14px; }
-  #settings{ display:none; }
-  #presets{ display:none; }
-  body.setmode #drive{ display:none; }
-  body.setmode #settings{ display:block; }
-  body.premode #drive, body.premode #settings{ display:none; }
-  body.setmode #stage, body.premode #stage{ flex:0 0 26vh; flex:0 0 26dvh; }
-  body.setmode #panel, body.premode #panel{ flex:1 1 auto; min-height:0; overflow-y:auto;
-                       -webkit-overflow-scrolling:touch; touch-action:pan-y; }
-  body.setmode #imgctrls{ max-height:none; overflow:visible; }
-  body.premode #presets{ display:block; }
-  #telemetry{ display:none; }
-  .driverow{ display:flex; align-items:center; justify-content:center; gap:18px; }
-  #drow{ display:flex; flex-direction:column; gap:11px; }
-  #drow .midcol{ flex-direction:row; justify-content:center; }
-
-  /* Stick: un banco in cerchio, i pesci si girano dove spingi */
-  .stick{ position:relative; align-self:center; width:176px; height:176px; border-radius:50%; background:var(--bg2);
-    touch-action:none; flex:0 0 auto; }
-  .stick svg, .lever svg{ position:absolute; inset:0; width:100%; height:100%; pointer-events:none; }
-  .shoal path{ fill:var(--mut); opacity:.55; transition:transform .25s, opacity .2s, fill .2s; }
-  .shoal path.go{ fill:var(--fg); opacity:1; }
-  .knob{ position:absolute; left:50%; top:50%; width:60px; height:60px; margin:-30px 0 0 -30px; border-radius:50%;
-    background:var(--fg); transition:transform .04s linear; }
-
-  /* Leva zoom */
-  .zoombox{ display:flex; flex-direction:column; align-items:center; gap:6px; flex:0 0 auto; }
-  .lever{ position:relative; width:64px; height:176px; border-radius:32px; background:var(--bg2); touch-action:none; }
-  .lhandle{ position:absolute; left:50%; top:50%; width:48px; height:48px; margin:-24px 0 0 -24px; border-radius:50%;
-    background:var(--fg); transition:transform .04s linear; }
-  .zlabel{ font-size:14px; color:var(--mut); font-variant-numeric:tabular-nums; }
-
-  .midcol{ display:flex; flex-direction:column; gap:8px; flex:0 0 auto; }
-  .mbtn{ min-width:84px; padding:11px 18px; border:0; border-radius:22px;
-    background:var(--bg3); color:var(--fg); font:700 16px var(--body); cursor:pointer;
-    display:flex; align-items:center; justify-content:center; gap:6px; transition:transform .08s; }
-  .mbtn:active{ transform:scale(.96);box-shadow:0 0 0 var(--line); }
-
-  #settings h2, #presets h2{ font:400 24px/1.15 var(--title); margin:22px 0 10px; }
-  #settings section:first-child h2{ margin-top:4px; }
-
-  .plist{ display:flex; flex-direction:column; gap:8px; margin-top:10px; color:var(--mut); }
-  .pitem{ display:flex; align-items:center; gap:8px; padding:10px 12px; border-radius:16px;
-          background:var(--bg2); }
-  #presets .btn, #presets select{ min-height:44px; max-width:100%; }
-  #presets .btn[aria-disabled=true]{ opacity:.5; }
-  #presets p{ margin:12px 0; }
-  .pmain{ display:flex; gap:8px; }
-  .pmain .btn.p{ flex:1 1 auto; }
-  .pwork{ position:sticky; top:0; z-index:2; display:grid; grid-template-columns:auto minmax(0,1fr) auto; gap:8px 14px;
-          align-items:center; margin:12px 0; padding:12px 14px; border-radius:20px;
-          background:var(--bg3); font-size:16px; line-height:1.4; overflow-wrap:anywhere; }
-  .pwork[hidden], .tbody[hidden]{ display:none; }
-  .pwork small{ display:block; color:var(--fg2); font-size:14px; }
-  /* l'avanzamento si vede nella S che si riempie; la barra resta per chi usa un lettore di schermo */
-  .pwork progress{ position:absolute; width:1px; height:1px; opacity:0; }
-  #p-shoal{ width:88px; height:104px; }
-  #p-shoal path{ fill:var(--line2); transition:fill .4s; }
-  #p-shoal path.ok{ fill:var(--fg); } #p-shoal path.me{ fill:var(--live); }
-  .tanks{ display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr)); gap:10px; align-items:start; }
-  .tank{ min-width:0; border-radius:20px; background:var(--bg2); overflow:hidden; }
-  .tank.sel{ background:var(--bg3); }
-  .tank button{ font-family:var(--body); color:var(--fg); cursor:pointer; }
-  .thead{ display:flex; }
-  .tgo, .ffind{ position:relative; min-width:0; padding:0; background:var(--bg3); }
-  .tgo{ flex:0 0 clamp(112px,38%,168px); aspect-ratio:16/9; border:0; }
-  .tgo::before, .ffind::before{ content:"Nessuna foto"; position:absolute; inset:0 4px 24px; display:grid; place-items:center;
-          color:var(--mut); font-size:13px; }
-  .tgo img, .ffind img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
-  .tgo span, .ffind span{ position:absolute; left:0; right:0; bottom:0; padding:4px 2px; background:var(--frost);
-          font-size:14px; font-weight:700; text-align:center; }
-  .tgo span{ color:var(--sig); }
-  .tgo:hover span{ background:var(--fg); color:var(--bg); }
-  .thead h3{ flex:1 1 0; min-width:0; display:flex; margin:0; }
-  .ttog{ flex:1 1 auto; min-width:0; min-height:64px; display:flex; align-items:center; gap:10px; padding:8px 14px 8px 12px;
-         border:0; background:none; text-align:left; }
-  .ttog > span{ flex:1 1 0; min-width:0; display:grid; gap:5px; font-size:14px; font-weight:500; }
-  .ttog b{ font:400 21px/1.1 var(--title); }
-  .trow{ display:flex; flex-wrap:wrap; gap:3px; } .trow:empty{ display:none; }
-  .trow svg{ width:19px; height:10px; fill:var(--fg); stroke:var(--fg); stroke-width:0; overflow:visible; }
-  .trow .miss{ fill:none; stroke:var(--del); stroke-width:6; } .trow .hunt{ fill:var(--live); }
-  .ttog b, .fname span{ display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; overflow:hidden; overflow-wrap:anywhere; }
-  .ttog .tsum{ color:var(--fg2); }
-  .ttog i{ flex:0 0 auto; width:10px; height:10px; margin-top:-5px; border:solid var(--sig); border-width:0 3px 3px 0;
-           transform:rotate(45deg); transition:transform .15s; }
-  .ttog[aria-expanded=true] i{ margin-top:5px; transform:rotate(-135deg); }
-  .ttog:hover b, .fname:hover{ color:var(--sig); }
-  .tbody{ padding:10px; border-top:1px solid var(--line); }
-  #presets .tbody p{ margin:0 0 10px; }
-  .fishes{ display:grid; grid-template-columns:repeat(auto-fill,minmax(120px,1fr)); gap:8px; }
-  .fish{ min-width:0; }
-  /* al telefono i pesci scorrono di lato: la scheda resta bassa e l'ultimo, tagliato, fa capire che ce n'e' altri */
-  @media (max-width:820px){
-    .fishes{ display:flex; margin:0 -10px; padding:0 10px 4px; overflow-x:auto; overscroll-behavior-x:contain;
-             scroll-snap-type:x proximity; scroll-padding:0 10px; touch-action:pan-x pan-y; -webkit-overflow-scrolling:touch; }
-    .fish{ flex:0 0 140px; scroll-snap-align:start; }
-  }
-  .ffind{ display:block; width:100%; aspect-ratio:1; border:2px solid transparent; border-radius:16px; overflow:hidden; }
-  .ffind:hover{ border-color:var(--sig); }
-  /* la copertina intera e, sotto, i due fianchi e il muso */
-  .ffind.set{ aspect-ratio:3/4; } .ffind.set::before{ content:none; } .ffind.set span{ bottom:25%; }
-  .ffind.set img{ height:75%; }
-  .ffind.set .pose{ inset:auto auto 0 0; width:calc(33.4% - 1px); height:calc(25% - 2px); }
-  .ffind.set .pose.b{ left:33.3%; } .ffind.set .pose.f{ left:66.7%; }
-  .fish.miss .ffind{ border-color:var(--del); } .fish.miss .ffind span{ color:var(--del); }
-  .fish.hunt .ffind{ border-color:var(--live); } .fish.hunt .ffind span{ background:var(--live); color:var(--bg); }
-  .fname{ width:100%; min-height:44px; display:flex; align-items:center; justify-content:center; gap:4px; padding:4px 0;
-          border:0; background:none; font-size:15px; line-height:1.2; }
-  .fdel{ width:100%; min-height:44px; border:0; background:none; font-size:14px; }
-  .tank .fdel{ color:var(--mut); }
-  .fname i{ flex:0 0 auto; color:var(--sig); font-style:normal; }
-  .tacts{ display:flex; flex-wrap:wrap; gap:6px; margin:10px 0 3px; }
-  .tacts .btn{ flex:1 1 auto; padding:9px 12px; font-size:15px; }
-  #presets .tacts .del{ color:var(--del); }
-  #p-more{ margin-top:14px; }
-  #p-more summary{ min-height:44px; padding:12px 0; color:var(--fg2); font-size:16px; font-weight:700; cursor:pointer; }
-  .row{ display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
-  select,.btn{ padding:10px 17px; border-radius:22px; border:0; background:var(--bg3);
-    color:var(--fg); font-family:var(--body); font-size:16px; }
-  .tank.sel .btn{ background:var(--line2); }
-  .btn{ font-weight:700; cursor:pointer; transition:transform .08s; }
-  .btn:hover{ background:var(--line2); }
-  .btn:active{ transform:scale(.96);box-shadow:0 0 0 var(--line); }
-  .btn.p, .btn.on, .btn.p:hover{ background:var(--accent); color:var(--on-accent); }
-  .btn.stop, .btn.stop:hover{ background:var(--stop); color:var(--on-accent); }
-  #s-rec.recording{ background:var(--stop) !important; animation:blink-rec 1s infinite; }
-  @keyframes blink-rec{ 0%,49%{ opacity:1; } 50%,100%{ opacity:.5; } }
-  #imgctrls{ max-height:34vh; max-height:34dvh; overflow:auto; }
-  .sg{ display:grid; grid-template-columns:120px 1fr 40px; gap:10px; align-items:center; margin:7px 0; }
-  .sg label{ font-size:16px; color:var(--fg2); }
-  .sg input[type=range]{ width:100%; accent-color:var(--accent); }
-  .sg .v{ font-size:14px; color:var(--sig); text-align:right; font-variant-numeric:tabular-nums; }
-  .tog{ display:inline-flex; gap:6px; }
-  .pill{ font-size:14px; line-height:1.5; color:var(--mut); }
-
-  #fab{ display:none; position:fixed; right:16px; top:14px; z-index:30; }
-
-  @media (orientation:landscape){
-    header{ display:none; }
-    #pick{ top:calc(60px + env(safe-area-inset-top)); bottom:auto; }   /* sotto ci sono stick e leva */
-    #stage{ position:fixed; inset:0; }
-    #panel{ position:fixed; inset:auto 0 0 0; background:transparent; border:0; padding:0; pointer-events:none; }
-    #panel *{ pointer-events:auto; }
-
-    #drive{ background:transparent; color-scheme:dark; }
-    .stick{ position:fixed; left:16px; bottom:16px; width:128px; height:128px; background:var(--bg2a); }
-    .knob{ width:52px; height:52px; margin:-26px 0 0 -26px; }
-    .zoombox{ position:fixed; left:156px; bottom:16px; }
-    .lever{ width:52px; height:128px; background:var(--bg2a); }
-    .lhandle{ width:42px; height:42px; margin:-21px 0 0 -21px; }
-    .zlabel{ display:none; }
-    #drow{ position:fixed; right:12px; bottom:14px; display:flex !important; flex-direction:column;
-           gap:8px; width:210px; }
-    .midcol{ position:fixed; left:50%; transform:translateX(-50%); bottom:16px; flex-direction:row; }
-    .mbtn{ min-width:0; background:var(--bg2a); }
-
-    #settings, #presets{ position:fixed; left:0; right:0; bottom:0; max-height:60vh; max-height:60dvh; overflow:auto;
-               background:var(--frost); backdrop-filter:blur(6px);
-               border-radius:22px 22px 0 0; padding:12px 16px; }
-    #settings{ max-height:48vh; max-height:48dvh; }
-    #imgctrls{ max-height:26vh; max-height:26dvh; }
-    #fab{ display:flex; }
-    #chips{ top:max(14px, env(safe-area-inset-top)); right:calc(72px + env(safe-area-inset-right)); }
-    #fab{ right:calc(16px + env(safe-area-inset-right)); }
-    .stick{ left:calc(16px + env(safe-area-inset-left)); }
-    .zoombox{ left:calc(156px + env(safe-area-inset-left)); }
-    #stat{ left:calc(8px + env(safe-area-inset-left)); }
-    #drive{ transition:opacity .4s; }
-    body.hud-off #drive{ opacity:0; }
-    body.hud-off #drive, body.hud-off #drive *{ pointer-events:none; }
-  }
-
-
-  #lights{ display:flex; flex-wrap:wrap; gap:8px; }
-  #lights .light-btn{ flex:1 1 auto; min-width:140px; }
-  #lights .light-btn:disabled{ opacity:0.5; cursor:not-allowed; }
-  #lights .light-btn.unavail{ background:var(--bg2); }
-
-  @media (min-width:1000px){
-    header{ display:flex; grid-column:1 / -1; padding:10px 16px; }
-    #app{ display:grid; grid-template-columns:1fr clamp(360px,27vw,440px);
-          grid-template-rows:auto 1fr; height:100vh; height:100dvh; }
-
-    #stage{ position:relative; inset:auto; grid-column:1; grid-row:2; }
-    #stat{ font-size:12px; top:12px; left:12px; }
-    #pick{ top:auto; bottom:12px; }
-
-    #panel{ position:relative; inset:auto; grid-column:2; grid-row:2;
-            background:var(--bg); border:0;
-            padding:0; overflow-y:auto; pointer-events:auto;
-            display:flex; flex-direction:column; }
-    #panel > *{ pointer-events:auto; }
-
-    #telemetry{ display:grid; grid-template-columns:repeat(3,1fr); gap:2px;
-                background:var(--line); flex:0 0 auto; }
-    #telemetry .ax{ background:var(--bg); padding:14px 12px; }
-    #telemetry .ax .k{ display:block; font-size:14px; line-height:1; color:var(--mut); }
-    #telemetry .ax .val{ display:block; margin-top:9px; font:400 22px/1 var(--title); }
-    #telemetry .ax .val small{ font-size:14px; color:var(--mut); margin-left:1px; }
-
-    #drive{ align-items:center; gap:20px; color-scheme:inherit;
-            background:transparent; padding:22px 18px; border-bottom:1px solid var(--line); }
-    #drow{ position:static !important; gap:12px;
-           width:100%; align-items:stretch; }
-    .stick{ position:relative !important; left:auto; right:auto; top:auto; bottom:auto;
-            width:190px; height:190px; background:var(--bg3); }
-    .knob{ width:66px; height:66px; margin:-33px 0 0 -33px; }
-    #drive .midcol{ position:relative !important; left:auto; transform:none; bottom:auto;
-                    flex-direction:row; justify-content:center; }
-    #drive .mbtn{ min-width:84px; background:var(--bg3); }
-    #drive .driverow{ gap:20px; }
-    #drive .zoombox{ position:static !important; left:auto; right:auto; bottom:auto; }
-    #drive .lever{ width:56px; height:190px; background:var(--bg3); }
-    #drive .lhandle{ width:48px; height:48px; margin:-24px 0 0 -24px; }
-    #drive .zlabel{ display:block; }
-
-    #settings, #presets{ position:static; max-height:none;
-               background:transparent; backdrop-filter:none; border:0; border-radius:0; padding:18px; }
-    #fab{ display:none !important; }
-
-    #settings .row{ display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr));
-                    gap:8px; margin-bottom:8px; }
-    #settings .row .btn, #settings .row select{ min-width:120px; padding:8px 10px; font-size:15px; }
-    #settings .row .pill{ grid-column:1 / -1; font-size:15px; }
-    #settings .row label{ display:flex; align-items:center; gap:6px; font-size:15px; }
-    #settings .row label input[type=number]{ width:70px; padding:5px 6px; font-size:15px; }
-    #settings .row input[type=number]{ padding:6px 8px; }
-    #imgctrls{ max-height:none; display:grid; grid-template-columns:repeat(2,1fr); gap:12px 8px; }
-    #imgctrls .sg{ grid-column:auto; display:grid; grid-template-columns:1fr 1fr; gap:6px;
-                   align-items:center; margin:0; }
-    #imgctrls .sg label{ font-size:15px; grid-column:1 / -1; }
-    #imgctrls .sg input[type=range]{ grid-column:1 / -1; }
-    #imgctrls .sg .v{ font-size:15px; }
-    #imgctrls .sg .tog{ grid-column:1 / -1; display:flex; gap:4px; }
-    #imgctrls .sg .tog button{ flex:1; font-size:15px; padding:6px 4px; }
-  }
-
-  @media (prefers-reduced-motion:reduce){
-    #s-rec.recording{ animation:none !important; }
-    .btn,.mbtn,.iconbtn,.ttog i,.shoal path,#p-shoal path{ transition:none; }
-    #p-bar:indeterminate{ display:none; }
-  }
+  /* Schermo intero, e telefono di traverso: il video prende tutto lo schermo e i comandi ci stanno sopra, sempre di notte. */
+  body.sopra #app{ display:block; color-scheme:dark; color:var(--fg); padding:0; --velo:#03202cb8; --tocco:#0b3a4cd9; }
+  .sopra #scena{ position:fixed; inset:0; margin:0; } .sopra #stage{ box-shadow:none; }
+  .sopra :is(#tanks,#titolo,.marca,#presets,#p-work,.aiuto){ display:none !important; }
+  body.sopra #panel, body.sopra #panel #drive{ display:contents !important; }
+  .sopra :is(.stick,.zoombox,#bar,#riga,#avvisi){ position:fixed; z-index:3; margin:0; transition:opacity .4s, visibility .4s; }
+  .sopra .stick{ left:calc(14px + env(safe-area-inset-left)); bottom:14px; width:clamp(148px,24vh,210px); height:auto; background:radial-gradient(closest-side, #021520a8 40%, #02152000); }
+  .sopra #c-stick{ opacity:1; } .sopra .knob{ --d:56px; } .sopra .lhandle{ --d:52px; }
+  .sopra #bar{ inset:0 0 0 auto; width:calc(92px + env(safe-area-inset-right)); height:auto; margin:0; padding:6px calc(4px + env(safe-area-inset-right)) 6px 4px; grid-template:repeat(5,auto) / 1fr; align-content:space-evenly; background:linear-gradient(90deg, #02152000, #021520a8 45%); }
+  .sopra #bar :is(.nav,#s-rec){ order:0; } .sopra #s-hires{ width:66px; height:66px; } .sopra .nav{ min-height:54px; gap:2px; } .sopra .tondo{ width:40px; height:40px; }
+  .sopra .zoombox{ right:calc(100px + env(safe-area-inset-right)); bottom:14px; height:min(236px,60vh); padding:6px 0; border-radius:38px; background:radial-gradient(closest-side, #021520a8 50%, #02152000); } .sopra .zoombox .nome{ display:none; }
+  .sopra #riga{ left:0; right:calc(96px + env(safe-area-inset-right)); top:0; pointer-events:none; } .sopra #riga > *{ pointer-events:auto; }
+  .sopra #b-fs{ left:calc(14px + env(safe-area-inset-left)); right:auto; top:12px; }
+  .sopra #stato{ display:flex; gap:8px; width:fit-content; max-width:calc(100% - 150px); margin:8px auto 0; padding:5px 6px 5px 5px; border-radius:20px; background:#03202cd9; } .sopra .chi{ flex:0 1 auto; padding-right:8px; } .sopra .poi{ order:1; margin:0; min-height:0; flex-wrap:nowrap; white-space:nowrap; } .sopra #p-stop{ order:2; min-width:0; } .sopra .muso{ width:38px; height:38px; }
+  .sopra #avvisi{ left:0; right:0; bottom:14px; justify-self:auto; max-width:none; display:grid; }
+  .pieno.sopra :is(.stick,.zoombox,#bar,#riga,#water){ opacity:0; visibility:hidden; pointer-events:none; }
+  html:has(.pieno.sopra){ background:#000; } .sopra #water{ transition:opacity .4s, visibility .4s; }
+  @media (prefers-reduced-motion:reduce){ *,*::before,*::after{ transition:none !important; animation:none !important; } }
 </style>
 <script>
   // prima del disegno, per non lampeggiare
@@ -345,157 +227,82 @@
   document.documentElement.style.colorScheme=themeNow();
 </script>
 </head>
-<body>
-<div id="app">
-  <header>
-    <h1><svg id="mark" viewBox="96 62 320 388" aria-hidden="true"></svg>Shoalgaze</h1>
-    <span class="sp"></span>
-    <div class="iconbtn" id="b-pre" title="Acquari" aria-label="Acquari"><svg width="24" height="20" viewBox="-46 -24 84 48" fill="currentColor" aria-hidden="true"><path d="M34 0C18 -20 -8 -20 -24 -5L-42 -17C-37 -6 -37 6 -42 17L-24 5C-8 20 18 20 34 0Z"/></svg></div>
-    <div class="iconbtn" id="b-mode" title="Pilotaggio / Settaggi" aria-label="Pilotaggio / Settaggi"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><path d="M14 4v4M8 10v4M16 16v4"/></svg></div>
-    <div class="iconbtn" id="b-fs" title="Schermo intero"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></div>
-    <div class="iconbtn" id="b-power" title="Avvia/Ferma stream"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 3v9"/><path d="M6.6 6.6a8 8 0 1 0 10.8 0"/></svg></div>
-  </header>
+<body data-view="drive">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="i-guida" viewBox="0 0 24 24"><circle cx="12" cy="12" r="2.6"/><path d="M9 5.5 12 2.5l3 3M9 18.5l3 3 3-3M5.5 9l-3 3 3 3M18.5 9l3 3-3 3"/></symbol>
+  <symbol id="i-pesci" viewBox="-44 -26 82 52"><path stroke-width="6.5" d="M34 0C18 -20 -8 -20 -24 -5L-42 -17C-37 -6 -37 6 -42 17L-24 5C-8 20 18 20 34 0Z"/><circle cx="17" cy="-4" r="1.2" stroke-width="5"/></symbol>
+  <symbol id="i-altro" viewBox="0 0 24 24"><path d="M3 7h9M19 7h2M3 17h2M12 17h9"/><circle cx="15.5" cy="7" r="3"/><circle cx="8.5" cy="17" r="3"/></symbol>
+  <symbol id="i-fs" viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></symbol>
+  <symbol id="i-stanza" viewBox="0 0 24 24"><path d="M4 11 12 4l8 7M6 9.5V20h12V9.5M10 20v-6h4v6"/></symbol>
+  <symbol id="i-piu" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-meno" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+  <symbol id="i-vai" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+  <symbol id="i-torna" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
+  <symbol id="i-penna" viewBox="0 0 24 24"><path d="m4 20 1-4.5L16 4.5l3.5 3.5L8.500 19 4 20Z"/></symbol>
+</defs></svg>
 
-  <div id="stage">
-    <img id="video" alt="">
+<canvas id="water" aria-hidden="true"></canvas>
+
+<div id="app">
+  <div class="marca"><svg id="mark" viewBox="96 62 320 388" aria-hidden="true"></svg>Shoalgaze</div>
+
+  <div id="scena"><div id="stage">
+    <img id="video" alt="" draggable="false">
     <canvas aria-hidden="true" id="vcanvas" style="display:none"></canvas>
-    <div id="novid">stream fermo — premi il tasto accensione</div>
-    <div id="stat">—</div>
-    <div id="tbox"></div>
-    <div id="chips">
-      <button class="chip" id="tmode" title="Tipo di inseguimento: libero, primo piano, sfondo">Libero</button>
-      <button class="chip" id="hd" title="Massima risoluzione (1080p) finché non ricarichi la pagina">HD</button>
-      <button class="chip" id="fs" title="Schermo intero" aria-label="Schermo intero"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button>
-    </div>
-    <div id="toast"></div>
-    <div id="pick" role="status" hidden><span></span><button class="chip" id="k-name">Dai un nome</button><button class="chip" id="k-other">È un altro</button><button class="chip" id="k-del">Togli</button></div>
+    <div id="novid" role="status">Collego la camera…</div>
+    <div id="tbox"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path vector-effect="non-scaling-stroke" d="M1 50C24 -14 76 -14 99 50C76 114 24 114 1 50Z"/></svg></div>
+    <div id="lampo"></div>
+  </div></div>
+
+  <div id="riga">
+    <nav id="tanks" aria-label="Vasche"></nav>
+    <b id="titolo">Altro</b>
+    <div id="stato" hidden><i class="muso bolla"><img alt="" hidden></i><div class="chi" role="status"><small></small><b></b></div><button class="btn stop" id="p-stop">Ferma</button>
+      <div class="poi"><span id="p-step"></span><button class="btn" id="tmode">Zoom libero</button><button class="btn" id="k-name">Dai un nome</button><button class="btn" id="k-other">Non è lui</button><button class="btn" id="k-del">Togli</button></div></div>
+    <button id="b-fs" class="btn" aria-label="Schermo intero"><svg class="i"><use href="#i-fs"/></svg></button>
   </div>
 
-  <div id="panel">
-    <!-- HUD telemetria assi (visibile solo nel dock desktop) -->
-    <div id="telemetry">
-      <div class="ax"><span class="k">Pan</span><span class="val" id="t-pan">0<small>°</small></span></div>
-      <div class="ax"><span class="k">Tilt</span><span class="val" id="t-tilt">0<small>°</small></span></div>
-      <div class="ax"><span class="k">Zoom</span><span class="val" id="t-zoom">0<small>%</small></span></div>
-    </div>
-    <!-- PAGINA PILOTAGGIO -->
-    <div id="drive">
-      <div class="driverow">
-        <div class="stick" id="stick">
-          <svg id="shoal" class="shoal" viewBox="0 0 240 240" aria-hidden="true"></svg>
-          <div class="knob" id="knob"></div>
-        </div>
-        <div class="zoombox">
-          <div class="lever" id="lever">
-            <svg id="zshoal" class="shoal" viewBox="0 0 64 176" aria-hidden="true"></svg>
-            <div class="lhandle" id="lhandle"></div>
-          </div>
-          <span class="zlabel" id="zlabel">zoom 0%</span>
-        </div>
-      </div>
-      <div id="drow">
-        <div class="midcol">
-          <button class="mbtn" id="b-home" title="Centro">⌂ Home</button>
-        </div>
-      </div>
-    </div>
+  <main id="panel">
+    <section id="drive" aria-label="Guida la camera">
+      <div class="stick" id="stick"><svg class="piatto" viewBox="0 0 200 200" aria-hidden="true"><circle class="t" cx="100" cy="100" r="84"/><circle cx="100" cy="100" r="84"/><path class="d" d="M91 33l9-9 9 9"/><path class="d" d="M167 91l9 9-9 9"/><path class="d" d="M91 167l9 9 9-9"/><path class="d" d="M33 91l-9 9 9 9"/></svg><canvas id="c-stick" aria-hidden="true"></canvas><div class="knob" id="knob"><svg class="i"><use href="#i-guida"/></svg></div></div><span class="aiuto" id="aiuto">Trascina per muovere la camera</span>
+      <div class="zoombox" id="zoombox"><button class="btn" id="z-in" aria-label="Avvicina"><svg class="i"><use href="#i-piu"/></svg></button><div class="lever" id="lever"><div class="lhandle" id="lhandle"><span id="zlabel">1×</span></div></div><button class="btn" id="z-out" aria-label="Allontana"><svg class="i"><use href="#i-meno"/></svg></button><span class="nome">Zoom</span></div>
+    </section>
 
-    <!-- PAGINA SETTAGGI -->
-    <div id="settings">
-      <section id="sec-camera">
-        <h2>Camera</h2>
-        <div class="row">
-          <button class="btn" id="s-reset">↺ Reset camera</button>
-          <button class="btn" id="s-hires">Scatto HD</button>
-          <button class="btn" id="s-rec">Registra</button>
-          <span class="pill">Fuoco automatico, gestito dalla camera. Reset camera = recovery USB (~4s). Scatto HD = snapshot full-res 1920x1080. Registra = clip video lato client (WebM).</span>
-        </div>
-      </section>
-      <section id="sec-lights">
-        <h2>Luci</h2>
-        <div class="row" id="lights">caricamento…</div>
-      </section>
-      <section id="sec-theme">
-        <h2>Aspetto</h2>
-        <div class="row" id="theme">
-          <button class="btn" data-t="">Auto</button>
-          <button class="btn" data-t="light">Giorno</button>
-          <button class="btn" data-t="dark">Notte</button>
-          <span class="pill">Auto segue il tema del telefono o del computer.</span>
-        </div>
-      </section>
-      <section id="sec-install">
-        <h2>App</h2>
-        <div class="row">
-          <button class="btn" id="s-install">⤓ Installa come app</button>
-          <span class="pill">Icona sulla schermata Home, si apre a schermo intero.</span>
-        </div>
-      </section>
-      <section id="sec-system">
-        <h2>Sistema</h2>
-        <div class="row">
-          <button class="btn" id="s-apprestart">⟳ Riavvia app</button>
-          <button class="btn stop" id="s-reboot">⏻ Riavvia Android</button>
-          <span class="pill">Riavvia app = restart APK (~3s). Riavvia Android = reboot box (~40s).</span>
-        </div>
-      </section>
-      <section id="sec-image">
-        <h2>Regolazioni immagine (anteprima live sopra)</h2>
-        <div id="imgctrls">caricamento…</div>
-        <h2>Luminosità software (post-processing)</h2>
-        <div>
-          <div class="sg"><label>luminosità</label>
-            <input type="range" id="l-gain" min="10" max="300" value="100">
-            <span class="v" id="l-gainv">100%</span></div>
-          <div class="sg"><label>gamma</label>
-            <input type="range" id="l-gamma" min="30" max="300" value="100">
-            <span class="v" id="l-gammav">1.00</span></div>
-          <div class="row"><button class="btn" id="l-ae">Auto: spento</button><button class="btn" id="l-reset">↺ Neutro</button>
-            <span class="pill">Scurisce/schiarisce il canale Y in pipeline (il firmware ignora l'esposizione USB). Agisce su stream, foto e registrazioni. Persiste al riavvio. Con <b>Auto</b> il gain si regola da solo sulla luce della scena e lo slider luminosità diventa il livello desiderato.</span></div>
-        </div>
-      </section>
-      <section id="sec-access">
-        <h2>Accessi — chi è collegato ora</h2>
-        <div class="row"><span class="pill" id="acc-me">—</span></div>
-        <div id="acclist" class="plist">caricamento…</div>
-        <span class="pill" id="acc-hint" style="display:none">Sei l'amministratore: per ogni utente remoto puoi attivare/disattivare le singole capacità o bloccarlo del tutto. L'accesso dalla rete locale (LAN) e l'admin sono sempre pieni e non modificabili.</span>
-      </section>
-      <p class="pill">Shoalgaze © 2026 <a href="https://github.com/MadeinTaly" target="_blank" rel="noopener" style="color:inherit">MadeinTaly</a> · software libero senza garanzia, licenza AGPL-3.0 · <a href="https://github.com/MadeinTaly/Shoalgaze" target="_blank" rel="noopener" style="color:inherit">codice sorgente</a></p>
-    </div>
+    <section id="presets" aria-label="Pesci della vasca">
+      <div class="testa" id="p-testa"><span id="p-sum"></span><button class="btn lieve" id="p-edit">Modifica elenco</button></div>
+      <div class="fishes" id="fishes"><p class="vuoto" id="p-vuoto" hidden>Tocca un pesce nel video per aggiungerlo, oppure premi Conta i pesci.</p></div>
+      <div class="azioni conta" id="p-act"><button class="btn" id="p-one">Conta i pesci</button><button class="btn" id="p-roll">Conta in tutte le vasche</button><button class="btn" id="p-tank" hidden>Nome e posizione della vasca</button></div>
+      <div id="foglio" hidden></div>
+    </section>
 
-    <!-- PAGINA POSIZIONI (preset / multi-home) -->
-    <div id="presets">
-      <h2>Acquari</h2>
-      <div class="pmain">
-        <button class="btn p" id="p-find">Trova acquari</button>
-        <button class="btn" id="p-roll">Appello di tutti</button>
-        <button class="btn" id="p-save">Aggiungi vasca</button>
-      </div>
-      <p class="pill">Trova acquari gira la stanza e aggiunge le vasche che mancano; quelle salvate non cambiano. Se ne salta una, inquadrala tu e premi Aggiungi vasca.<br>L'appello conta i pesci: fino a 50 secondi per vasca, meno se ci sono tutti.</p>
-      <div id="p-work" class="pwork" hidden>
-        <svg id="p-shoal" viewBox="96 62 320 388" aria-hidden="true"></svg>
-        <div role="status"><b id="p-what"></b><small id="p-info"></small></div>
-        <button class="btn stop" id="p-stop">Ferma</button>
-        <progress id="p-bar" aria-labelledby="p-what"></progress>
-      </div>
-      <p id="p-empty" class="pill">Carico gli acquari…</p>
-      <div id="plist" class="tanks"></div>
-      <details id="p-more">
-        <summary>Tour</summary>
-        <p class="pill">Tour: Esplora percorre la vasca da vicino, Giro passa da una all'altra. Si ferma appena muovi la camera.</p>
-        <div class="row">
-          <select id="p-mode" aria-label="Tipo di tour"><option value="one">Esplora selezionata</option><option value="all">Esplora tutte</option><option value="cycle">Giro posizioni</option></select>
-          <select id="p-dwell" aria-label="Sosta su ogni posizione"><option value="5">5s</option><option value="10" selected>10s</option><option value="30">30s</option><option value="60">60s</option></select>
-          <button class="btn" id="p-tour">▶ Tour</button>
-        </div>
-      </details>
-    </div>
+    <section id="p-work" aria-label="Lavoro in corso">
+      <div class="esse"><svg id="p-shoal" viewBox="96 62 320 388" aria-hidden="true"></svg><canvas id="c-work" aria-hidden="true"></canvas></div>
+      <div class="dice"><span class="n" id="p-n"></span><b id="p-info" role="status"></b></div>
+    </section>
+
+    <section id="settings" aria-label="Altro"></section>
+  </main>
+
+  <div id="avvisi"><div id="scatto" role="status" hidden><img alt=""><span></span></div><div id="toast" role="status"></div></div>
+
+  <div id="bar">
+    <button class="nav" id="b-drive" aria-pressed="true"><i class="pil"><svg class="i"><use href="#i-guida"/></svg></i>Muovi</button>
+    <button class="nav" id="b-pre" aria-pressed="false"><i class="pil"><svg class="i"><use href="#i-pesci"/></svg></i>Pesci</button>
+    <div class="centro" id="centro"><button id="s-hires" class="bolla" aria-label="Scatta una foto"><canvas id="lente" width="176" height="176" aria-hidden="true"></canvas></button><span class="sotto" aria-hidden="true">Foto</span></div>
+    <button class="nav" id="s-rec"><i class="tondo"></i><span>Registra</span></button>
+    <button class="nav" id="b-mode" aria-pressed="false"><i class="pil"><svg class="i"><use href="#i-altro"/></svg></i>Altro</button>
   </div>
 </div>
 
-<div class="iconbtn" id="fab" title="Pilotaggio / Settaggi" aria-label="Pilotaggio / Settaggi"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><path d="M14 4v4M8 10v4M16 16v4"/></svg></div>
+<div id="off">
+  <div class="esse"><svg id="off-s" viewBox="96 62 320 388" aria-hidden="true"></svg><canvas id="c-off" aria-hidden="true"></canvas></div>
+  <div class="giu"><h1>Shoalgaze</h1><p>La camera che segue i tuoi pesci</p><button class="btn p" id="b-power">Accendi la camera</button></div>
+</div>
 
+<script src="/shoal.js"></script>
 <script>
+"use strict";
+
 "use strict";
 
 const L = { panMin:-612000, panMax:612000, tiltMin:-108000, tiltMax:324000, zoomMin:0, zoomMax:16384 };
@@ -524,14 +331,64 @@ const getJson = url => fetch(url).then(r=>r.json());
 const wsUrl = path => `${location.protocol==='https:'?'wss':'ws'}://${location.host}${path}`;
 const zoomRange = () => L.zoomMax-L.zoomMin||1;
 const zoomFrac = (z=st.zoom) => (z-L.zoomMin)/zoomRange();
-const zoomPct = (z=st.zoom) => Math.round(100*zoomFrac(z));
 
-function toast(t){ const e=$('toast'); e.textContent=t; e.classList.add('show'); clearTimeout(e._t); e._t=setTimeout(()=>e.classList.remove('show'),2200); }
 function downloadBlob(blob,name){
   const url=URL.createObjectURL(blob), a=document.createElement('a');
   a.href=url; a.download=name; document.body.appendChild(a); a.click(); a.remove();
   URL.revokeObjectURL(url);
 }
+
+// ---------- acqua e pesci 3D (shoal.js). Senza WebGL2 restano i disegni piatti ----------
+const S3={}; for(const [k,id,tipo] of [['stick','c-stick','stick'],['work','c-work','mark'],['off','c-off','mark']]) S3[k]=window.Shoal?.mount($(id),tipo);
+const acqua=window.Shoal?.mount($('water'),'water');
+document.documentElement.classList.toggle('flat',!S3.stick); $('water').hidden=!acqua;
+// I pesci del marchio, in ordine da un capo all'altro della S; il 27esimo e' quello rosso.
+const SHOAL=["M338 112C342 121 349 129 355 134C360 139 365 141 367 143C368 147 367 152 369 156C371 151 376 147 381 147C378 144 374 143 370 141C370 138 370 133 367 126C360 116 348 111 338 112Z","M288 93C294 101 303 107 314 110C321 111 326 109 328 109C331 112 332 116 335 119C335 114 338 108 343 105C338 104 334 106 330 106C328 104 324 99 317 96C310 91 297 90 288 93Z","M252 76C260 80 270 84 279 84C286 85 290 84 292 84C295 86 297 89 300 92C299 88 301 83 305 81C301 80 297 81 293 81C291 80 288 76 281 74C272 71 260 72 252 76Z","M234 93C243 96 254 97 263 96C270 95 275 93 277 92C281 94 284 97 287 99C285 95 286 90 290 87C285 87 282 89 278 90C275 89 271 86 263 85C254 84 242 87 234 93Z","M236 108C244 110 255 111 264 109C270 108 274 106 277 105C280 106 283 109 286 110C284 107 285 102 288 99C284 100 280 102 277 103C274 102 270 99 263 98C254 98 243 102 236 108Z","M203 86C212 88 222 87 231 84C237 83 240 79 243 78C246 79 249 82 253 83C251 79 251 73 253 69C249 70 246 73 243 75C240 74 236 71 228 71C219 72 208 78 203 86Z","M186 117C196 116 206 112 214 107C220 103 222 99 224 97C228 97 232 100 236 100C233 96 232 90 233 85C229 87 227 91 224 94C221 94 215 92 208 94C198 97 189 107 186 117Z","M193 135C203 133 212 129 218 123C223 119 226 115 227 113C231 113 235 115 239 115C235 112 233 106 235 101C231 103 229 107 226 110C224 110 218 109 211 111C203 116 195 125 193 135Z","M153 100C163 99 173 94 180 88C185 83 187 78 188 75C193 76 197 78 201 78C197 74 194 67 195 61C191 64 190 69 187 72C184 72 178 71 170 74C161 79 154 90 153 100Z","M163 116C173 114 182 109 188 103C192 99 193 93 195 91C199 91 203 93 207 93C203 90 200 83 200 77C197 80 196 85 193 88C190 88 185 87 178 90C170 95 163 106 163 116Z","M129 149C138 143 145 134 148 125C150 119 148 113 148 110C152 108 157 108 161 106C155 104 148 99 146 93C144 98 145 103 145 108C142 109 136 110 131 117C125 126 124 139 129 149Z","M146 163C154 156 159 148 160 139C162 133 160 128 160 125C163 123 168 123 172 121C166 120 159 115 156 110C155 114 156 119 156 123C154 125 148 126 144 133C139 142 140 154 146 163Z","M165 165C172 157 177 148 179 140C181 133 180 128 181 125C185 124 189 124 193 123C188 120 182 115 181 109C178 114 179 119 178 123C175 124 169 126 164 132C159 142 159 155 165 165Z","M132 203C138 193 140 182 137 173C136 166 131 162 130 159C133 156 138 154 140 150C134 152 124 150 119 146C120 151 124 155 126 159C124 162 119 166 117 174C116 184 122 196 132 203Z","M191 182C193 172 194 163 192 156C192 151 190 146 190 144C193 142 198 142 201 140C196 138 189 134 187 128C186 133 187 138 187 142C184 144 179 147 176 155C175 166 181 178 191 182Z","M158 212C162 202 162 191 158 184C155 178 150 175 148 172C151 169 155 166 157 163C151 165 142 165 136 162C137 166 142 169 144 173C143 176 139 180 139 188C140 198 148 208 158 212Z","M187 213C188 202 185 191 179 185C176 179 170 177 168 174C170 171 174 167 175 164C170 166 161 167 155 164C157 168 161 172 164 175C163 178 160 184 162 192C165 202 176 211 187 213Z","M157 251C158 239 156 228 150 221C146 216 140 214 137 212C138 207 142 203 142 199C137 203 128 206 121 205C124 209 129 211 133 213C132 216 130 222 132 230C135 240 145 249 157 251Z","M191 250C191 239 186 229 179 224C174 220 168 220 165 219C166 214 168 210 168 206C163 211 155 216 148 216C152 219 157 220 162 221C162 224 160 230 164 237C169 246 180 251 191 250Z","M198 287C195 275 188 266 180 261C174 258 168 258 165 257C164 253 166 248 165 243C162 249 154 255 148 257C152 259 157 259 162 260C162 263 162 270 167 276C174 284 186 289 198 287Z","M231 213C228 203 221 194 213 191C207 188 201 189 198 188C198 184 199 180 199 176C195 181 189 186 182 187C186 189 192 190 196 191C196 194 197 200 202 205C209 212 220 215 231 213Z","M231 244C228 233 220 224 212 220C205 217 199 218 196 218C195 214 196 208 195 205C192 210 185 217 179 219C183 221 189 221 193 221C194 224 195 231 200 237C207 244 220 247 231 244Z","M265 200C260 190 251 182 242 180C235 177 229 179 226 179C224 176 223 171 220 168C220 173 216 180 210 183C216 184 220 183 224 182C226 185 228 190 234 195C242 200 255 202 265 200Z","M235 276C231 266 224 257 215 254C209 252 203 254 200 254C199 250 199 244 197 241C196 247 190 255 184 258C188 259 193 258 198 257C199 260 200 266 205 272C212 278 224 280 235 276Z","M276 235C273 225 264 217 255 215C249 213 243 215 240 216C238 212 238 207 235 203C234 210 230 218 225 222C229 222 234 220 238 219C240 222 241 228 247 232C254 238 266 239 276 235Z","M246 312C241 302 232 293 223 291C216 288 210 290 207 290C205 286 205 281 202 278C201 284 196 291 191 295C196 296 201 294 205 294C207 296 208 302 214 307C222 313 235 315 246 312Z","M282 269C278 256 268 246 258 243C250 242 244 245 240 246C238 241 238 234 235 230C234 238 228 249 222 254C227 254 233 251 238 250C239 253 241 261 248 266C256 272 269 273 282 269Z","M280 298C277 288 268 280 260 277C253 276 247 278 244 278C242 275 241 270 239 266C238 273 234 281 229 285C234 286 238 283 242 282C244 285 246 291 251 295C258 300 270 302 280 298Z","M314 225C310 214 301 205 292 202C284 200 278 202 275 202C273 198 272 193 268 190C268 196 265 204 260 209C265 209 269 206 274 206C276 208 277 214 283 218C291 224 302 227 314 225Z","M320 261C318 250 311 240 302 237C295 235 289 237 286 238C284 234 283 228 280 225C280 232 276 240 271 245C275 245 280 242 284 241C285 244 286 250 292 255C298 261 309 263 320 261Z","M354 260C355 248 349 237 340 231C333 228 326 229 323 229C322 224 321 219 318 215C318 222 312 230 307 233C311 234 316 232 321 232C322 235 323 241 327 247C333 254 343 259 354 260Z","M324 298C323 287 316 276 306 272C299 269 293 270 290 271C288 266 287 261 284 258C283 264 279 273 274 277C278 277 283 275 288 274C289 277 290 283 296 288C302 295 312 299 324 298Z","M295 335C290 325 281 318 272 315C264 312 259 314 256 314C253 311 252 306 248 303C249 309 246 316 241 320C246 320 250 318 254 318C256 320 258 325 264 330C272 335 284 338 295 335Z","M353 299C356 288 352 276 344 270C338 266 332 266 329 266C328 261 328 256 326 252C324 258 318 266 312 270C316 270 322 269 326 269C326 272 326 278 329 284C333 291 342 297 353 299Z","M320 329C320 318 314 307 305 303C298 300 292 302 290 302C288 298 287 293 284 289C284 296 280 303 275 307C279 307 283 305 288 305C289 307 290 313 295 318C300 324 310 328 320 329Z","M380 308C385 297 383 284 377 276C372 270 365 268 362 267C362 262 364 257 363 252C359 258 352 264 345 266C349 268 354 268 359 270C359 273 357 279 359 286C362 294 369 303 380 308Z","M347 346C353 336 353 323 347 314C341 307 335 306 332 305C332 300 332 295 330 291C328 297 322 303 316 305C320 306 325 306 329 307C329 310 328 316 330 322C332 330 338 339 347 346Z","M366 348C374 339 376 327 371 317C368 311 362 308 359 307C360 302 362 298 362 293C358 298 350 303 343 304C347 306 352 307 356 308C355 312 352 317 353 323C353 331 358 340 366 348Z","M383 362C392 354 397 342 394 331C392 324 387 320 384 317C386 313 389 309 390 304C385 308 376 311 369 310C372 314 377 315 380 318C379 321 375 326 375 333C373 342 376 353 383 362Z","M350 395C360 392 369 383 371 373C371 365 368 360 367 358C370 354 374 351 376 347C370 350 362 349 356 347C358 350 361 353 363 357C361 359 356 362 353 368C349 374 348 385 350 395Z","M360 411C371 408 381 399 384 389C386 381 383 375 382 372C386 369 391 367 393 363C387 364 378 363 373 359C374 363 377 367 379 371C376 373 371 376 367 382C362 388 359 399 360 411Z","M319 376C329 372 336 361 336 350C334 342 329 339 326 337C327 332 328 328 327 323C324 328 318 333 313 334C316 336 320 336 323 338C323 341 320 345 320 350C318 357 318 367 319 376Z","M327 395C338 393 348 384 351 373C352 365 349 359 348 356C351 353 354 350 356 344C351 348 343 348 338 346C339 349 343 352 345 356C343 358 338 361 335 367C330 374 327 384 327 395Z","M316 442C327 444 339 442 347 434C353 428 353 422 354 419C358 418 364 418 368 416C362 414 356 409 353 404C352 408 353 413 352 417C349 418 343 418 337 421C329 424 321 432 316 442Z","M310 426C320 428 332 425 339 418C344 412 344 406 345 404C349 402 354 402 357 399C352 398 346 394 343 389C342 393 343 397 342 401C340 402 334 402 329 406C322 409 314 417 310 426Z","M277 403C287 406 298 403 306 397C312 392 313 387 314 384C318 383 322 383 326 380C321 380 316 376 314 371C313 375 313 379 312 382C309 383 304 383 299 386C291 389 283 396 277 403Z","M279 419C289 422 302 421 310 415C317 410 318 405 320 402C324 401 329 401 333 399C328 398 323 393 322 388C320 392 320 396 318 400C315 401 310 400 304 403C295 405 286 412 279 419Z","M261 436C269 441 281 442 290 440C297 437 300 433 302 431C306 431 310 433 314 432C310 430 308 424 308 419C305 422 304 425 301 428C298 428 294 426 287 426C278 427 268 430 261 436Z","M226 419C233 425 245 428 255 427C263 426 267 423 269 422C273 423 277 425 282 425C278 422 277 417 279 413C275 415 272 418 269 420C266 419 262 417 255 416C246 415 235 416 226 419Z","M227 407C235 412 246 415 255 413C262 411 266 408 268 407C272 407 276 409 280 409C276 406 275 402 276 398C273 400 271 403 268 405C265 404 261 402 254 402C246 402 235 404 227 407Z","M211 427C217 433 228 438 237 439C244 440 249 438 251 437C255 438 258 441 262 442C259 438 259 434 262 430C258 431 255 433 251 435C249 434 245 431 239 429C231 426 220 425 211 427Z","M175 401C181 407 192 413 201 415C208 418 213 417 216 418C219 420 222 422 226 424C224 421 224 417 228 415C223 415 220 416 216 416C214 414 210 411 204 408C195 404 184 402 175 401Z","M138 362C138 372 142 384 150 392C157 397 162 397 165 397C168 401 169 405 172 408C172 403 175 397 179 394C175 394 171 395 167 395C166 392 164 387 160 382C156 375 148 366 138 362Z"];
+for(const id of ['mark','p-shoal','off-s']) $(id).innerHTML=SHOAL.map((d,i)=>`<path d="${d}" class="${id==='mark'?(i===26?'me':''):id==='off-s'?'ok':''}"/>`).join('');
+function riempi(f){ S3.work?.fill(f); const n=Math.floor(f*SHOAL.length); [...$('p-shoal').children].forEach((e,i)=>e.setAttribute('class',i<n?'ok':i===n?'me':'')); }
+
+// La luce della vasca, una volta al secondo: tinge acqua, pesci e vetri. La lente dello scatto la mostra capovolta.
+const pozzo=document.createElement('canvas'); pozzo.width=480; pozzo.height=270;
+const goccia=document.createElement('canvas'); goccia.width=goccia.height=1; const penna=goccia.getContext('2d',{willReadFrequently:true});
+let lato=false;
+function tinta(src){ try{ penna.drawImage(src,0,0,1,1); const m=[...penna.getImageData(0,0,1,1).data].slice(0,3), t=Math.max(...m); return t>4 ? m.map(x=>Math.round(64+x/t*191)).join(' ') : ''; }catch(e){ return ''; } }
+function luce(){
+  if(document.hidden || !streaming) return;
+  const v=vidEl(), w=v.naturalWidth||v.width; if(!w || (v===$('video') && !v.complete && !v.naturalWidth)) return;
+  try{ pozzo.getContext('2d').drawImage(v,0,0,480,270); }catch(e){ return; }
+  window.Shoal?.sample(pozzo,lato);
+  const k=tinta(pozzo); if(!k) return; document.documentElement.style.setProperty('--luce',k);
+  const l=$('lente').getContext('2d'); l.filter='saturate(1.35) brightness(1.25)';
+  for(let r=88;r>8;r-=16){ const q=r/88, z=270/(1.9-1.15*q*q); l.save(); l.beginPath(); l.arc(88,88,r,0,7); l.clip(); l.translate(88,88); l.rotate(Math.PI); l.drawImage(pozzo,(480-z)/2,(270-z)/2,z,z,-88,-88,176,176); l.restore(); }
+}
+setInterval(luce,1000);
+// Da dove scende la luce: sotto il video, oppure di fianco quando i comandi stanno a destra.
+function specchio(){
+  if(!acqua) return; const r=$('stage').getBoundingClientRect(), W=innerWidth, H=innerHeight, spenta=document.body.classList.contains('spenta');
+  lato=!spenta && W>=1000 && H>560 && W>H && !document.body.classList.contains('sopra'); acqua.side(lato); acqua.from(spenta||(!lato&&W>H) ? 0 : lato ? r.right/W : r.bottom/H);
+}
+new ResizeObserver(specchio).observe($('stage')); addEventListener('resize',specchio);
+
+// Avvisi e ultima foto stanno nell'acqua, mai sul video.
+const avvisa=()=>$('app').classList.toggle('avvisa',!$('scatto').hidden||$('toast').classList.contains('show'));
+function toast(t){ const e=$('toast'); e.textContent=t; e.classList.add('show'); avvisa(); clearTimeout(e._t); e._t=setTimeout(()=>{ e.classList.remove('show'); avvisa(); },2600); }
+function posa(t){
+  luce(); const s=$('scatto'); s.hidden=true; void s.offsetWidth; s.querySelector('img').src=pozzo.toDataURL('image/jpeg',.75); s.querySelector('span').textContent=t; s.hidden=false; avvisa();
+  clearTimeout(s._t); s._t=setTimeout(()=>{ s.hidden=true; avvisa(); },4500);
+}
+$('s-hires').onclick=async e=>{
+  const btn=$('s-hires'); if(btn.getAttribute('aria-busy')) return; onda(e); btn.setAttribute('aria-busy','true');
+  const l=$('lampo'); l.classList.remove('via'); void l.offsetWidth; l.classList.add('via');
+  try{
+    const r=await fetch('/api/snapshot/hires');
+    // In errore il server risponde 200 con JSON {error}: non e' un'immagine.
+    if(!r.ok || !(r.headers.get('content-type')||'').startsWith('image/')){
+      const d=await r.json().catch(()=>({})); toast('Foto non riuscita: '+(d.error||r.status)); return;
+    }
+    downloadBlob(await r.blob(),'shoalgaze-'+Date.now()+'.jpg'); posa('Foto salvata');
+  }catch(e){ toast('Foto non riuscita: '+e.message); }
+  finally{ btn.removeAttribute('aria-busy'); }
+};
 
 let ws=null, wsReady=false, lastSent=0;
 function wsConnect(){
@@ -547,20 +404,21 @@ function wsConnect(){
   ws.onmessage = (ev)=>{
     let m; try{ m=JSON.parse(ev.data); }catch(e){ return; }
     if(m.limits){ Object.assign(L,m.limits); }
-    if(m.pan!==undefined){ st.pan=m.pan; st.tilt=m.tilt; st.zoom=m.zoom; reflectZoom(); }
-    if(m.afReset!==undefined){ toast(m.ok ? 'Camera resettata' : 'Reset fallito'); if(m.ok) setTimeout(restartVideo,1500); }
+    if(m.pan!==undefined){ st.pan=m.pan; st.tilt=m.tilt; st.zoom=m.zoom; reflectZoom(); vicina(); }
+    if(m.afReset!==undefined){ toast(m.ok ? 'Camera riavviata' : 'La camera non si è riavviata: riprova'); if(m.ok) setTimeout(restartVideo,1500); }
     if(m.presets!==undefined){ renderPresets(m.presets); }
     if(m.fish!==undefined){
       fishData=m.fish;
       if(!m.fish.track && trackOn){ trackQ=[]; showTrack(null); }
+      if(m.fish.notFound!==undefined || (m.fish.refused && !trackOn)) who=null;
       if(m.fish.notFound!==undefined) toast('Non si è fatto vedere in 30 secondi');
-      if(m.fish.done) toast(m.fish.fresh ? (m.fish.fresh===1 ? 'Aggiunta una vasca' : 'Vasche aggiunte: '+m.fish.fresh) : (m.fish.found ? 'Nessuna vasca nuova' : 'Nessun acquario trovato')+'. Se ne manca una, accendi le luci o aggiungila a mano');
+      if(m.fish.done) toast(m.fish.fresh ? (m.fish.fresh===1 ? 'Aggiunta una vasca' : 'Vasche aggiunte: '+m.fish.fresh) : (m.fish.found ? 'Nessuna vasca nuova' : 'Nessuna vasca trovata')+'. Se ne manca una, accendi le luci o aggiungila tu');
       if(m.fish.noCamera) toast('La camera non risponde: riprova tra poco');
       if(m.fish.refused) toast('Occupato: riprova tra poco');
       if(m.fish.picked){
-        const k=m.fish.picked, t=presetList.find(p=>p.id===k.tank);
+        const k=m.fish.picked;
         if(k.tank===undefined) toast('Qui non c\'è una vasca salvata: pesce non aggiunto');
-        else showPick(k,(k.new ? 'Aggiunto a ' : 'Già in ')+(t?t.name:'questa vasca')+': '+fishName(k.tank,k.id));
+        else who={tank:k.tank,id:k.id,nuovo:k.new,toccato:true};
       }
       renderPresets(presetList);
     }
@@ -598,57 +456,35 @@ function loop(now){
   requestAnimationFrame(loop);
 }
 requestAnimationFrame(loop);
-function reflectZoom(){ $('zlabel').textContent='zoom '+zoomPct()+'%'; updateTelemetry(); }
-function updateTelemetry(){
-  $('t-pan').innerHTML=(st.pan/3600).toFixed(1)+'<small>°</small>';
-  $('t-tilt').innerHTML=(st.tilt/3600).toFixed(1)+'<small>°</small>';
-  $('t-zoom').innerHTML=zoomPct()+'<small>%</small>';
-}
+function reflectZoom(){ setText($('zlabel'),(hfovAt(L.zoomMin)/hfovAt(st.zoom)).toLocaleString('it',{maximumFractionDigits:1})+'×'); }
 
 // Drag con un solo pointer; move(e) a ogni spostamento, reset() al rilascio.
 function dragPad(el, move, reset){
   let id=null;
-  const up=e=>{ if(e.pointerId===id){ id=null; reset(); } };
-  el.addEventListener('pointerdown',e=>{ id=e.pointerId; el.setPointerCapture(id); move(e); e.preventDefault(); });
+  const up=e=>{ if(e.pointerId===id){ id=null; el.classList.remove('dito'); reset(); } };
+  el.addEventListener('pointerdown',e=>{ id=e.pointerId; el.setPointerCapture(id); el.classList.add('dito'); move(e); e.preventDefault(); });
   el.addEventListener('pointermove',e=>{ if(e.pointerId===id) move(e); });
   el.addEventListener('pointerup',up); el.addEventListener('pointercancel',up);
 }
-// I pesci del marchio, in ordine da un capo all'altro della S; il 27esimo e' quello rosso.
-const SHOAL=["M338 112C342 121 349 129 355 134C360 139 365 141 367 143C368 147 367 152 369 156C371 151 376 147 381 147C378 144 374 143 370 141C370 138 370 133 367 126C360 116 348 111 338 112Z","M288 93C294 101 303 107 314 110C321 111 326 109 328 109C331 112 332 116 335 119C335 114 338 108 343 105C338 104 334 106 330 106C328 104 324 99 317 96C310 91 297 90 288 93Z","M252 76C260 80 270 84 279 84C286 85 290 84 292 84C295 86 297 89 300 92C299 88 301 83 305 81C301 80 297 81 293 81C291 80 288 76 281 74C272 71 260 72 252 76Z","M234 93C243 96 254 97 263 96C270 95 275 93 277 92C281 94 284 97 287 99C285 95 286 90 290 87C285 87 282 89 278 90C275 89 271 86 263 85C254 84 242 87 234 93Z","M236 108C244 110 255 111 264 109C270 108 274 106 277 105C280 106 283 109 286 110C284 107 285 102 288 99C284 100 280 102 277 103C274 102 270 99 263 98C254 98 243 102 236 108Z","M203 86C212 88 222 87 231 84C237 83 240 79 243 78C246 79 249 82 253 83C251 79 251 73 253 69C249 70 246 73 243 75C240 74 236 71 228 71C219 72 208 78 203 86Z","M186 117C196 116 206 112 214 107C220 103 222 99 224 97C228 97 232 100 236 100C233 96 232 90 233 85C229 87 227 91 224 94C221 94 215 92 208 94C198 97 189 107 186 117Z","M193 135C203 133 212 129 218 123C223 119 226 115 227 113C231 113 235 115 239 115C235 112 233 106 235 101C231 103 229 107 226 110C224 110 218 109 211 111C203 116 195 125 193 135Z","M153 100C163 99 173 94 180 88C185 83 187 78 188 75C193 76 197 78 201 78C197 74 194 67 195 61C191 64 190 69 187 72C184 72 178 71 170 74C161 79 154 90 153 100Z","M163 116C173 114 182 109 188 103C192 99 193 93 195 91C199 91 203 93 207 93C203 90 200 83 200 77C197 80 196 85 193 88C190 88 185 87 178 90C170 95 163 106 163 116Z","M129 149C138 143 145 134 148 125C150 119 148 113 148 110C152 108 157 108 161 106C155 104 148 99 146 93C144 98 145 103 145 108C142 109 136 110 131 117C125 126 124 139 129 149Z","M146 163C154 156 159 148 160 139C162 133 160 128 160 125C163 123 168 123 172 121C166 120 159 115 156 110C155 114 156 119 156 123C154 125 148 126 144 133C139 142 140 154 146 163Z","M165 165C172 157 177 148 179 140C181 133 180 128 181 125C185 124 189 124 193 123C188 120 182 115 181 109C178 114 179 119 178 123C175 124 169 126 164 132C159 142 159 155 165 165Z","M132 203C138 193 140 182 137 173C136 166 131 162 130 159C133 156 138 154 140 150C134 152 124 150 119 146C120 151 124 155 126 159C124 162 119 166 117 174C116 184 122 196 132 203Z","M191 182C193 172 194 163 192 156C192 151 190 146 190 144C193 142 198 142 201 140C196 138 189 134 187 128C186 133 187 138 187 142C184 144 179 147 176 155C175 166 181 178 191 182Z","M158 212C162 202 162 191 158 184C155 178 150 175 148 172C151 169 155 166 157 163C151 165 142 165 136 162C137 166 142 169 144 173C143 176 139 180 139 188C140 198 148 208 158 212Z","M187 213C188 202 185 191 179 185C176 179 170 177 168 174C170 171 174 167 175 164C170 166 161 167 155 164C157 168 161 172 164 175C163 178 160 184 162 192C165 202 176 211 187 213Z","M157 251C158 239 156 228 150 221C146 216 140 214 137 212C138 207 142 203 142 199C137 203 128 206 121 205C124 209 129 211 133 213C132 216 130 222 132 230C135 240 145 249 157 251Z","M191 250C191 239 186 229 179 224C174 220 168 220 165 219C166 214 168 210 168 206C163 211 155 216 148 216C152 219 157 220 162 221C162 224 160 230 164 237C169 246 180 251 191 250Z","M198 287C195 275 188 266 180 261C174 258 168 258 165 257C164 253 166 248 165 243C162 249 154 255 148 257C152 259 157 259 162 260C162 263 162 270 167 276C174 284 186 289 198 287Z","M231 213C228 203 221 194 213 191C207 188 201 189 198 188C198 184 199 180 199 176C195 181 189 186 182 187C186 189 192 190 196 191C196 194 197 200 202 205C209 212 220 215 231 213Z","M231 244C228 233 220 224 212 220C205 217 199 218 196 218C195 214 196 208 195 205C192 210 185 217 179 219C183 221 189 221 193 221C194 224 195 231 200 237C207 244 220 247 231 244Z","M265 200C260 190 251 182 242 180C235 177 229 179 226 179C224 176 223 171 220 168C220 173 216 180 210 183C216 184 220 183 224 182C226 185 228 190 234 195C242 200 255 202 265 200Z","M235 276C231 266 224 257 215 254C209 252 203 254 200 254C199 250 199 244 197 241C196 247 190 255 184 258C188 259 193 258 198 257C199 260 200 266 205 272C212 278 224 280 235 276Z","M276 235C273 225 264 217 255 215C249 213 243 215 240 216C238 212 238 207 235 203C234 210 230 218 225 222C229 222 234 220 238 219C240 222 241 228 247 232C254 238 266 239 276 235Z","M246 312C241 302 232 293 223 291C216 288 210 290 207 290C205 286 205 281 202 278C201 284 196 291 191 295C196 296 201 294 205 294C207 296 208 302 214 307C222 313 235 315 246 312Z","M282 269C278 256 268 246 258 243C250 242 244 245 240 246C238 241 238 234 235 230C234 238 228 249 222 254C227 254 233 251 238 250C239 253 241 261 248 266C256 272 269 273 282 269Z","M280 298C277 288 268 280 260 277C253 276 247 278 244 278C242 275 241 270 239 266C238 273 234 281 229 285C234 286 238 283 242 282C244 285 246 291 251 295C258 300 270 302 280 298Z","M314 225C310 214 301 205 292 202C284 200 278 202 275 202C273 198 272 193 268 190C268 196 265 204 260 209C265 209 269 206 274 206C276 208 277 214 283 218C291 224 302 227 314 225Z","M320 261C318 250 311 240 302 237C295 235 289 237 286 238C284 234 283 228 280 225C280 232 276 240 271 245C275 245 280 242 284 241C285 244 286 250 292 255C298 261 309 263 320 261Z","M354 260C355 248 349 237 340 231C333 228 326 229 323 229C322 224 321 219 318 215C318 222 312 230 307 233C311 234 316 232 321 232C322 235 323 241 327 247C333 254 343 259 354 260Z","M324 298C323 287 316 276 306 272C299 269 293 270 290 271C288 266 287 261 284 258C283 264 279 273 274 277C278 277 283 275 288 274C289 277 290 283 296 288C302 295 312 299 324 298Z","M295 335C290 325 281 318 272 315C264 312 259 314 256 314C253 311 252 306 248 303C249 309 246 316 241 320C246 320 250 318 254 318C256 320 258 325 264 330C272 335 284 338 295 335Z","M353 299C356 288 352 276 344 270C338 266 332 266 329 266C328 261 328 256 326 252C324 258 318 266 312 270C316 270 322 269 326 269C326 272 326 278 329 284C333 291 342 297 353 299Z","M320 329C320 318 314 307 305 303C298 300 292 302 290 302C288 298 287 293 284 289C284 296 280 303 275 307C279 307 283 305 288 305C289 307 290 313 295 318C300 324 310 328 320 329Z","M380 308C385 297 383 284 377 276C372 270 365 268 362 267C362 262 364 257 363 252C359 258 352 264 345 266C349 268 354 268 359 270C359 273 357 279 359 286C362 294 369 303 380 308Z","M347 346C353 336 353 323 347 314C341 307 335 306 332 305C332 300 332 295 330 291C328 297 322 303 316 305C320 306 325 306 329 307C329 310 328 316 330 322C332 330 338 339 347 346Z","M366 348C374 339 376 327 371 317C368 311 362 308 359 307C360 302 362 298 362 293C358 298 350 303 343 304C347 306 352 307 356 308C355 312 352 317 353 323C353 331 358 340 366 348Z","M383 362C392 354 397 342 394 331C392 324 387 320 384 317C386 313 389 309 390 304C385 308 376 311 369 310C372 314 377 315 380 318C379 321 375 326 375 333C373 342 376 353 383 362Z","M350 395C360 392 369 383 371 373C371 365 368 360 367 358C370 354 374 351 376 347C370 350 362 349 356 347C358 350 361 353 363 357C361 359 356 362 353 368C349 374 348 385 350 395Z","M360 411C371 408 381 399 384 389C386 381 383 375 382 372C386 369 391 367 393 363C387 364 378 363 373 359C374 363 377 367 379 371C376 373 371 376 367 382C362 388 359 399 360 411Z","M319 376C329 372 336 361 336 350C334 342 329 339 326 337C327 332 328 328 327 323C324 328 318 333 313 334C316 336 320 336 323 338C323 341 320 345 320 350C318 357 318 367 319 376Z","M327 395C338 393 348 384 351 373C352 365 349 359 348 356C351 353 354 350 356 344C351 348 343 348 338 346C339 349 343 352 345 356C343 358 338 361 335 367C330 374 327 384 327 395Z","M316 442C327 444 339 442 347 434C353 428 353 422 354 419C358 418 364 418 368 416C362 414 356 409 353 404C352 408 353 413 352 417C349 418 343 418 337 421C329 424 321 432 316 442Z","M310 426C320 428 332 425 339 418C344 412 344 406 345 404C349 402 354 402 357 399C352 398 346 394 343 389C342 393 343 397 342 401C340 402 334 402 329 406C322 409 314 417 310 426Z","M277 403C287 406 298 403 306 397C312 392 313 387 314 384C318 383 322 383 326 380C321 380 316 376 314 371C313 375 313 379 312 382C309 383 304 383 299 386C291 389 283 396 277 403Z","M279 419C289 422 302 421 310 415C317 410 318 405 320 402C324 401 329 401 333 399C328 398 323 393 322 388C320 392 320 396 318 400C315 401 310 400 304 403C295 405 286 412 279 419Z","M261 436C269 441 281 442 290 440C297 437 300 433 302 431C306 431 310 433 314 432C310 430 308 424 308 419C305 422 304 425 301 428C298 428 294 426 287 426C278 427 268 430 261 436Z","M226 419C233 425 245 428 255 427C263 426 267 423 269 422C273 423 277 425 282 425C278 422 277 417 279 413C275 415 272 418 269 420C266 419 262 417 255 416C246 415 235 416 226 419Z","M227 407C235 412 246 415 255 413C262 411 266 408 268 407C272 407 276 409 280 409C276 406 275 402 276 398C273 400 271 403 268 405C265 404 261 402 254 402C246 402 235 404 227 407Z","M211 427C217 433 228 438 237 439C244 440 249 438 251 437C255 438 258 441 262 442C259 438 259 434 262 430C258 431 255 433 251 435C249 434 245 431 239 429C231 426 220 425 211 427Z","M175 401C181 407 192 413 201 415C208 418 213 417 216 418C219 420 222 422 226 424C224 421 224 417 228 415C223 415 220 416 216 416C214 414 210 411 204 408C195 404 184 402 175 401Z","M138 362C138 372 142 384 150 392C157 397 162 397 165 397C168 401 169 405 172 408C172 403 175 397 179 394C175 394 171 395 167 395C166 392 164 387 160 382C156 375 148 366 138 362Z"];
-const FISH='M34 0C18 -20 -8 -20 -24 -5L-42 -17C-37 -6 -37 6 -42 17L-24 5C-8 20 18 20 34 0Z';
-$('mark').innerHTML=SHOAL.map((d,i)=>`<path d="${d}"${i===26?' class="me"':''}/>`).join('');
-$('p-shoal').innerHTML=SHOAL.map(d=>`<path d="${d}"/>`).join('');
-function fillShoal(f){ const n=Math.floor(f*SHOAL.length); [...$('p-shoal').children].forEach((e,i)=>e.setAttribute('class', i<n ? 'ok' : i===n ? 'me' : '')); }
-// Stick: due giri di pesci; spingendo, quelli da quella parte si accendono e puntano li'.
-const ring=[];
-for(const [r,n,s,o] of [[103,18,.4,0],[78,13,.34,10]]) for(let k=0;k<n;k++) ring.push({r,s,a:k*360/n+o});
-$('shoal').innerHTML=ring.map(()=>`<path d="${FISH}"/>`).join('');
-$('zshoal').innerHTML=[[22,.58],[49,.4],[128,.32],[153,.22]].map(([y,s])=>`<path d="${FISH}" transform="translate(34 ${y}) scale(${s})"/>`).join('');
-function turnShoal(jx,jy){
-  const on=Math.hypot(jx,jy)>STICK_DEAD, to=Math.atan2(jy,jx)*180/Math.PI;
-  ring.forEach((f,i)=>{
-    const e=$('shoal').children[i], c=f.a*Math.PI/180, go=on && Math.cos(c-to*Math.PI/180)>.45, want=go ? to : f.a+90;
-    f.t=f.t===undefined ? want : f.t+((want-f.t)%360+540)%360-180;   // sempre dal lato piu' corto
-    e.style.transform=`translate(${120+f.r*Math.cos(c)}px,${120+f.r*Math.sin(c)}px) rotate(${f.t}deg) scale(${f.s})`;
-    e.classList.toggle('go',go);
-  });
-}
-const turnZoom=z=>[...$('zshoal').children].forEach((e,i)=>e.classList.toggle('go', i<2 ? z>STICK_DEAD : z<-STICK_DEAD));
-turnShoal(0,0);
 const stick=$('stick'), knob=$('knob'), lever=$('lever'), lhandle=$('lhandle');
+try{ $('aiuto').hidden=!!localStorage.getItem('mosso'); }catch(e){}
+function spingi(){ S3.stick?.push(input.jx,input.jy,input.push); stick.querySelectorAll('.d').forEach((e,i)=>e.classList.toggle('go',[input.jy<-.3,input.jx>.3,input.jy>.3,input.jx<-.3][i])); }
 dragPad(stick, e=>{
-  const r=stick.getBoundingClientRect(), R=r.width/2-30;
+  const r=stick.getBoundingClientRect(), R=r.width/2-knob.offsetWidth/2;
   let dx=e.clientX-(r.left+r.width/2), dy=e.clientY-(r.top+r.height/2); const d=Math.hypot(dx,dy);
   input.push=d/R;
   if(d>R){ dx*=R/d; dy*=R/d; }
-  knob.style.transform=`translate(${dx}px,${dy}px)`; input.jx=dx/R; input.jy=dy/R; turnShoal(input.jx,input.jy);
-}, ()=>{ knob.style.transform='translate(0,0)'; input.jx=0; input.jy=0; turnShoal(0,0); });
+  knob.style.transform=`translate(${dx}px,${dy}px)`; input.jx=dx/R; input.jy=dy/R; spingi();
+  if(!$('aiuto').hidden){ $('aiuto').hidden=true; try{ localStorage.setItem('mosso',1); }catch(e){} }
+}, ()=>{ knob.style.transform=''; input.jx=input.jy=input.push=0; spingi(); });
 // La leva zoom (-1..1) e' integrata nel loop come zoom assoluto.
 dragPad(lever, e=>{
-  const r=lever.getBoundingClientRect(), R=r.height/2-28;
+  const r=lever.getBoundingClientRect(), R=r.height/2-lhandle.offsetHeight/2;
   const dy=clamp(e.clientY-(r.top+r.height/2),-R,R);
-  lhandle.style.transform=`translateY(${dy}px)`; input.z=-dy/R; turnZoom(input.z);
-}, ()=>{ lhandle.style.transform='translateY(0)'; input.z=0; turnZoom(0); });
+  lhandle.style.transform=`translateY(${dy}px)`; input.z=-dy/R; reflectZoom();
+}, ()=>{ lhandle.style.transform=''; input.z=0; reflectZoom(); });
+const passoZoom=r=>{ stopTour(true); wsSend(trackOn ? {t:"zoomBy",r} : {t:"nudge",x:0,y:0,r}); };
+$('z-in').onclick=()=>passoZoom(1.4); $('z-out').onclick=()=>passoZoom(1/1.4);
 
 // FUOCO: nessun controllo. La camera ha un autofocus di fabbrica completo e qualunque
 // comando UVC sul fuoco lo disattiva: il software non lo tocca mai.
@@ -677,41 +513,41 @@ function tapPoint(e){
   if(Math.abs(nx)>0.5||Math.abs(ny)>0.5) return null;   // tap nel letterbox
   return {nx,ny,ar:g.vh/g.vw};
 }
+
 // Doppio tap = la testa si centra li' (FOV calibrato; un secondo doppio tap corregge).
 let centered=0;
 function tapToCenter(e){
   const p=tapPoint(e); if(!p) return;
-  stopTour(); trackOn=false; centered=Date.now(); toast('Centro qui');
+  stopTour(); trackOn=false; toccato=0; centered=Date.now(); stato(); toast('Centro qui');
   wsSend({t:"nudge",x:p.nx,y:-p.ny});   // in quadri: i gradi li calcola il box, che sa posizione e zoom veri
 }
 // Tap singolo = insegue il soggetto (tracker sul box).
 function tapTrack(e){
   const p=tapPoint(e); if(!p) return;
-  stopTour(); wsSend({t:"track",x:p.nx+0.5,y:p.ny+0.5,f:e.f}); toast('Inseguo…');
-  boxState=null; flashBox();
+  stopTour(); wsSend({t:"track",x:p.nx+0.5,y:p.ny+0.5,f:e.f}); who=null; toccato=Date.now(); stato(); setTimeout(stato,3050);
+  acqua?.ripple(e.clientX/innerWidth,e.clientY/innerHeight); boxState=null; flashBox();
 }
 // Il riquadro si mostra per poco quando c'e' una novita' (agganciato, perso, ritrovato), poi lascia libera l'immagine.
 let trackOn=false, boxState=null;
 function flashBox(){ const b=$('tbox'); b.classList.add('fresh'); clearTimeout(b._t); b._t=setTimeout(()=>b.classList.remove('fresh'),2500); }
 function showTrack(t){
   const b=$('tbox');
-  const end=!t || t.lost || t.stopped;
+  const end=!t || t.lost || t.stopped, eraSu=trackOn;
   trackOn=!end;
-  $('tmode').style.display=end?'none':'grid';
   if(t && t.mode!==undefined && !end) $('tmode').textContent=TMODES[t.mode];
-  if(t&&t.stopped && Date.now()-centered>1500) toast('Inseguimento fermato');
-  if(end){ boxState=null; b.style.display='none'; if(t&&t.lost) toast(t.empty ? 'Niente da seguire qui: tocca un pesce' : 'Non è tornato: tocca un pesce per seguirlo'); return; }
+  if(t&&t.stopped && Date.now()-centered>1500) toast('Ora guidi tu');
+  if(end){ boxState=null; cercato=0; toccato=0; if(fishData.finding===undefined) who=null; disegna(); b.style.display='none'; if(t&&t.lost) toast(t.empty ? 'Niente da seguire qui: tocca un pesce' : 'Non è tornato: tocca un pesce per seguirlo'); return; }
   const el=hwVideoOn ? $('vcanvas') : $('video'), g=videoGeom(el); if(!g) return;
   const sr=$('stage').getBoundingClientRect();
   const x0=g.r.left-sr.left+(g.r.width-g.dw)/2, y0=g.r.top-sr.top+(g.r.height-g.dh)/2;
   b.style.left=(x0+(t.x-t.w/2)*g.dw)+'px'; b.style.top=(y0+(t.y-t.h/2)*g.dh)+'px';
   b.style.width=(t.w*g.dw)+'px'; b.style.height=(t.h*g.dh)+'px'; b.style.display='block';
   // mentre lo cerca: riquadro tratteggiato dove dovrebbe essere, con lo stato
-  const now=t.search||0;
+  const now=t.search||0; if(!eraSu || now!==cercato){ cercato=now; disegna(); }
   if(now!==boxState){ if(boxState && !now) toast('Ritrovato'); boxState=now; flashBox(); }
   b.classList.toggle('search',!!t.search);
-  b.innerHTML=t.search ? '<span>'+(t.search===2 ? 'Aspetto che torni…' : 'Lo cerco…')+'</span>' : '';
 }
+
 // Pagina nascosta (tab in background, schermo spento) = nessuno guarda: niente tour ne'
 // inseguimento a vuoto, e il video si stacca cosi' il box va in risparmio (idle 3 min).
 document.addEventListener('visibilitychange',()=>{
@@ -721,13 +557,13 @@ document.addEventListener('visibilitychange',()=>{
   } else if(streaming){ $('video').src='/stream/mjpeg?'+Date.now(); setTimeout(initHwVideo,700); }
 });
 // Muovere la camera (non lo zoom) ferma l'inseguimento.
-function endTrack(){ if(trackOn){ trackOn=false; wsSend({t:"trackStop"}); } }
-// Libero = lo zoom resta tuo; Primo piano = zooma finche' il pesce riempie ~1/3 del quadro;
-// Sfondo = tutto largo, il pesce nel suo ambiente. La leva zoom torna a Libero.
-const TMODES=['Libero','Primo piano','Sfondo'];
+function endTrack(){ if(trackOn){ trackOn=false; stato(); wsSend({t:"trackStop"}); } }
+// Libero = lo zoom resta tuo; Da vicino = zooma finche' il pesce riempie ~1/3 del quadro;
+// Da lontano = tutto largo, il pesce nel suo ambiente. La leva zoom torna a Libero.
+const TMODES=['Zoom libero','Da vicino','Da lontano'];
 $('tmode').onclick=()=>{
   const m=(TMODES.indexOf($('tmode').textContent)+1)%3;
-  wsSend({t:"trackMode",mode:m}); $('tmode').textContent=TMODES[m]; toast('Inseguimento: '+TMODES[m]);
+  wsSend({t:"trackMode",mode:m}); $('tmode').textContent=TMODES[m];
 };
 // Pizzico = zoom OTTICO. Durante il gesto anteprima digitale (scale CSS attorno alle dita, e
 // spostando le dita la scena le segue); al rilascio un unico comando: zoom col FOV calibrato +
@@ -809,50 +645,8 @@ $('stage').addEventListener('click',e=>{
   tapTrack({target:e.target,clientX:e.clientX,clientY:e.clientY,f:hwVideoOn?shownSeq:-1});
 });
 
-$('b-home').onclick=()=>wsSend({t:"home"});
-$('s-reset').onclick=()=>{ toast('Reset camera…'); wsSend({t:"afReset"}); };
-$('s-hires').onclick=async()=>{
-  const btn=$('s-hires'); btn.disabled=true; toast('Scatto HD in corso…');
-  try{
-    const r=await fetch('/api/snapshot/hires');
-    // In errore il server risponde 200 con JSON {error}: non e' un'immagine.
-    if(!r.ok || !(r.headers.get('content-type')||'').startsWith('image/')){
-      const d=await r.json().catch(()=>({})); toast('Errore scatto HD: '+(d.error||r.status)); return;
-    }
-    downloadBlob(await r.blob(),'hires-'+Date.now()+'.jpg');
-    toast('Scatto HD salvato');
-  }catch(e){ toast('Errore: '+e.message); }
-  finally{ btn.disabled=false; }
-};
-
-// Chrome offre l'installazione solo in https: dalla LAN (http) resta il collegamento dal suo menu.
-let installer=null;
-window.addEventListener('beforeinstallprompt',e=>{ e.preventDefault(); installer=e; });
-let theme=themeNow();
-function showTheme(){
-  document.documentElement.style.colorScheme=theme;
-  document.querySelectorAll('#theme .btn').forEach(b=>{ const on=b.dataset.t===theme; b.classList.toggle('on',on); b.setAttribute('aria-pressed',on); });
-  document.querySelector('meta[name=theme-color]').content=getComputedStyle(document.body).backgroundColor;
-}
-$('theme').onclick=e=>{ const b=e.target.closest('.btn'); if(!b) return;
-  theme=b.dataset.t; try{ localStorage.setItem('theme',theme); }catch(e){} showTheme(); };
-matchMedia('(prefers-color-scheme: dark)').addEventListener('change',showTheme);
-showTheme();
-window.addEventListener('appinstalled',()=>{ $('sec-install').hidden=true; toast('App installata'); });
-$('sec-install').hidden=matchMedia('(display-mode: fullscreen), (display-mode: standalone)').matches && !document.fullscreenElement;
-$('s-install').onclick=()=>{
-  if(installer){ installer.prompt(); installer=null; }
-  else alert('Apri il menu ⋮ di Chrome e scegli "Aggiungi a schermata Home".'+(location.protocol==='https:' ? '' : '\nPer installarla come vera app apri la pagina dal suo indirizzo https.'));
-};
-$('s-apprestart').onclick=()=>{ if(!confirm('Riavviare l\'app?')) return;
-  toast('Riavvio app… (~3s)'); fetch('/api/app/restart').catch(()=>{});
-  setTimeout(()=>location.reload(), 4000); };
-$('s-reboot').onclick=()=>{ if(!confirm('Riavviare il box Android? (~40s)')) return;
-  toast('Riavvio Android… attendi ~40s'); fetch('/api/system/reboot').catch(()=>{}); };
-
 // Video HW (HEVC/H264) via WebCodecs su canvas; fallback MJPEG su <img>.
 let vws=null, vdec=null, hwVideoOn=false, hwGotKey=false, hwTs=0, hwRetry=null;
-let statsTimer=null, lastFrames=0, lastTs=0;
 function restartVideo(){ if(streaming && !hwVideoOn) $('video').src='/stream/mjpeg?'+Date.now(); }
 function hwFallback(){
   hwVideoOn=false; hwGotKey=false; shownSeq=-1; trackQ=[]; hwSeq.clear();
@@ -908,232 +702,79 @@ function setRes([w,h]){
   // senza permesso "stream" si vede comunque: /video e /stream/mjpeg riattivano l'ultima risoluzione
   if(canStream()) return fetch(`/stream/start?w=${w}&h=${h}&fps=30`).catch(()=>{});
 }
+let attesa=null;
 function startStream(){
   setRes(hd?RES_HD:RES_STD);
   const img=$('video'); img.onload=()=>{ $('novid').style.display='none'; };
   img.src='/stream/mjpeg?'+Date.now();
-  streaming=true; $('b-power').classList.add('on');
-  if(!statsTimer) statsTimer=setInterval(loadStats,1000);
+  streaming=true; document.body.classList.remove('spenta'); acqua?.deep(0); specchio();
+  setText($('novid'),'Collego la camera…'); $('novid').style.display='grid'; clearTimeout(attesa);
+  attesa=setTimeout(()=>setText($('novid'),'La camera non manda immagini. Prova Altro, Riavvia la camera.'),12000);
   setTimeout(initHwVideo, 700);   // prova HEVC HW; se va, sostituisce MJPEG col canvas
 }
 function stopStream(){
   streaming=false; clearTimeout(hwRetry); hwRetry=null;
   hwFallback(); $('video').src=''; fetch('/stream/stop').catch(()=>{});
-  $('b-power').classList.remove('on'); $('novid').style.display='grid';
-  $('stat').textContent='—'; clearInterval(statsTimer); statsTimer=null;
+  clearTimeout(attesa); clearTimeout(hudT); pieno(false); document.body.classList.add('spenta'); window.Shoal?.light([.72,.93,1]); acqua?.deep(0); specchio();
   stopRecord();
 }
-$('b-power').onclick=()=> streaming?stopStream():startStream();
-$('hd').onclick=async()=>{
-  if(!canStream()){ toast('Permesso negato: '+capLabel('stream')); return; }
-  hd=!hd; $('hd').classList.toggle('on',hd);
-  toast(hd?'HD 1080p…':'720p…');
+$('b-power').onclick=startStream;
+async function cambiaHd(){
+  hd=!hd; toast(hd?'Passo a 1080p…':'Passo a 720p…');
   if(streaming){ await setRes(hd?RES_HD:RES_STD); restartVideo(); } else startStream();
-};
-
-async function loadStats(){
-  try{ const s=await getJson('/api/stream/stats');
-    const now=Date.now(),df=s.frames-lastFrames,dt=(now-lastTs)/1000;
-    const fps=dt>0?df/dt:0; lastFrames=s.frames; lastTs=now;
-    const txt=`${s.width}×${s.height} · ${fps.toFixed(0)} fps`;
-    $('stat').textContent=txt;
-  }catch(e){}
-}
-const nm=s=>s.replace(/_/g,' ');
-async function loadControls(){
-  try{ const d=await getJson('/api/controls'); const box=$('imgctrls');
-    if(!d.controls||!d.controls.length){ box.textContent='(nessun controllo / stream non aperto)'; return; }
-    // Il firmware del clone IGNORA questi (pixel-test 2026-06-24 + sweep V4L2 2026-07-03,
-    // gain incluso: delta luma ~0 a 0/4/8/14). Vivo solo backlight (e solo al rialzo).
-    // zoom: doppione della leva
-    const DEAD=new Set(['brightness','contrast','hue','white_balance','sharpness','power_line_freq','gain','zoom']);
-    const ctrls=d.controls.filter(c=>!DEAD.has(c.name));
-    if(!ctrls.length){ box.textContent='(nessun controllo efficace su questo firmware)'; return; }
-    box.innerHTML=ctrls.map(c=> c.toggle
-      ? `<div class="sg"><label>${nm(c.name)}</label><span class="tog">
-           <button class="btn" onclick="setCtrl(${c.id},1)">On</button>
-           <button class="btn" onclick="setCtrl(${c.id},0)">Off</button></span><span class="v"></span></div>`
-      : `<div class="sg"><label>${nm(c.name)}</label>
-           <input type="range" min="${c.min}" max="${c.max}" value="${c.cur}"
-                  oninput="this.nextElementSibling.textContent=this.value"
-                  onchange="setCtrl(${c.id},this.value)">
-           <span class="v">${c.cur}</span></div>`
-    ).join('');
-  }catch(e){ $('imgctrls').textContent='errore: '+e.message; }
-}
-function setCtrl(id,val){ wsSend({t:"ctrl",id:+id,value:+val}); }
-
-// Luminosita'/gamma software sul canale Y in pipeline, persistita sul box. Con AE attivo il
-// gain lo pilota il nativo (loop su luma media) e lo slider diventa il target.
-let lumaAe=false;
-function reflectAe(){ $('l-ae').classList.toggle('on',lumaAe); $('l-ae').textContent=lumaAe?'Auto: acceso':'Auto: spento'; }
-function lumaLabels(){
-  $('l-gainv').textContent=$('l-gain').value+'%';
-  $('l-gammav').textContent=($('l-gamma').value/100).toFixed(2);
-}
-async function loadLuma(){
-  try{ const d=await getJson('/api/luma');
-    $('l-gain').value=d.gain; $('l-gamma').value=d.gamma; lumaLabels();
-    lumaAe=!!d.ae; reflectAe();
-  }catch(e){}
-}
-async function setLuma(){
-  const d=await getJson(`/api/luma?gain=${$('l-gain').value}&gamma=${$('l-gamma').value}&ae=${lumaAe?1:0}`).catch(()=>null);
-  if(!(d&&d.ok)) toast('Errore luminosità software');
-}
-for(const id of ['l-gain','l-gamma']){ $(id).oninput=lumaLabels; $(id).onchange=setLuma; }
-$('l-ae').onclick=()=>{ lumaAe=!lumaAe; reflectAe(); setLuma(); };
-$('l-reset').onclick=()=>{
-  $('l-gain').value=100; $('l-gamma').value=100; lumaLabels();
-  lumaAe=false; reflectAe();
-  setLuma();
-};
-
-async function loadLights(){
-  try{ const d=await getJson('/api/lights'); const box=$('lights');
-    if(!d.lights||!d.lights.length){ box.textContent='(nessuna luce disponibile)'; return; }
-    box.innerHTML=d.lights.map(light=>{
-      const isOn=light.state==='on'; const isUnavail=light.state==='unavailable';
-      const btnClass=`btn light-btn${isOn?' on':''}${isUnavail?' unavail':''}`;
-      return `<button class="${btnClass}" onclick="toggleLight('${light.entityId}')" ${isUnavail?'disabled':''}>
-        ${light.label}${isUnavail?' (non disponibile)':isOn?' accesa':''}</button>`;
-    }).join('');
-  }catch(e){ $('lights').textContent='errore: '+e.message; }
-}
-function toggleLight(id){
-  getJson('/api/lights/toggle?id='+encodeURIComponent(id)).then(d=>{
-    if(d.ok){ toast('Luce aggiornata'); loadLights(); }
-    else toast('Errore: '+(d.error||'?'));
-  }).catch(()=>toast('Errore toggleLight'));
 }
 
-// Accessi: l'identita' arriva dall'header scritto dal proxy con login. I permessi sono applicati lato server; qui la UI li riflette soltanto.
-window.PERMS=null;
-const CAP_LABELS={ptz:'PTZ',stream:'Stream',image:'Immagine',snapshot:'Foto',presets:'Preset',lights:'Luci',system:'Sistema'};
-function capLabel(c){ return CAP_LABELS[c]||c; }
-function show(id,on){ $(id).style.display=on?'':'none'; }
-
-async function loadWhoami(){
-  try{ applyPerms(await getJson('/api/access/whoami')); }catch(e){}
-}
-function applyPerms(w){
-  if(!w||!w.caps) return; window.PERMS=w; const c=w.caps;
-  if(w.blocked){ showBlocked(); return; }
-  show('hd', c.stream);
-  show('sec-lights', c.lights);
-  show('sec-system', c.system);
-  show('sec-image', c.image);
-  // Camera: bottoni misti (reset=stream, foto=snapshot); sezione nascosta se nulla e' permesso
-  show('s-reset', c.stream); show('s-hires', c.snapshot); show('s-rec', c.snapshot);
-  show('sec-camera', c.stream||c.snapshot);
-  setDriveEnabled('stick', c.ptz); setDriveEnabled('lever', c.ptz);
-  show('b-home', c.ptz);
-  show('b-pre', c.presets);
-  const role=w.admin?'amministratore':(w.lan?'LAN':'utente');
-  $('acc-me').textContent='Sei: '+(w.display||'?')+' — '+role;
-  show('acc-hint', w.admin);
-}
-function setDriveEnabled(id,on){ const el=$(id);
-  el.style.opacity=on?'':'0.35'; el.style.pointerEvents=on?'':'none'; }
-
-let blockedShown=false;
-function showBlocked(){
-  if(blockedShown) return; blockedShown=true;
-  try{ stopStream(); }catch(e){}
-  const d=document.createElement('div');
-  d.style.cssText='position:fixed;inset:0;z-index:999;display:grid;place-items:center;text-align:center;'+
-    'background:var(--bg);color:var(--fg);padding:24px;';
-  d.innerHTML='<div><h2 style="margin:12px 0;font:400 30px var(--title)">Accesso bloccato</h2>'+
-    '<p style="color:var(--mut);max-width:340px">L\'amministratore ha bloccato questo accesso. '+
-    'Contatta il proprietario della camera.</p></div>';
-  document.body.appendChild(d);
-}
-
-// Lista utenti collegati + gestione (admin), in poll finche' la vista settaggi e' aperta.
-let accTimer=null;
-async function loadAccess(){
-  try{ renderAccess(await getJson('/api/access/list')); }
-  catch(e){ $('acclist').textContent='errore caricamento accessi'; }
-}
-function renderAccess(d){
-  const box=$('acclist'); box.innerHTML='';
-  const admin=!!d.admin;
-  if(!d.users||!d.users.length){ box.textContent=admin?'nessun utente':'nessun altro collegato'; return; }
-  d.users.forEach(u=>{
-    const row=document.createElement('div'); row.className='pitem'; row.style.flexWrap='wrap';
-    const dot=u.connected?'●':'○';
-    const tags=[]; if(u.you)tags.push('tu'); if(u.lan)tags.push('LAN'); if(u.isAdmin)tags.push('admin');
-    if(u.blocked)tags.push('<span style="color:var(--del)">bloccato</span>');
-    const head=document.createElement('div');
-    head.style.cssText='flex:1 1 100%;display:flex;align-items:center;gap:8px;min-width:0;';
-    head.innerHTML=`<span>${dot}</span><b style="word-break:break-all">${esc(u.display)}</b>`+
-      (tags.length?` <small style="color:var(--mut)">(${tags.join(', ')})</small>`:'');
-    row.appendChild(head);
-    // Gestione: solo admin, solo su email remote diverse da se stesso e non protette
-    if(admin && u.email && !u.you && !u.locked){
-      const ctr=document.createElement('div');
-      ctr.style.cssText='flex:1 1 100%;display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;';
-      (d.capList||[]).forEach(cap=>{
-        const on=u.caps&&u.caps[cap]; const b=document.createElement('button');
-        b.className='btn'+(on?' p':''); b.textContent=capLabel(cap);
-        b.style.cssText='padding:5px 9px;font-size:12px;'+(u.blocked?'opacity:.4;':'');
-        b.disabled=!!u.blocked;
-        b.onclick=()=>toggleCap(u,cap,!on,d);
-        ctr.appendChild(b);
-      });
-      const blk=document.createElement('button');
-      blk.className='btn'+(u.blocked?'':' stop'); blk.textContent=u.blocked?'Sblocca':'Blocca';
-      blk.style.cssText='padding:5px 9px;font-size:12px;';
-      blk.onclick=()=>setAccess(u.email,{blocked:u.blocked?'0':'1'});
-      ctr.appendChild(blk);
-      row.appendChild(ctr);
-    }
-    box.appendChild(row);
-  });
-}
-function toggleCap(u,cap,on,d){
-  const caps=(d.capList||[]).filter(c=> c===cap ? on : (u.caps&&u.caps[c]));
-  setAccess(u.email,{caps:caps.join(',')});
-}
-function setAccess(email,params){
-  const q=new URLSearchParams(Object.assign({email},params)).toString();
-  getJson('/api/access/set?'+q).then(r=>{
-    toast(r.ok?'Permessi aggiornati':'Modifica rifiutata'); loadAccess();
-  }).catch(()=>toast('Errore aggiornamento'));
-}
-function startAccPoll(){ loadAccess(); clearInterval(accTimer); accTimer=setInterval(loadAccess,4000); }
-function stopAccPoll(){ clearInterval(accTimer); accTimer=null; }
-
-// Viste mutuamente esclusive: drive (default) | settings | presets
-function toggleMode(){
-  document.body.classList.remove('premode'); $('b-pre').classList.remove('on');
-  const on=document.body.classList.toggle('setmode');
-  $('b-mode').classList.toggle('on',on); $('fab').classList.toggle('on',on);
-  if(on){ loadControls(); loadLuma(); loadWhoami(); startAccPoll(); } else stopAccPoll();
-}
-function togglePre(){
-  document.body.classList.remove('setmode'); $('b-mode').classList.remove('on'); $('fab').classList.remove('on');
-  stopAccPoll();
-  const on=document.body.classList.toggle('premode');
-  $('b-pre').classList.toggle('on',on);
-  if(on) wsSend({t:"presetList"});
-}
-$('b-mode').onclick=toggleMode; $('fab').onclick=toggleMode;
-$('b-pre').onclick=togglePre;
-
+// ---------- pagina: viste, vasche, pesci, lavori, altro ----------
 let presetList=[], selPreset=null, fishData={};
-let openTanks=null;   // null = mai scelto: si apre la prima vasca
-try{ const a=JSON.parse(localStorage.getItem('openTanks')); if(Array.isArray(a)) openTanks=new Set(a); }catch(e){}
 const tankOf=id=>(fishData.tanks||{})[id];
 const SMALL='99';   // la voce del branco di piccoli
 const fishName=(id,c)=>{ const t=tankOf(id)||{}; return (t.names||{})[c] || (String(c)===SMALL ? 'Piccoli' : 'Pesce '+(Object.keys(t.fish||{}).indexOf(String(c))+1)); };
 const plural=(n,one,many)=>n+' '+(n===1?one:many);
 const setText=(el,t)=>{ if(el.textContent!==t) el.textContent=t; };
+const ico=n=>`<svg class="i" aria-hidden="true"><use href="#i-${n}"/></svg>`;
+function ago(t){ const m=Math.round((Date.now()-t)/60000); return m<1 ? 'adesso' : m<60 ? m+' min fa' : m<1440 ? Math.round(m/60)+' h fa' : Math.round(m/1440)+' g fa'; }
+function esc(s){ const d=document.createElement('div'); d.textContent=s==null?'':s; return d.innerHTML.replace(/"/g,'&quot;'); }
+const domanda=(t,a,si)=>`<div class="domanda"><p>${t}</p><div><button class="btn stop" data-a="${a}">${si}</button><button class="btn" data-a="annulla">Annulla</button></div></div>`;
 // Qualsiasi comando alla camera interrompe la ricerca, che dura anche 20 minuti.
 function searching(){ if(fishData.busy!==-3) return false; toast('Ricerca in corso: prima premi Ferma'); return true; }
 
-// Le schede restano nel DOM e si aggiornano sul posto: arrivano messaggi ogni pochi secondi e
-// ricrearle farebbe sfarfallare le foto e perdere il focus.
+window.PERMS=null;
+const can=c=>!window.PERMS || !!(window.PERMS.caps||{})[c];
+async function loadWhoami(){ try{ applyPerms(await getJson('/api/access/whoami')); }catch(e){} }
+function applyPerms(w){
+  if(!w||!w.caps) return; window.PERMS=w;
+  if(w.blocked){ showBlocked(); return; }
+  for(const [id,c] of [['b-pre','presets'],['centro','snapshot'],['s-rec','snapshot']]) $(id).style.visibility=can(c)?'':'hidden';
+  for(const id of ['stick','zoombox']){ $(id).style.opacity=can('ptz')?'':'.35'; $(id).style.pointerEvents=can('ptz')?'':'none'; }
+  $('presets').style.visibility=can('presets')?'':'hidden';
+  disegna(); disegnaAltro();
+}
+let blockedShown=false;
+function showBlocked(){
+  if(blockedShown) return; blockedShown=true;
+  try{ stopStream(); }catch(e){}
+  const d=document.createElement('div'); d.className='fuori';
+  d.innerHTML='<div><h2>Accesso bloccato</h2><p>L\'amministratore ha bloccato questo accesso. Contatta il proprietario della camera.</p></div>';
+  document.body.appendChild(d);
+}
+
+// Aprire Pesci o Altro = si scende: l'acqua si fa piu' profonda e il contenuto sale.
+function vista(v){
+  const b=document.body, giu=v!=='drive' && b.dataset.view!==v;
+  b.dataset.view=v; acqua?.deep(v==='drive'?0:1); b.classList.remove('scende');
+  if(giu){ void b.offsetWidth; b.classList.add('scende'); setTimeout(()=>b.classList.remove('scende'),700); }
+  modifica=false; scheda=null; sub='';
+  for(const [id,n] of [['b-drive','drive'],['b-pre','presets'],['b-mode','settings']]) $(id).setAttribute('aria-pressed',n===v);
+  stopAccPoll(); if(v==='settings'){ loadLuma(); loadWhoami(); if(admin()) startAccPoll(); }
+  disegna(); disegnaAltro(); forma();
+}
+const onda=e=>{ const r=e.currentTarget.getBoundingClientRect(); acqua?.ripple((r.left+r.width/2)/innerWidth,(r.top+r.height/2)/innerHeight); };
+$('b-drive').onclick=e=>{ onda(e); vista('drive'); };
+$('b-pre').onclick=e=>{ onda(e); vista('presets'); };
+$('b-mode').onclick=e=>{ onda(e); vista(document.body.dataset.view==='settings'?'drive':'settings'); };
+
+// Gli elementi restano nel DOM e si aggiornano sul posto: arrivano messaggi ogni pochi secondi e
+// ricrearli farebbe sfarfallare le foto e perdere il focus.
 function syncKids(box,keys,make){
   const old=box._kids||(box._kids=new Map());
   old.forEach((el,k)=>{ if(!keys.includes(k)){ el.remove(); old.delete(k); } });
@@ -1148,134 +789,256 @@ function setPic(img,url){
   img._url=url; img.onload=()=>{ img._ok=true; img.hidden=false; }; img.onerror=()=>{ img._ok=false; img.hidden=true; };
   img.src=url;
 }
-function renderPresets(list){
-  presetList=list||[];
-  if(!openTanks && presetList.length) openTanks=new Set([presetList[0].id]);
-  const cards=syncKids($('plist'),presetList.map(p=>p.id),makeTank);
-  presetList.forEach(p=>updateTank(cards.get(p.id),p));
-  $('p-empty').hidden=!!presetList.length;
-  setText($('p-empty'), fishData.busy===-3 ? 'Le vasche trovate compariranno qui.'
-    : 'Nessun acquario salvato. Accendi le luci delle vasche e premi Trova acquari.');
-  renderWork();
+const tankPic=p=>`/api/fish/thumb?p=${p.id}&v=${p.pan}_${p.tilt}_${p.zoom}_${(tankOf(p.id)||{}).at||0}`;
+const fishPic=(id,c,s)=>{ const t=tankOf(id)||{}, v=((t.pics||{})[c]||{})[s||'c']; return `/api/fish/thumb?p=${id}&c=${c}${s?'&s='+s:''}&v=${v||t.at||0}`; };
+
+let modifica=false, scheda=null, sub='';   // scheda aperta in Pesci: {k:'nuova'} | {k:'vasca',id} | {k:'pesce',id,c}
+let arrivate=false;
+function renderPresets(list){ arrivate=true; presetList=list||[]; vicina(); disegna(); }
+// La vasca inquadrata: quella salvata piu' vicina a dove guarda la camera.
+let inVista=null;
+function vicina(){
+  let best=null, d=15; for(const p of presetList){ const k=Math.hypot(p.pan-st.pan,p.tilt-st.tilt)/3600; if(k<d){ d=k; best=p.id; } }
+  if(best===inVista) return; inVista=best; if(best!==null) selPreset=best; disegna();
 }
-function makeTank(id){
-  const card=document.createElement('article'); card.className='tank';
-  card.innerHTML=`<div class="thead"><button class="tgo"><img alt="" hidden><span>Vai qui</span></button>
-    <h3><button class="ttog" aria-controls="tank-${+id}"><span><b></b><span class="trow" aria-hidden="true"></span><span class="tsum"></span></span><i aria-hidden="true"></i></button></h3></div>
-    <div class="tbody" id="tank-${+id}"><p class="pill tnote"></p><p class="pill thint">Tocca un pesce nel video per aggiungerlo. Tocca la foto per cercare e seguire il pesce, il nome per cambiarlo. Due voci con lo stesso nome diventano una sola.</p>
-    <div class="fishes"></div>
-    <div class="tacts"><button class="btn troll">Appello qui</button><button class="btn there">Usa questa inquadratura</button><button class="btn tren">Rinomina</button><button class="btn del">Elimina</button></div></div>`;
-  const on=(q,f)=>{ card.querySelector(q).onclick=()=>f(card._p); };
-  on('.tgo',p=>{ if(searching()) return; stopTour(); selPreset=id; renderPresets(presetList); wsSend({t:"presetGo",id}); toast('Vado a '+p.name); });
-  on('.ttog',()=>{
-    openTanks.has(id) ? openTanks.delete(id) : openTanks.add(id);
-    try{ localStorage.setItem('openTanks',JSON.stringify([...openTanks])); }catch(e){}
-    updateTank(card,card._p);
+const vasca=()=>presetList.find(p=>p.id===selPreset)||presetList[0];
+function disegna(){ disegnaVasche(); disegnaPesci(); disegnaLavoro(); stato(); }
+
+function disegnaVasche(){
+  const keys=['stanza',...(can('presets')?presetList.map(p=>p.id):[]),...(can('presets')&&can('ptz')?['piu']:[])];
+  const els=syncKids($('tanks'),keys,k=>{
+    const b=document.createElement('button'), corta=typeof k==='string'; b.className='vasca'+(corta?' corta':'');
+    b.innerHTML=`<i class="teca"><i class="ripiano"></i><i class="retro"></i><i class="fianco"></i><i class="pelo"></i><i class="fronte">${corta?ico(k):''}</i></i><span>${k==='stanza'?'Stanza':k==='piu'?'Nuova':''}</span>`;
+    b.onclick=e=>{
+      if(k==='piu'){ if(document.body.dataset.view!=='presets') vista('presets'); return apri({k:'nuova'}); }
+      if(searching()) return; stopTour(true); onda(e);
+      if(k==='stanza'){ wsSend({t:"home"}); return toast('Camera al centro della stanza'); }
+      selPreset=k; scheda=null; wsSend({t:"presetGo",id:k}); disegna();
+    };
+    return b;
   });
-  on('.troll',p=>{ if(searching()) return; stopTour(); selPreset=id; renderPresets(presetList); wsSend({t:"rollCall",id}); toast('Appello: '+p.name); });
-  on('.there',p=>{ if(searching()) return; if(confirm('Salvare l\'inquadratura attuale come posizione di "'+p.name+'"?')){ wsSend({t:"presetHere",id}); toast('Posizione aggiornata'); } });
-  on('.tren',p=>{ const n=prompt('Nome posizione:',p.name); if(n!==null) wsSend({t:"presetRename",id,name:n}); });
-  on('.del',p=>{ if(confirm('Eliminare "'+p.name+'"?')) wsSend({t:"presetDel",id}); });
-  return card;
+  presetList.forEach(p=>{
+    const b=els.get(p.id); if(!b) return; const u=tankPic(p), t=b.firstElementChild;
+    setText(b.lastElementChild,p.name);
+    if(b._u!==u){ b._u=u; const im=new Image(); im.onload=()=>{ t.style.setProperty('--f',`url("${u}")`); const k=tinta(im); if(k) t.style.setProperty('--k',k); }; im.src=u; }
+    p.id===inVista ? b.setAttribute('aria-current','true') : b.removeAttribute('aria-current');
+  });
 }
-function updateTank(card,p){
-  card._p=p;
-  const q=s=>card.querySelector(s), tk=tankOf(p.id), fish=(tk&&tk.fish)||{}, cls=Object.keys(fish);
-  const busy=fishData.busy===p.id, finding=busy && fishData.finding!==undefined, open=openTanks.has(p.id);
-  const big=cls.filter(c=>c!==SMALL), small=(fish[SMALL]||{}).n||0, miss=big.filter(c=>!fish[c].seen).length, sm=fish[SMALL]||{};
-  const of=(s,n,one,many)=>s<n ? s+' '+many+' su '+n : plural(n,one,many);   // quanti se ne sono visti, di quanti sono
-  card.classList.toggle('sel',p.id===selPreset);
-  setPic(q('.tgo img'),`/api/fish/thumb?p=${p.id}&v=${p.pan}_${p.tilt}_${p.zoom}_${(tk&&tk.at)||0}`);
-  q('.tgo').setAttribute('aria-label','Vai qui: '+p.name);
-  q('.ttog').setAttribute('aria-expanded',open);
-  q('.tbody').hidden=!open;
-  setText(q('.ttog b'),p.name);
-  setText(q('.tsum'), finding ? 'Cerco un pesce…' : busy ? 'Appello in corso…'
-    : cls.length ? [big.length ? of(big.length-miss,big.length,'pesce','pesci') : '', small ? of(sm.seen||0,small,'piccolo','piccoli') : ''].filter(Boolean).join(' · ') : tk ? 'Nessun pesce visto' : fishData.tanks ? 'Appello da fare' : '');
-  // un pesciolino per ogni pesce: vuoto se all'appello non s'e' visto, rosso se lo sto cercando
-  const row=big.slice(0,24).map(c=>finding && +fishData.finding===+c ? 'hunt' : fish[c].seen ? '' : 'miss');
-  if(card._row!==row.join()){ card._row=row.join(); q('.trow').innerHTML=row.map(k=>`<svg viewBox="-42 -20 76 40" class="${k}"><path d="${FISH}"/></svg>`).join(''); }
-  setText(q('.tnote'), finding ? 'Cerco '+fishName(p.id,fishData.finding)+', fino a 30 secondi…' : busy ? 'Appello in corso…'
-    : !tk ? 'Pesci mai contati. Premi Appello qui per iniziare.'
-    : !tk.at && !tk.tried ? 'Pesci aggiunti toccandoli nel video. Premi Appello qui per contarli tutti.'
-    : !tk.at ? 'Nessun pesce visto: forse la luce era spenta. Riprova a vasca accesa.'
-    : 'Ultimo appello: '+ago(tk.at)+'.'+(tk.tried>tk.at ? ' Poi un tentativo al buio, senza vedere pesci.' : cls.length ? '' : ' Nessun pesce visto.'));
-  q('.thint').hidden=!cls.length;
-  const tiles=syncKids(q('.fishes'),cls,c=>makeFish(p.id,c));
+
+function disegnaPesci(){
+  const p=vasca();
+  if(!arrivate) return;
+  if(p && scheda && scheda.sola) scheda=null;
+  if(scheda && scheda.k==='pesce' && !((tankOf(scheda.id)||{}).fish||{})[scheda.c]) scheda=null;
+  if(scheda && scheda.k==='vasca' && !presetList.some(x=>x.id===scheda.id)) scheda=null;
+  if(!p && !scheda) scheda={k:'nuova',sola:true};   // nessuna vasca: si parte da qui, e si chiude da se' appena ce n'e' una
+  const aperta=!!scheda; for(const id of ['p-testa','fishes','p-act']) $(id).hidden=aperta; $('foglio').hidden=!aperta;
+  if(aperta) return foglio();
+  $('foglio')._k='';
+  const tk=tankOf(p.id), fish=(tk&&tk.fish)||{}, cls=Object.keys(fish), big=cls.filter(c=>c!==SMALL), seen=big.filter(c=>fish[c].seen).length;
+  setText($('p-sum'), !fishData.tanks ? '' : !tk ? 'Pesci ancora da contare' : !tk.at && !tk.tried ? 'Pesci aggiunti a mano' : !tk.at ? 'Nessun pesce visto: forse la luce era spenta'
+    : (!cls.length ? 'Nessun pesce visto' : seen===big.length ? plural(seen,'pesce','pesci') : `${seen} visti su ${big.length}`)+', '+ago(tk.at)+(tk.tried>tk.at ? '. Poi un tentativo al buio' : ''));
+  setText($('p-edit'),modifica?'Fine':'Modifica elenco');
+  $('p-one').hidden=$('p-roll').hidden=modifica; $('p-tank').hidden=!modifica; $('p-one').disabled=$('p-roll').disabled=!can('ptz');
+  $('p-vuoto').hidden=!!cls.length || !fishData.tanks;
+  const finding=fishData.busy===p.id && fishData.finding!==undefined ? String(fishData.finding) : null;
+  const els=syncKids($('fishes'),cls.map(c=>p.id+'_'+c).concat('vuoto'),k=>k==='vuoto' ? $('p-vuoto') : makeFish(p.id,k.split('_')[1]));
   cls.forEach(c=>{
-    const el=tiles.get(c), f=fish[c], nm=fishName(p.id,c), hunt=finding && +fishData.finding===+c, img=el.querySelector('img');
-    el.classList.toggle('miss',!f.seen); el.classList.toggle('hunt',hunt);
+    const el=els.get(p.id+'_'+c), f=fish[c], nm=fishName(p.id,c), img=el.querySelector('img'), hunt=finding===c || (trackOn && who && who.tank===p.id && String(who.id)===c), v=((tk.pics||{})[c]||{}).c;
     // la foto cambia solo col suo voto; senza voto e' di prima dei voti: si richiede solo se mancava
-    const pics=(tk.pics||{})[c]||{}, src=`/api/fish/thumb?p=${p.id}&c=${c}`, poses=['a','b','f'].filter(s=>pics[s]);
-    if(pics.c || !img._ok) setPic(img,src+`&v=${pics.c||tk.at||0}`);
-    el.querySelector('.ffind').classList.toggle('set',poses.length>0);
-    poses.forEach(s=>setPic(el.querySelector('.pose.'+s),src+`&s=${s}&v=${pics[s]}`));
-    setText(el.querySelector('.ffind span'), hunt ? 'Cerco…' : c===SMALL ? plural(f.seen||0,'visto','visti')+(f.seen<f.n ? ' su '+f.n : '') : f.seen ? 'Visto' : f.last ? 'Visto '+ago(f.last) : 'Non visto');
-    el.querySelector('.ffind').setAttribute('aria-label','Cerca e segui '+nm+(f.seen ? '' : ', non visto all\'ultimo appello'));
-    setText(el.querySelector('.fname span'),nm);
-    el.querySelector('.fname').setAttribute('aria-label','Rinomina '+nm);
-    el.querySelector('.fdel').setAttribute('aria-label','Togli '+nm);
+    if(v || !img._ok) setPic(img,fishPic(p.id,c));
+    el.classList.toggle('miss',!f.seen); el.classList.toggle('hunt',!!hunt);
+    el.querySelector('em').hidden=!modifica; const u=el.querySelector('u'); u.hidden=modifica||c!==SMALL; setText(u,String(f.n||0));
+    el.querySelector('small').hidden=!!f.seen||modifica; setText(el.querySelector('span'),nm);
+    el.setAttribute('aria-label',(modifica?'Modifica ':'Cerca e segui ')+nm+(f.seen?'':', non visto all\'ultimo conteggio'));
   });
 }
-// Dopo un tocco: in che voce e' finito il pesce, e i modi per correggere subito.
-let pick=null;
-function showPick(k,text){
-  pick=k; const b=$('pick'); b.firstElementChild.textContent=text; b.hidden=false;
-  $('k-other').hidden=k.new; $('k-del').hidden=!k.new;
-  clearTimeout(b._t); b._t=setTimeout(()=>b.hidden=true,8000);
-}
-const pickDone=o=>{ $('pick').hidden=true; wsSend({...o,id:pick.tank,cls:pick.id}); };
-$('k-name').onclick=()=>{ const n=prompt('Nome di questo pesce:',fishName(pick.tank,pick.id)); if(n!==null) pickDone({t:"fishName",name:n}); };
-$('k-other').onclick=()=>pickDone({t:"fishOther"});
-$('k-del').onclick=()=>pickDone({t:"fishDel"});
 function makeFish(id,c){
-  const el=document.createElement('div'); el.className='fish';
-  el.innerHTML='<button class="ffind"><img alt="" hidden><img class="pose a" alt="" hidden><img class="pose b" alt="" hidden><img class="pose f" alt="" hidden><span></span></button><button class="fname"><span></span><i aria-hidden="true">✎</i></button><button class="fdel">Togli</button>';
-  const rename=()=>{
-    const p=presetList.find(x=>x.id===id), n=prompt('Nome di questo pesce in "'+(p?p.name:'')+'":',fishName(id,c));
-    if(n!==null) wsSend({t:"fishName",id,cls:+c,name:n});
-  };
-  el.querySelector('.ffind').onclick=()=>{ if(searching()) return; stopTour(); selPreset=id; renderPresets(presetList);
-    wsSend({t:"fishFind",id,cls:+c}); toast('Cerco '+fishName(id,c)+', fino a 30 secondi…'); };
-  el.querySelector('.fname').onclick=rename;
-  el.querySelector('.fdel').onclick=()=>{ if(confirm(c===SMALL ? 'Togliere "Piccoli"? Da ora ogni pesce piccolo avrà la sua voce.' : 'Togliere "'+fishName(id,c)+'" da questo acquario?')) wsSend({t:"fishDel",id,cls:+c}); };
-  el.oncontextmenu=e=>{ e.preventDefault(); rename(); };
+  const el=document.createElement('button'); el.className='fish';
+  el.innerHTML=`<i class="bolla"><img alt="" hidden></i><em>${ico('penna')}</em><u></u><small>Non visto</small><span></span>`;
+  el.onclick=()=>modifica ? apri({k:'pesce',id,c}) : cerca(id,c);
+  el.oncontextmenu=e=>{ e.preventDefault(); apri({k:'pesce',id,c}); };
   return el;
 }
-function renderWork(){
-  const d=fishData, on=d.busy!==undefined && d.busy!==-1, scan=d.busy===-3;
-  const p=presetList.find(x=>x.id===d.busy), where=p ? p.name : 'vasca';
-  $('p-work').hidden=!on;
-  $('p-find').setAttribute('aria-disabled',on); $('p-roll').setAttribute('aria-disabled',on); $('p-save').setAttribute('aria-disabled',on);
+function cerca(id,c){
+  if(!can('ptz')){ toast('Permesso negato: '+capLabel('ptz')); return; }
+  if(searching()) return; stopTour(true); selPreset=id; who={tank:id,id:+c}; vista('drive'); wsSend({t:"fishFind",id,cls:+c});
+}
+
+function apri(s,chiede){ if(document.body.dataset.view!=='presets') vista('presets'); scheda=s; if(s) s.chiede=chiede; disegnaPesci(); }
+// Il foglio si ridisegna solo quando cambia quello che mostra: i messaggi non devono toccare il nome che stai scrivendo.
+function foglio(){
+  const s=scheda, k=JSON.stringify(s), box=$('foglio'); if(box._k===k) return; box._k=k;
+  const testa=presetList.length ? `<div class="testa"><button class="btn lieve indietro" data-a="torna">${ico('torna')}Pesci</button></div>` : '<div class="testa"><span>Nessuna vasca salvata</span></div>';
+  if(s.k==='nuova'){ box.innerHTML=testa+'<div class="scelta"><button class="btn" data-a="trova"><span>Trova le vasche da sola<small>La camera gira la stanza e aggiunge quelle che mancano. Prima accendi le luci delle vasche.</small></span></button><button class="btn" data-a="aggiungi"><span>Aggiungi quello che vedi ora<small>Salva questa inquadratura come nuova vasca.</small></span></button></div>'; return; }
+  const campo=(t,n)=>`<label>${t}<span class="esito" role="status"></span><input type="text" id="nome" maxlength="40" autocomplete="off" value="${esc(n)}"></label>`;
+  if(s.k==='vasca'){
+    const p=presetList.find(x=>x.id===s.id);
+    box.innerHTML=testa+`<div class="scheda"><div class="foto"><img src="${tankPic(p)}" alt=""></div>${campo('Nome della vasca',p.name)}`
+      +(s.chiede==='elimina' ? domanda(`Eliminare ${esc(p.name)}? Si perdono anche i nomi e le foto dei suoi pesci.`,'elimina-si','Elimina')
+      : s.chiede==='qui' ? domanda(`Salvare l'inquadratura di ora come posizione di ${esc(p.name)}?`,'qui-si','Salva')
+      : '<div class="giu"><button class="btn" data-a="qui">Usa l\'inquadratura di ora</button><button class="btn lieve" data-a="elimina">Elimina la vasca</button></div>')+'</div>';
+  } else {
+    const t=tankOf(s.id), f=t.fish[s.c], n=fishName(s.id,s.c), pics=(t.pics||{})[s.c]||{};
+    box.innerHTML=testa+`<div class="scheda"><div class="foto"><i class="bolla"><img alt="" src="${fishPic(s.id,s.c)}"></i>${['a','b','f'].filter(x=>pics[x]).map(x=>`<i class="bolla"><img alt="" src="${fishPic(s.id,s.c,x)}"></i>`).join('')}</div>${campo('Nome',s.nuovo||n)}`
+      +(s.chiede==='togli' ? domanda(s.c===SMALL ? 'Togliere i piccoli? Da ora ogni pesce piccolo avrà la sua voce.' : `Togliere ${esc(n)} dall'elenco?`,'togli-si','Togli')
+      : s.chiede==='unisci' ? domanda(`${esc(s.nuovo)} c'è già. È lo stesso pesce? Le due voci diventano una.`,'unisci-si','Unisci')
+      : `<div class="giu"><span>${f.seen ? 'Visto '+ago(f.last||t.at) : f.last ? 'Visto l\'ultima volta '+ago(f.last) : 'Non ancora visto'}</span><button class="btn p" data-a="cerca">Cerca e segui</button><button class="btn lieve" data-a="togli">Togli dall'elenco</button></div>`)+'</div>';
+  }
+  box.querySelectorAll('.foto img').forEach(i=>{ i.onerror=()=>{ i.hidden=true; }; });
+}
+function salvaNome(){
+  const s=scheda, v=$('nome').value.trim(), esito=()=>{ const e=$('foglio').querySelector('.esito'); if(e) e.textContent='Salvato'; };
+  if(s.k==='vasca'){ if(!v || v===presetList.find(x=>x.id===s.id).name) return; wsSend({t:"presetRename",id:s.id,name:v}); return esito(); }
+  if(v===fishName(s.id,s.c)) return;
+  const t=tankOf(s.id), gemello=Object.entries(t.names||{}).some(([c,n])=>c!==s.c && t.fish[c] && n.toLowerCase()===v.toLowerCase());
+  if(v && gemello){ s.nuovo=v; return apri(s,'unisci'); }
+  wsSend({t:"fishName",id:s.id,cls:+s.c,name:v}); esito();
+}
+$('foglio').addEventListener('change',e=>{ if(e.target.id==='nome') salvaNome(); });
+$('foglio').addEventListener('keydown',e=>{ if(e.key==='Enter' && e.target.id==='nome') e.target.blur(); });
+$('foglio').onclick=e=>{
+  const a=e.target.closest('[data-a]')?.dataset.a, s=scheda; if(!a||!s) return;
+  if(a==='torna'){ modifica=s.k!=='nuova'; scheda=null; disegna(); }
+  if(a==='annulla'){ delete s.nuovo; apri(s); }
+  if(a==='togli'||a==='elimina'||a==='qui') apri(s,a);
+  if(a==='cerca') cerca(s.id,s.c);
+  if(a==='togli-si'){ wsSend({t:"fishDel",id:s.id,cls:+s.c}); scheda=null; modifica=true; disegna(); toast('Tolto dall\'elenco'); }
+  if(a==='unisci-si'){ wsSend({t:"fishName",id:s.id,cls:+s.c,name:s.nuovo}); scheda=null; modifica=true; disegna(); toast('Unito a '+s.nuovo); }
+  if(a==='qui-si'){ if(searching()) return; wsSend({t:"presetHere",id:s.id}); apri(s); toast('Posizione aggiornata'); }
+  if(a==='elimina-si'){ wsSend({t:"presetDel",id:s.id}); scheda=null; disegna(); }
+  if(a==='trova'){ if(searching()) return; stopTour(true); wsSend({t:"findTanks"}); }
+  if(a==='aggiungi'){ if((fishData.busy??-1)!==-1){ toast('Lavoro in corso: prima premi Ferma'); return; } wsSend({t:"presetSave"}); scheda=null; disegna(); toast('Vasca aggiunta: ora conta i pesci'); }
+};
+$('p-edit').onclick=()=>{ modifica=!modifica; disegnaPesci(); };
+$('p-tank').onclick=()=>apri({k:'vasca',id:vasca().id});
+$('p-one').onclick=()=>{ if(searching()) return; stopTour(true); wsSend({t:"rollCall",id:vasca().id}); };
+$('p-roll').onclick=()=>{ if(searching()) return; stopTour(true); wsSend({t:"rollCall"}); };
+
+// Conteggio e ricerca delle vasche: la S si riempie, il numero dice quanti.
+let work={};
+function disegnaLavoro(){
+  const d=fishData, scan=d.busy===-3, on=scan || (d.busy>=0 && d.finding===undefined && (d.fishing!==undefined || d.count!==undefined));
+  if(document.body.classList.contains('lavoro')!==on){ document.body.classList.toggle('lavoro',on); requestAnimationFrame(specchio); }
   if(!on) return;
-  const step=d.fishing||(scan && d.step), [i,n]=step ? String(step).split('/').map(Number) : [];
-  setText($('p-what'), scan ? d.fishing ? `Fase 2 di 2: raccolgo i pesci, vasca ${i} di ${n}` : 'Fase 1 di 2: cerco le vasche'+(step ? `, ${i} di ${n}` : '…')
-    : d.finding!==undefined ? 'Cerco '+fishName(d.busy,d.finding)+' in '+where : 'Appello: '+where+(n>1 ? `, ${i} di ${n}` : ''));
-  setText($('p-info'), scan ? (d.found ? plural(d.found,'vasca trovata','vasche trovate')+'. ' : '')+'Se muovi la camera, la ricerca si ferma.'
-    : d.finding!==undefined ? 'Fino a 30 secondi.' : d.busy>=0 ? (d.count ? plural(d.count,'pesce visto','pesci visti')+' finora. ' : '')+'Fino a 50 secondi per vasca. Se muovi la camera, si ferma.' : '');
-  const bar=$('p-bar');   // il passo i e' ancora in corso: piena solo a lavoro finito
-  if(n>0){ bar.max=n; bar.value=Math.max(0,i-1); } else bar.removeAttribute('value');
-  const k=[d.busy,step,d.finding].join(); if(work.k!==k) work={k,t:Date.now()};
-  work.i=Math.max(0,(i||1)-1); work.n=n||1; work.ms=scan && !d.fishing ? 0 : d.finding!==undefined ? 30000 : 50000;
-  growShoal();
+  const step=d.fishing||(scan && d.step), [i,n]=step ? String(step).split('/').map(Number) : [], fasi=scan && !d.fishing;
+  const tot=Object.keys((tankOf(d.busy)||{}).fish||{}).filter(c=>c!==SMALL).length, c=(scan ? d.found : d.count)||0;
+  setText($('p-n'),String(c));
+  setText($('p-info'), scan ? (c===1 ? 'vasca trovata' : 'vasche trovate') : tot && c<=tot ? `di ${tot} pesci` : c===1 ? 'pesce visto' : 'pesci visti');
+  setText($('p-step'), fasi ? 'La camera gira la stanza' : (n>1 ? `Vasca ${i} di ${n}` : 'Meno di un minuto')+(document.body.classList.contains('sopra') ? `, ${c} ${$('p-info').textContent}` : ''));
+  const k=[d.busy,step].join(); if(work.k!==k) work={k,t:Date.now()};
+  work.i=Math.max(0,(i||1)-1); work.n=n||1; work.ms=fasi ? 0 : 50000; growShoal();
 }
 // Il box dice solo a che vasca e': dentro la vasca la S cresce col tempo previsto, senza mai arrivare in fondo da sola.
-let work={};
-function growShoal(){ if(!$('p-work').hidden) fillShoal((work.i+(work.ms ? Math.min(.95,(Date.now()-work.t)/work.ms) : 0))/work.n); }
+function growShoal(){ if(document.body.classList.contains('lavoro')) riempi((work.i+(work.ms ? Math.min(.95,(Date.now()-work.t)/work.ms) : 0))/work.n); }
 setInterval(growShoal,1000);
-function ago(t){ const m=Math.round((Date.now()-t)/60000); return m<1 ? 'adesso' : m<60 ? m+' min fa' : m<1440 ? Math.round(m/60)+' h fa' : Math.round(m/1440)+' g fa'; }
-function esc(s){ const d=document.createElement('div'); d.textContent=s==null?'':s; return d.innerHTML; }
-$('p-find').onclick=()=>{ if(searching()) return;
-  stopTour(); wsSend({t:"findTanks"}); toast('Cerco gli acquari nella stanza…'); };
-$('p-stop').onclick=()=>{ stopTour(); wsSend({t:"trackStop"}); };
-$('p-roll').onclick=()=>{ if(searching()) return; if(!presetList.length){ toast('Prima trova gli acquari'); return; } stopTour(); wsSend({t:"rollCall"}); toast('Appello di tutti gli acquari…'); };
-$('p-save').onclick=()=>{ if((fishData.busy??-1)!==-1){ toast('Lavoro in corso: prima premi Ferma'); return; } const n=prompt('Nome della vasca (vuoto = automatico):',''); if(n===null) return; wsSend({t:"presetSave",name:n||undefined}); toast('Vasca aggiunta: ora premi Appello qui per contare i pesci'); };
+
+// Una sola barra per tutto quello che la camera fa da sola: cosa, chi, Ferma. who = il pesce cercato o seguito, se si sa quale.
+let who=null, toccato=0, cercato=0;
+function stato(){
+  const d=fishData, b=$('stato'), busy=d.busy>=0, finding=busy && d.finding!==undefined, p=presetList.find(x=>x.id===d.busy);
+  let a, n, img='', poi=[], pesce=false;
+  if(finding || trackOn || Date.now()-toccato<3000){
+    if(finding) who={tank:d.busy,id:d.finding};
+    const t=who && presetList.find(x=>x.id===who.tank), c=!trackOn || cercato; pesce=true;
+    a=!c ? who&&who.nuovo&&t ? 'Seguo, aggiunto a '+t.name : 'Seguo' : cercato===2 ? 'Aspetto che torni…' : 'Cerco…';
+    n=who ? fishName(who.tank,who.id) : 'Pesce toccato'; if(who) img=fishPic(who.tank,who.id);
+    if(trackOn) poi=['tmode',...(who && can('presets') ? ['k-name',...(who.toccato ? [who.nuovo?'k-del':'k-other'] : [])] : [])];
+    if(who) setText($('k-name'),((tankOf(who.tank)||{}).names||{})[who.id] ? 'Rinomina' : 'Dai un nome');
+  }
+  else if(d.busy===-3){ a=d.fishing ? 'Conto i pesci' : 'Cerco le vasche'; n='Stanza'; poi=['p-step']; }
+  else if(busy){ const conta=document.body.classList.contains('lavoro'); a=conta ? 'Conto i pesci' : 'Sistemo l\'inquadratura'; n=p ? p.name : 'Vasca'; if(p) img=tankPic(p); if(conta) poi=['p-step']; }
+  else if(tourOn){ a='Giro delle vasche'; n=tourAt ? tourAt.name : ''; if(tourAt) img=tankPic(tourAt); }
+  const su=!!a; b.hidden=!su; $('tanks').hidden=su; if(!su) return;
+  setText(b.querySelector('small'),a); setText(b.querySelector('.chi b'),n); b.classList.toggle('pesce',pesce);
+  const m=b.querySelector('.muso img'); if(img) setPic(m,img); else { m._url=''; m.hidden=true; }
+  for(const x of ['tmode','k-name','k-other','k-del','p-step']) $(x).hidden=!poi.includes(x);
+}
+$('p-stop').onclick=()=>{ toccato=0; stopTour(); wsSend({t:"trackStop"}); };
+$('k-name').onclick=()=>{ if(!who) return; apri({k:'pesce',id:who.tank,c:String(who.id)}); const i=$('nome'); if(i){ i.focus(); i.select(); } };
+$('k-other').onclick=()=>{ wsSend({t:"fishOther",id:who.tank,cls:who.id}); who.toccato=false; stato(); };
+$('k-del').onclick=()=>{ wsSend({t:"fishDel",id:who.tank,cls:who.id}); toast('Tolto dall\'elenco'); who=null; stato(); };
+
+// ---------- altro ----------
+const CAP_LABELS={ptz:'Muovi la camera',stream:'Accendi, spegni e HD',image:'Luminosità',snapshot:'Foto e video',presets:'Vasche e pesci',system:'Riavvia app e box'};
+const capLabel=c=>CAP_LABELS[c]||c;
+const admin=()=>!!(window.PERMS && window.PERMS.admin);
+const opz={tour:'one',sosta:10}, TOUR={one:['Esplora la vasca scelta','La percorre da vicino.'],all:['Esplora tutte','Una dopo l\'altra, da vicino.'],cycle:['Passa da una all\'altra','Si ferma su ogni vasca.']};
+const BRANCHI={misto:['Misto tropicale','Barriera e Amazzonia insieme'],barriera:['Barriera corallina','Pagliacci, chirurghi, angeli'],amazzonia:['Amazzonia','Discus, scalari, neon'],pagliacci:['Pagliacci',''],neon:['Neon',''],argento:['Argento','']};
+const branco=()=>{ try{ const b=localStorage.getItem('branco'); return BRANCHI[b] ? b : 'misto'; }catch(e){ return 'misto'; } };
+let luma={gain:100,gamma:100,ae:false}, utenti={users:[]};
+async function loadLuma(){ try{ const d=await getJson('/api/luma'); luma={gain:d.gain,gamma:d.gamma,ae:!!d.ae}; disegnaAltro(); }catch(e){} }
+async function setLuma(){ const d=await getJson(`/api/luma?gain=${luma.gain}&gamma=${luma.gamma}&ae=${luma.ae?1:0}`).catch(()=>null); if(!(d&&d.ok)) toast('Luminosità non cambiata: riprova'); }
+let accTimer=null;
+async function loadAccess(){ try{ utenti=await getJson('/api/access/list'); disegnaAltro(); }catch(e){} }
+function startAccPoll(){ loadAccess(); clearInterval(accTimer); accTimer=setInterval(loadAccess,4000); }
+function stopAccPoll(){ clearInterval(accTimer); accTimer=null; }
+function setAccess(email,params){
+  getJson('/api/access/set?'+new URLSearchParams(Object.assign({email},params))).then(r=>{ toast(r.ok?'Permessi aggiornati':'Modifica rifiutata'); loadAccess(); }).catch(()=>toast('Permessi non aggiornati: riprova'));
+}
+function disegnaAltro(){
+  const indietro=(a,t)=>`<button class="voce" data-s="${a}">${ico('torna')}<span>${t}</span></button>`, piede=h=>`<div class="azioni sola">${h}</div>`;
+  const sw=(a,t,on,sm='')=>`<button class="voce" role="switch" aria-checked="${!!on}" data-a="${esc(a)}"><span>${t}${sm?`<small>${sm}</small>`:''}</span><i class="sw"></i></button>`;
+  const voce=(a,t,sm='',cl='')=>`<button class="voce ${cl}" data-s="${esc(a)}"><span>${t}${sm?`<small>${sm}</small>`:''}</span>${ico('vai')}</button>`;
+  let h;
+  if(sub==='tour') h=indietro('','Giro delle vasche')+'<div role="radiogroup" aria-label="Tipo di giro">'+Object.entries(TOUR).map(([k,[t,d]])=>`<button class="voce" role="radio" aria-checked="${opz.tour===k}" data-tour="${k}"><span>${t}<small>${d}</small></span><i class="sw"></i></button>`).join('')+'</div>'
+    +(opz.tour==='cycle'?`<div class="voce"><span>Sosta</span><div class="seg">${[5,10,30,60].map(n=>`<button data-n="${n}" aria-pressed="${opz.sosta===n}">${n} s</button>`).join('')}</div></div>`:'')+piede('<button class="btn p" data-a="via">Avvia il giro</button>');
+  else if(sub==='branco') h=indietro('','Branco')+'<div role="radiogroup" aria-label="Branco">'+Object.entries(BRANCHI).map(([k,[t,d]])=>`<button class="voce" role="radio" aria-checked="${branco()===k}" data-branco="${k}"><span>${t}${d?`<small>${d}</small>`:''}</span><canvas data-crew="${k}" aria-hidden="true"></canvas><i class="sw"></i></button>`).join('')+'</div>';
+  else if(sub==='riavvia') h=indietro('','Riavvia la camera')+(can('stream')?piede('<button class="btn p" data-a="reset">Riavvia la camera, 4 secondi</button>'):'')+(can('system')?`<p class="nota">Se non basta</p>${voce('app','Riavvia l\'app','3 secondi')}${voce('box','Riavvia il box','40 secondi')}`:'');
+  else if(sub==='app') h=indietro('riavvia','Riavvia l\'app')+`<div class="sola">${domanda('Il video si interrompe per qualche secondo.','app-si','Riavvia')}</div>`;
+  else if(sub==='box') h=indietro('riavvia','Riavvia il box')+`<div class="sola">${domanda('La camera non risponde per circa 40 secondi.','box-si','Riavvia')}</div>`;
+  else if(sub==='spegni') h=indietro('','Spegni la camera')+`<div class="sola">${domanda('Il video si ferma per tutti quelli collegati.','spegni','Spegni')}</div>`;
+  else if(sub==='accessi') h=indietro('','Accessi')+(utenti.users||[]).map(u=>{
+    const s=u.blocked?'Bloccato':u.connected?'Collegato ora':'Non collegato', n=esc(u.display)+(u.you?' (tu)':'');
+    return u.email && !u.you && !u.locked ? `<button class="voce" data-s="u:${esc(u.email)}"><i class="punto ${u.connected?'on':''}"></i><span>${n}<small>${s}</small></span>${ico('vai')}</button>` : `<div class="voce"><i class="punto ${u.connected?'on':''}"></i><span>${n}<small>${s}, accesso pieno</small></span></div>`;
+  }).join('');
+  else if(sub.startsWith('u:')){
+    const u=(utenti.users||[]).find(x=>x.email===sub.slice(2)); if(!u){ sub='accessi'; return disegnaAltro(); }
+    h=indietro('accessi',esc(u.display))+(u.blocked?'':(utenti.capList||[]).filter(c=>CAP_LABELS[c]).map(c=>sw('cap:'+c,capLabel(c),u.caps&&u.caps[c])).join(''))+piede(`<button class="btn${u.blocked?'':' stop'}" data-a="blocca">${u.blocked?'Sblocca':'Blocca questo accesso'}</button>`);
+  }
+  else {
+    const n=(utenti.users||[]).filter(u=>u.connected).length;
+    h=`<button class="voce solo-pc" data-a="chiudi">${ico('torna')}<span>Torna ai comandi</span></button>`
+      +(can('image')?`<div class="voce"><label for="l-gain">Luminosità</label><input type="range" id="l-gain" min="20" max="180" value="${luma.gain}" ${luma.ae?'disabled':''}><button class="btn${luma.ae?' p':''}" data-a="auto" aria-pressed="${luma.ae}">Auto</button></div>`:'')
+      +`<div class="voce"><span>Aspetto</span><div class="seg">${[['','Auto'],['light','Giorno'],['dark','Notte']].map(([t,x])=>`<button data-t="${t}" aria-pressed="${themeNow()===t}">${x}</button>`).join('')}</div></div>`
+      +(S3.stick?voce('branco','Branco',BRANCHI[branco()][0]):'')
+      +(can('stream')?sw('hd','Alta definizione',hd,hd?'1080p':'Ora 720p, più fluida'):'')
+      +(can('ptz')&&presetList.length?voce('tour','Giro delle vasche'):'')+(admin()?voce('accessi','Accessi',n?plural(n,'persona collegata','persone collegate'):''):'')
+      +(can('stream')||can('system')?voce('riavvia','Riavvia la camera','','gruppo'):'')+(can('stream')?voce('spegni','Spegni la camera','','ultima'):'')
+      +'<p class="crediti">Shoalgaze © 2026 <a href="https://github.com/MadeinTaly" target="_blank" rel="noopener">MadeinTaly</a>, software libero senza garanzia, licenza AGPL-3.0, <a href="https://github.com/MadeinTaly/Shoalgaze" target="_blank" rel="noopener">codice sorgente</a></p>';
+  }
+  const s=$('settings'); if(s._h===h) return; s._h=h;
+  const f=s.contains(document.activeElement) ? Object.entries(document.activeElement.dataset)[0] : null; s.innerHTML=h; s.querySelectorAll('[data-crew]').forEach(c=>window.Shoal?.mount(c,'row',{crew:c.dataset.crew}));
+  if(f) s.querySelector(`[data-${f[0]}="${CSS.escape(f[1])}"]`)?.focus({focusVisible:false});
+}
+$('settings').addEventListener('change',e=>{ if(e.target.id==='l-gain'){ luma.gain=+e.target.value; setLuma(); } });
+$('settings').onclick=e=>{
+  const b=e.target.closest('button'); if(!b) return; const d=b.dataset, u=sub.startsWith('u:') && (utenti.users||[]).find(x=>x.email===sub.slice(2));
+  if(d.s!==undefined){ sub=d.s; if(sub==='accessi') loadAccess(); disegnaAltro(); $('settings').scrollTop=0; $('settings').querySelector('button')?.focus({focusVisible:false}); return; }
+  if(d.t!==undefined){ try{ localStorage.setItem('theme',d.t); }catch(e){} mettiTema(); }
+  if(d.branco){ try{ localStorage.setItem('branco',d.branco); }catch(e){} window.Shoal?.school(d.branco); }
+  if(d.tour) opz.tour=d.tour; if(d.n) opz.sosta=+d.n;
+  if(d.a==='auto'){ luma.ae=!luma.ae; setLuma(); }
+  if(d.a==='hd') cambiaHd();
+  if(d.a?.startsWith('cap:')&&u){ const c=d.a.slice(4), on=!(u.caps&&u.caps[c]); setAccess(u.email,{caps:(utenti.capList||[]).filter(x=>x===c ? on : u.caps&&u.caps[x]).join(',')}); }
+  if(d.a==='blocca'&&u) setAccess(u.email,{blocked:u.blocked?'0':'1'});
+  if(d.a==='reset'){ toast('Riavvio la camera…'); wsSend({t:"afReset"}); sub=''; }
+  if(d.a==='app-si'){ toast('Riavvio l\'app…'); fetch('/api/app/restart').catch(()=>{}); setTimeout(()=>location.reload(),4000); }
+  if(d.a==='box-si'){ toast('Riavvio il box: torna tra 40 secondi'); fetch('/api/system/reboot').catch(()=>{}); setTimeout(()=>location.reload(),45000); }
+  if(d.a==='annulla') sub='';
+  if(d.a==='chiudi') return vista('drive');
+  if(d.a==='via'){ if(searching()) return; vista('drive'); startTour(); return; }
+  if(d.a==='spegni'){ vista('drive'); stopStream(); $('b-power').focus({focusVisible:false}); return; }
+  disegnaAltro();
+};
+function mettiTema(){ document.documentElement.style.colorScheme=themeNow(); document.querySelector('meta[name=theme-color]').content=getComputedStyle(document.body).backgroundColor; }
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',mettiTema);
 
 // Tour lato FE (vive quanto la pagina); si ferma al toggle o al primo comando manuale.
 // "Esplora": dal FOV stimato allo zoom del preset (stesso modello del tap-to-center) ricava un
 // post-zoom che rende il riquadro ~2,5 inquadrature di larghezza, poi lo percorre a serpentina
 // guidando lo stick analogico (open-loop sulla velocita' REL; ogni giro riparte da un ABS).
-let tourRun=0, tourOn=false;
+let tourRun=0, tourOn=false, tourAt=null;
 const tourWait=(ms,run)=>new Promise(r=>setTimeout(r,ms)).then(()=>{ if(run!==tourRun) throw 'stop'; });
 
 async function explore(p, run){
@@ -1302,17 +1065,16 @@ async function explore(p, run){
 async function startTour(){
   if(!presetList.length){ toast('Nessuna posizione salvata'); return; }
   stopTour(true); const run=tourRun; tourOn=true;
-  $('p-tour').classList.add('on'); $('p-tour').textContent='■ Tour';
-  const mode=$('p-mode').value, dwell=(+$('p-dwell').value||10)*1000;
+  const mode=opz.tour, dwell=opz.sosta*1000, qui=p=>{ tourAt=p; selPreset=p.id; disegna(); };
   try{
     if(mode==='one'){
-      const p=presetList.find(x=>x.id===selPreset)||presetList[0];
-      toast('Esploro '+p.name); for(;;) await explore(p,run);
+      const p=vasca(); qui(p); for(;;) await explore(p,run);
     }
     for(let i=0;;i++){
       const p=presetList[i%presetList.length];
-      if(mode==='all'){ toast('Esploro '+p.name); await explore(p,run); }
-      else { wsSend({t:"presetGo",id:p.id}); toast('Tour: '+p.name); await tourWait(dwell,run); }
+      qui(p);
+      if(mode==='all') await explore(p,run);
+      else { wsSend({t:"presetGo",id:p.id}); await tourWait(dwell,run); }
     }
   }catch(e){}
 }
@@ -1320,49 +1082,44 @@ function stopTour(silent){
   tourRun++; autoVec=null;
   if(!tourOn) return;
   tourOn=false;
-  $('p-tour').classList.remove('on'); $('p-tour').textContent='▶ Tour';
-  if(!silent) toast('Tour fermato');
+  stato(); if(!silent) toast('Giro fermato');
 }
-$('p-tour').onclick=()=>{ if(tourOn) stopTour(); else if(!searching()) startTour(); };
-$('p-mode').onchange=()=>{ show('p-dwell', $('p-mode').value==='cycle'); };
-show('p-dwell', false);
 document.addEventListener('pointerdown',e=>{
-  if(tourOn && e.target.closest('#stick,#lever,#b-home')) stopTour();
+  if(tourOn && e.target.closest('#stick,#zoombox')) stopTour();
 });
-// Schermo intero: nasconde le barre del browser e, dove si puo' (Android), blocca l'orizzontale.
+
+// Schermo intero: via le barre del browser e, dove si puo' (Android), orizzontale. Li' e col telefono di traverso i comandi
+// stanno sopra il video e dopo 5 s senza tocchi spariscono: resta solo la camera. Il primo tocco li fa solo ricomparire
+// (non deve partire un inseguimento).
+let hudT=null, eatClick=false, intero=false;
+const pieno=on=>document.body.classList.toggle('pieno',on), traverso=matchMedia('(orientation:landscape) and (max-height:560px)');
+const sopra=()=>document.body.classList.contains('sopra');
+function forma(){ document.body.classList.toggle('sopra',document.body.dataset.view==='drive' && (intero||traverso.matches)); requestAnimationFrame(specchio); hudWake(); }
+function hudWake(){
+  pieno(false); clearTimeout(hudT);
+  if(sopra()) hudT=setTimeout(function hide(){ if(input.jx||input.jy||input.z||!streaming) hudT=setTimeout(hide,1000); else pieno(true); },5000);
+}
 async function toggleFs(){
-  const el=document.documentElement;
+  intero=!intero; const el=document.documentElement; forma();
   try{
-    if(!document.fullscreenElement){
+    if(intero){
       await (el.requestFullscreen ? el.requestFullscreen({navigationUI:'hide'}) : el.webkitRequestFullscreen());
       try{ await screen.orientation.lock('landscape'); }catch(e){}
-    } else {
+    } else if(document.fullscreenElement||document.webkitFullscreenElement){
       try{ screen.orientation.unlock(); }catch(e){}
       await (document.exitFullscreen ? document.exitFullscreen() : document.webkitExitFullscreen());
     }
-  }catch(e){ toast('Schermo intero non disponibile'); }
+  }catch(e){}   // iPhone non lo concede alle pagine: resta il video grande con i comandi sopra
 }
-document.addEventListener('fullscreenchange',()=>{
-  const on=!!document.fullscreenElement; $('fs').classList.toggle('on',on); $('b-fs').classList.toggle('on',on);
-});
-$('b-fs').onclick=toggleFs; $('fs').onclick=toggleFs;
-// Schermo intero: dopo 5 s senza tocchi stick e leva spariscono; il primo tocco li fa solo
-// ricomparire (non deve partire un inseguimento o un centraggio sul video).
-let hudT=null, eatClick=false;
-function hudWake(){
-  document.body.classList.remove('hud-off'); clearTimeout(hudT);
-  if(document.fullscreenElement) hudT=setTimeout(function hide(){
-    if(input.jx||input.jy||input.z) hudT=setTimeout(hide,1000); else document.body.classList.add('hud-off');
-  },5000);
-}
+$('b-fs').onclick=toggleFs; traverso.addEventListener('change',forma); forma();
+document.addEventListener('fullscreenchange',()=>{ if(!document.fullscreenElement && intero){ intero=false; forma(); } });
 document.addEventListener('pointerdown',e=>{
-  eatClick=document.body.classList.contains('hud-off');
-  if(eatClick) e.stopPropagation();
-  hudWake();
+  eatClick=document.body.classList.contains('pieno');
+  if(eatClick){ e.stopPropagation(); e.preventDefault(); }
+  if(sopra()) hudWake();
 },true);
-document.addEventListener('pointerup',()=>{ if(!eatClick) hudWake(); },true);
-document.addEventListener('click',e=>{ if(eatClick){ eatClick=false; e.stopPropagation(); } },true);
-document.addEventListener('fullscreenchange',hudWake);
+document.addEventListener('pointerup',()=>{ if(sopra() && !eatClick) hudWake(); },true);
+document.addEventListener('click',e=>{ if(eatClick){ eatClick=false; e.stopPropagation(); e.preventDefault(); } },true);
 
 // Registrazione clip lato client (MediaRecorder, WebM)
 let mediaRecorder=null, recordChunks=[], isRecording=false, recordTimer=null, recordAnimId=null;
@@ -1376,14 +1133,14 @@ function startRecord(){
     ctx=src.getContext('2d');
   }
   const mimeType=['video/webm;codecs=vp9','video/webm;codecs=vp8','video/webm'].find(t=>MediaRecorder.isTypeSupported(t));
-  if(!mimeType){ toast('Nessun codec WebM supportato'); return; }
+  if(!mimeType){ toast('Questo browser non sa registrare il video'); return; }
 
   recordChunks=[];
   mediaRecorder=new MediaRecorder(src.captureStream(25),{mimeType});
   mediaRecorder.ondataavailable=e=>{ if(e.data.size>0) recordChunks.push(e.data); };
   mediaRecorder.onstop=()=>{
-    downloadBlob(new Blob(recordChunks,{type:mimeType}),'clip-'+Date.now()+'.webm');
-    toast('Clip salvata');
+    downloadBlob(new Blob(recordChunks,{type:mimeType}),'shoalgaze-'+Date.now()+'.webm');
+    posa('Video salvato');
     mediaRecorder=null;
   };
   mediaRecorder.start();
@@ -1397,9 +1154,9 @@ function startRecord(){
     recordAnimId=requestAnimationFrame(copyFrame);
   }
 
-  const btn=$('s-rec'); let seconds=0;
-  btn.textContent='⏹ Stop'; btn.classList.add('recording');
-  recordTimer=setInterval(()=>{ btn.textContent=`⏹ Stop (${++seconds}s)`; },1000);
+  const btn=$('s-rec'), t=btn.lastElementChild; let s=0;
+  t.textContent='0:00'; btn.classList.add('recording'); btn.setAttribute('aria-label','Ferma la registrazione');
+  recordTimer=setInterval(()=>{ s++; t.textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0'); },1000);
 }
 function stopRecord(){
   if(!isRecording) return;
@@ -1407,11 +1164,11 @@ function stopRecord(){
   clearInterval(recordTimer); recordTimer=null;
   if(mediaRecorder && mediaRecorder.state!=='inactive') mediaRecorder.stop();
   cancelAnimationFrame(recordAnimId); recordAnimId=null;
-  const btn=$('s-rec'); btn.textContent='Registra'; btn.classList.remove('recording');
+  const btn=$('s-rec'); btn.lastElementChild.textContent='Registra'; btn.classList.remove('recording'); btn.removeAttribute('aria-label');
 }
 $('s-rec').onclick=()=> isRecording?stopRecord():startRecord();
 
-(async()=>{ await loadWhoami(); wsConnect(); startStream(); updateTelemetry(); loadLights(); })();
+(async()=>{ mettiTema(); reflectZoom(); window.Shoal?.school(branco()); await loadWhoami(); wsConnect(); startStream(); })();
 </script>
 </body>
 </html>
