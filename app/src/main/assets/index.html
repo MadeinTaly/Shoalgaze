@@ -185,16 +185,21 @@
   .ttog:hover b, .fname:hover{ color:var(--sig); }
   .tbody{ padding:10px; border-top:1px solid var(--line); }
   #presets .tbody p{ margin:0 0 10px; }
-  .fishes{ display:grid; grid-template-columns:repeat(auto-fill,minmax(82px,1fr)); gap:8px; }
+  .fishes{ display:grid; grid-template-columns:repeat(auto-fill,minmax(120px,1fr)); gap:8px; }
   .fish{ min-width:0; }
   /* al telefono i pesci scorrono di lato: la scheda resta bassa e l'ultimo, tagliato, fa capire che ce n'e' altri */
   @media (max-width:820px){
     .fishes{ display:flex; margin:0 -10px; padding:0 10px 4px; overflow-x:auto; overscroll-behavior-x:contain;
              scroll-snap-type:x proximity; scroll-padding:0 10px; touch-action:pan-x pan-y; -webkit-overflow-scrolling:touch; }
-    .fish{ flex:0 0 104px; scroll-snap-align:start; }
+    .fish{ flex:0 0 140px; scroll-snap-align:start; }
   }
   .ffind{ display:block; width:100%; aspect-ratio:1; border:2px solid transparent; border-radius:16px; overflow:hidden; }
   .ffind:hover{ border-color:var(--sig); }
+  /* la copertina intera e, sotto, i due fianchi e il muso */
+  .ffind.set{ aspect-ratio:3/4; } .ffind.set::before{ content:none; } .ffind.set span{ bottom:25%; }
+  .ffind.set img{ height:75%; }
+  .ffind.set .pose{ inset:auto auto 0 0; width:calc(33.4% - 1px); height:calc(25% - 2px); }
+  .ffind.set .pose.b{ left:33.3%; } .ffind.set .pose.f{ left:66.7%; }
   .fish.miss .ffind{ border-color:var(--del); } .fish.miss .ffind span{ color:var(--del); }
   .fish.hunt .ffind{ border-color:var(--live); } .fish.hunt .ffind span{ background:var(--live); color:var(--bg); }
   .fname{ width:100%; min-height:44px; display:flex; align-items:center; justify-content:center; gap:4px; padding:4px 0;
@@ -1200,8 +1205,11 @@ function updateTank(card,p){
   cls.forEach(c=>{
     const el=tiles.get(c), f=fish[c], nm=fishName(p.id,c), hunt=finding && +fishData.finding===+c, img=el.querySelector('img');
     el.classList.toggle('miss',!f.seen); el.classList.toggle('hunt',hunt);
-    // la foto non cambia piu' dopo la prima cattura: si richiede solo se mancava
-    if(!img._ok) setPic(img,`/api/fish/thumb?p=${p.id}&c=${c}&v=${tk.at||0}`);
+    // la foto cambia solo col suo voto; senza voto e' di prima dei voti: si richiede solo se mancava
+    const pics=(tk.pics||{})[c]||{}, src=`/api/fish/thumb?p=${p.id}&c=${c}`, poses=['a','b','f'].filter(s=>pics[s]);
+    if(pics.c || !img._ok) setPic(img,src+`&v=${pics.c||tk.at||0}`);
+    el.querySelector('.ffind').classList.toggle('set',poses.length>0);
+    poses.forEach(s=>setPic(el.querySelector('.pose.'+s),src+`&s=${s}&v=${pics[s]}`));
     setText(el.querySelector('.ffind span'), hunt ? 'Cerco…' : c===SMALL ? plural(f.seen||0,'visto','visti')+(f.seen<f.n ? ' su '+f.n : '') : f.seen ? 'Visto' : f.last ? 'Visto '+ago(f.last) : 'Non visto');
     el.querySelector('.ffind').setAttribute('aria-label','Cerca e segui '+nm+(f.seen ? '' : ', non visto all\'ultimo appello'));
     setText(el.querySelector('.fname span'),nm);
@@ -1222,7 +1230,7 @@ $('k-other').onclick=()=>pickDone({t:"fishOther"});
 $('k-del').onclick=()=>pickDone({t:"fishDel"});
 function makeFish(id,c){
   const el=document.createElement('div'); el.className='fish';
-  el.innerHTML='<button class="ffind"><img alt="" hidden><span></span></button><button class="fname"><span></span><i aria-hidden="true">✎</i></button><button class="fdel">Togli</button>';
+  el.innerHTML='<button class="ffind"><img alt="" hidden><img class="pose a" alt="" hidden><img class="pose b" alt="" hidden><img class="pose f" alt="" hidden><span></span></button><button class="fname"><span></span><i aria-hidden="true">✎</i></button><button class="fdel">Togli</button>';
   const rename=()=>{
     const p=presetList.find(x=>x.id===id), n=prompt('Nome di questo pesce in "'+(p?p.name:'')+'":',fishName(id,c));
     if(n!==null) wsSend({t:"fishName",id,cls:+c,name:n});
@@ -1230,7 +1238,7 @@ function makeFish(id,c){
   el.querySelector('.ffind').onclick=()=>{ if(searching()) return; stopTour(); selPreset=id; renderPresets(presetList);
     wsSend({t:"fishFind",id,cls:+c}); toast('Cerco '+fishName(id,c)+', fino a 30 secondi…'); };
   el.querySelector('.fname').onclick=rename;
-  el.querySelector('.fdel').onclick=()=>{ if(confirm('Togliere "'+fishName(id,c)+'" da questo acquario?')) wsSend({t:"fishDel",id,cls:+c}); };
+  el.querySelector('.fdel').onclick=()=>{ if(confirm(c===SMALL ? 'Togliere "Piccoli"? Da ora ogni pesce piccolo avrà la sua voce.' : 'Togliere "'+fishName(id,c)+'" da questo acquario?')) wsSend({t:"fishDel",id,cls:+c}); };
   el.oncontextmenu=e=>{ e.preventDefault(); rename(); };
   return el;
 }

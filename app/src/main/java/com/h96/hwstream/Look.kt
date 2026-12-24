@@ -89,10 +89,12 @@ internal object Look {
      * Chi e' chi: per ogni pesce [seen] l'indice in [known], -1 se nessuno gli somiglia almeno [floor]. Tutti insieme: un
      * pesce noto va a uno solo, e vince la combinazione migliore. Aspetto null = sconosciuto, puo' essere chiunque.
      */
-    fun assign(seen: List<DoubleArray?>, known: List<DoubleArray?>, floor: Double = KIN): IntArray {
-        val n = seen.size; val m = known.size
-        val gain = Array(n) { i -> DoubleArray(m) { j -> val a = seen[i]; val b = known[j]
-            (if (a == null || b == null) maxOf(KIN, floor) else match(a, b)).let { if (it >= floor) it else 0.0 } } }
+    fun assign(seen: List<DoubleArray?>, known: List<DoubleArray?>, floor: Double = KIN): IntArray = assign(seen.size, known.size, floor) { i, j ->
+        val a = seen[i]; val b = known[j]; if (a == null || b == null) maxOf(KIN, floor) else match(a, b) }
+
+    /** Lo stesso con una somiglianza qualsiasi [like] tra [n] pesci visti e [m] noti. */
+    fun assign(n: Int, m: Int, floor: Double, like: (Int, Int) -> Double): IntArray {
+        val gain = Array(n) { i -> DoubleArray(m) { j -> like(i, j).let { if (it >= floor) it else 0.0 } } }
         // metodo ungherese; le colonne oltre [m] sono "nessuno", a guadagno zero
         val u = DoubleArray(n + 1); val v = DoubleArray(m + n + 1); val row = IntArray(m + n + 1)
         for (i in 1..n) {

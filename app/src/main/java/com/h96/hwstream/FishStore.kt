@@ -11,6 +11,7 @@ import java.io.File
 internal object FishStore {
     const val SMALL = 99   // la voce del branco di piccoli
     private const val SURE = 0.88   // un pesce indicato col dito e' uno gia' noto solo se gli somiglia molto: un doppione si unisce, uno mancante no
+    const val TWIN = 0.03   // vantaggio minimo sugli altri per dire che e' lui
     private const val UNLIKE = 0.3  // sotto, non e' lui nemmeno di taglio o con un'altra luce (discus diversi tra loro: 0,31-0,88)
     private var prefs: SharedPreferences? = null
     private var dir: File? = null
@@ -22,8 +23,13 @@ internal object FishStore {
         val p = ctx.getSharedPreferences("fish", Context.MODE_PRIVATE); prefs = p
         dir = File(ctx.filesDir, "fish").apply { mkdirs() }
         book = try { JSONObject(p.getString("book", "{}")!!) } catch (_: Exception) { JSONObject() }
+        if (!p.getBoolean("faces", false)) { forgetLooks(); save(); p.edit().putBoolean("faces", true).apply() }
         if (!p.getBoolean("tanks", false)) { adopt(); save(); p.edit().putBoolean("tanks", true).apply() }
     }
+
+    /** Archivi fino alla 0.5.8: gli aspetti di pesci diversi si sono mescolati. Chi ha una foto riparte da quella ([known]). */
+    @Synchronized
+    internal fun forgetLooks() { for (k in book.keyList()) part(k.toInt(), "fish")?.let { f -> for (i in f.keyList()) if (thumb(k.toInt(), i.toInt()) != null) f.getJSONObject(i).run { remove("looks"); remove("look") } } }
 
     /** Archivi fino alla 0.5.7: era acquario ogni posizione tentata o fotografata. */
     @Synchronized
@@ -35,7 +41,8 @@ internal object FishStore {
 
     /** Per la pagina: senza i dati che servono solo al riconoscimento. */
     @Synchronized fun json() = JSONObject(book.toString()).also { b -> for (k in b.keyList()) b.getJSONObject(k).let { t ->
-        t.remove("still"); t.remove("cut"); t.optJSONObject("fish")?.let { f -> for (i in f.keyList()) f.getJSONObject(i).run { remove("look"); remove("looks"); remove("counts") } } } }
+        t.remove("still"); t.remove("cut"); t.optJSONObject("pics")?.let { p -> for (i in p.keyList()) p.getJSONObject(i).remove("side") }
+        t.optJSONObject("fish")?.let { f -> for (i in f.keyList()) f.getJSONObject(i).run { remove("look"); remove("looks"); remove("counts") } } } }
     /** La posizione e' un acquario: trovata cercando le vasche, aggiunta dall'utente, o con dei pesci visti. */
     @Synchronized fun isTank(pid: Int) = book.optJSONObject("$pid")?.let { it.optBoolean("tank") || it.has("at") || (it.optJSONObject("fish")?.length() ?: 0) > 0 } == true
     @Synchronized fun setTank(pid: Int) { book.child("$pid").put("tank", true); save() }
@@ -99,20 +106,25 @@ internal object FishStore {
      * mai mosso, [apart] = quanti in fondo a [net] non si sono mai visti insieme agli altri. Chi c'era resta (se manca lo si vede), chi avanza
      * prende una voce rimasta libera; e' nuovo se non ce n'e' o se non somiglia a nessuna voce; chi sta fermo non e' mai nuovo, ma se e' identico a un pesce noto
      * e' lui che dorme. Ritorna la voce di ognuno, prima [net] poi [moving], -1 = forse un pesce gia' contato. [lookOf] legge l'aspetto dalla foto
-     * per le voci che non ce l'hanno.
+     * per le voci che non ce l'hanno; [kin] dice quanto il pesce visto e la voce si somigliano in foto, se le hanno tutti e due.
      */
     @Synchronized
-    fun record(pid: Int, net: List<DoubleArray?>, small: Int, resting: List<DoubleArray> = emptyList(), moving: List<DoubleArray?> = emptyList(), apart: Int = 0, lookOf: (File) -> DoubleArray?): List<Int> {
+    fun record(pid: Int, net: List<DoubleArray?>, small: Int, resting: List<DoubleArray> = emptyList(), moving: List<DoubleArray?> = emptyList(), apart: Int = 0, kin: (Int, Int) -> Double? = { _, _ -> null }, lookOf: (File) -> DoubleArray?): List<Int> {
         val t = book.child("$pid"); val now = System.currentTimeMillis(); t.put("tried", now); val seen = net + moving
         val old = known(pid, lookOf); val light = (seen + resting).firstOrNull { it != null }
         val looks = old.map { Look.nearest(it.looks, light) }
-        val who = Look.assign(seen, looks)
+        val pics = Array(seen.size) { i -> Array(old.size) { j -> kin(i, old[j].id) } }
+        // un aspetto vecchio, senza luce, non dice con quale era; una foto riconosciuta dice che e' la stessa
+        val dark = light != null && looks.none { it != null && it.size == light.size && Look.sameLight(it, light) } && pics.none { p -> p.any { it != null && it >= Look.KIN } }
+        fun like(i: Int, j: Int, floor: Double = Look.KIN): Double { val a = seen[i]; val b = looks[j]
+            return pics[i][j]?.takeIf { !dark } ?: if (a == null || b == null) maxOf(Look.KIN, floor) else Look.match(a, b) }
+        val who = Look.assign(seen.size, old.size, Look.KIN) { i, j -> like(i, j) }
         // con una luce mai vista i colori ingannano: prima di dire che un pesce e' nuovo, si va per esclusione tra le voci rimaste
         // e la sagoma vista dal movimento e' ritagliata in un altro modo: lo stesso vale tra lei e una voce della rete
-        val guess = BooleanArray(seen.size); val dark = light != null && looks.none { it != null && it.size == light.size && Look.sameLight(it, light) }   // un aspetto vecchio, senza luce, non dice con quale era
+        val guess = BooleanArray(seen.size) { i -> who[i] >= 0 && old.indices.any { it != who[i] && like(i, it) > like(i, who[i]) - TWIN } }   // tra due che si somigliano non si impara: finirebbero uguali
         fun exclude(from: (Int) -> Boolean, to: (FishStore.Entry) -> Boolean, floor: Double = 0.5) {
             val fish = seen.indices.filter { who[it] < 0 && from(it) }; val left = old.indices.filter { it !in who && to(old[it]) }
-            Look.assign(fish.map { seen[it] }, left.map { looks[it] }, floor).forEachIndexed { i, j -> if (j >= 0) { who[fish[i]] = left[j]; guess[fish[i]] = true } }
+            Look.assign(fish.size, left.size, floor) { i, j -> like(fish[i], left[j], floor) }.forEachIndexed { i, j -> if (j >= 0) { who[fish[i]] = left[j]; guess[fish[i]] = true } }
         }
         if (dark) exclude({ true }, { true }) else { exclude({ it >= net.size }, { true }); exclude({ true }, { it.blind }) }
         val free = old.indices.filter { it !in who && looks[it] != null }
@@ -121,7 +133,7 @@ internal object FishStore {
         // chi manca spiega chi avanza, anche se oggi gli somiglia poco; l'aspetto non si impara ([guess])
         val extra = if (old.isEmpty()) IntRange.EMPTY else net.size - apart until net.size
         // diverso da tutte le voci: e' nuovo, anche se gli altri oggi stanno dietro le rocce
-        fun odd(i: Int) = !dark && seen[i]?.let { s -> looks.all { it != null && Look.match(it, s) < 0.5 } } == true
+        fun odd(i: Int) = !dark && seen[i] != null && old.indices.all { looks[it] != null && like(i, it) < 0.5 }
         exclude({ it !in extra && !odd(it) }, { it.id !in asleep }, UNLIKE)
         val rest = seen.indices.filter { who[it] < 0 }
         val new = rest.filter { odd(it) }.let { o -> o + (rest - o.toSet() - extra.toSet()).take(maxOf(0, seen.size - extra.count() - who.count { it >= 0 } - o.size)) }
@@ -164,22 +176,26 @@ internal object FishStore {
         save()
     }
 
-    private fun remove(pid: Int, t: JSONObject, cls: String) { t.child("fish").remove(cls); t.child("names").remove(cls); file("${pid}_$cls")?.delete() }
+    private fun remove(pid: Int, t: JSONObject, cls: String) {
+        t.child("fish").remove(cls); t.child("names").remove(cls); t.child("pics").remove(cls)
+        file("${pid}_$cls")?.delete(); files("${pid}_${cls}_").forEach { it.delete() }
+    }
 
-    /** Toglie dall'elenco una voce che non e' un pesce o e' un doppione. */
+    /** Toglie dall'elenco una voce che non e' un pesce o e' un doppione. Senza la voce dei piccoli, da qui ogni pesciolino ha la sua. */
     @Synchronized
-    fun drop(pid: Int, cls: Int) { book.optJSONObject("$pid")?.let { remove(pid, it, "$cls"); save() } }
+    fun drop(pid: Int, cls: Int) { book.optJSONObject("$pid")?.let { remove(pid, it, "$cls"); if (cls == SMALL) it.put("cut", 0.0); save() } }
 
     /** Via l'elenco e le foto della vasca. */
     @Synchronized
     fun clear(pid: Int) { book.remove("$pid"); save(); files("${pid}_").forEach { it.delete() } }
 
-    // --- foto: <vasca>_<voce>.jpg, <vasca>_vasca.jpg, e durante un appello new_<percorso>.jpg ---
+    // --- foto: <vasca>_<voce>.jpg la copertina, <vasca>_<voce>_<posa>.jpg, <vasca>_vasca.jpg, e durante un appello new_<percorso>_<posa>.jpg ---
 
     private fun file(name: String) = dir?.let { File(it, "$name.jpg") }
     private fun files(prefix: String): List<File> = dir?.listFiles { f -> f.name.startsWith(prefix) }?.toList() ?: emptyList()
 
-    fun thumb(pid: Int, cls: Int): File? = file("${pid}_$cls")?.takeIf { it.isFile }
+    private fun photo(pid: Int, cls: Int, pose: String) = file("${pid}_$cls" + if (pose == Portrait.COVER) "" else "_$pose")
+    fun thumb(pid: Int, cls: Int, pose: String = Portrait.COVER): File? = photo(pid, cls, pose)?.takeIf { it.isFile }
     fun view(pid: Int): File? = file("${pid}_vasca")?.takeIf { it.isFile }
 
     private fun shoot(name: String, take: (File) -> Unit) {
@@ -188,13 +204,39 @@ internal object FishStore {
         try { take(f) } catch (e: Exception) { Log.w("FishStore", "foto $name: ${e.message}") }
     }
     fun shootTank(pid: Int, take: (File) -> Unit) = shoot("${pid}_vasca", take)
-    fun shootTrack(id: Int, take: (File) -> Unit) = shoot("new_$id", take)
+    fun shootTrack(id: Int, pose: String, take: (File) -> Unit) = shoot("new_${id}_$pose", take)
     fun clearTracks() = files("new_").forEach { it.delete() }
 
-    /** Ogni pesce tiene la foto della prima cattura: [track] e' la foto appena fatta di quello alla voce [id]. */
+    /** Una foto di prima dei voti ne prende uno, o la batterebbe qualunque altra. */
     @Synchronized
-    fun keepPhoto(pid: Int, id: Int, track: Int) {
-        val to = file("${pid}_$id") ?: return; val from = file("new_$track")!!
-        if (!to.exists() && from.exists()) from.copyTo(to)
+    fun rate(pid: Int, id: Int, score: (File) -> Float) {
+        val f = thumb(pid, id) ?: return; val pics = book.child("$pid").child("pics").child("$id")
+        if (!pics.has(Portrait.COVER)) { pics.put(Portrait.COVER, score(f).toDouble()); save() }
+    }
+    /** Tutte le foto del pesce [id]. */
+    fun photos(pid: Int, id: Int) = (listOf(Portrait.COVER) + Portrait.POSES).mapNotNull { thumb(pid, id, it) }
+    /** La foto appena fatta al percorso [track]. */
+    fun trackPhoto(track: Int, pose: String) = file("new_${track}_$pose")?.takeIf { it.isFile }
+
+    /** Il fianco [Portrait.SIDE] del pesce [id] e' quello di [layout]; vero se per lui quello e' l'altro. */
+    @Synchronized
+    fun side(pid: Int, id: Int, layout: FloatArray): Boolean {
+        if (part(pid, "fish")?.has("$id") != true) return false
+        val pics = book.child("$pid").child("pics").child("$id"); val was = pics.optJSONArray("side")
+        if (was == null || was.length() != layout.size) { pics.put("side", JSONArray(layout.map { Math.round(it).toInt() })); save(); return false }
+        return Portrait.turned(FloatArray(was.length()) { was.getInt(it).toFloat() }, layout) < 0
+    }
+
+    /** Ogni pesce tiene la foto piu' bella di ogni posa: quella appena fatta al percorso [track] prende il posto della sua se il voto [score] la batte. Vero se e' cambiata. */
+    @Synchronized
+    fun keepPhoto(pid: Int, id: Int, track: Int, shot: String, score: Float, pose: String = shot): Boolean {
+        if (part(pid, "fish")?.has("$id") != true) return false   // tolto mentre lo si guardava: il numero puo' passare a un altro
+        val to = photo(pid, id, pose) ?: return false; val from = file("new_${track}_$shot")!!
+        val pics = book.child("$pid").child("pics").child("$id")
+        if (!from.exists() || to.exists() && score <= pics.optDouble(pose, 0.0) * Portraits.BETTER) return false
+        val tmp = file("new_tmp")!!   // a disco pieno resta quella di prima
+        try { from.copyTo(tmp, overwrite = true) } catch (e: Exception) { Log.w("FishStore", "foto $pid/$id: ${e.message}"); return false }
+        if (!tmp.renameTo(to)) return false
+        pics.put(pose, Math.round(score * 10) / 10.0); save(); return true
     }
 }

@@ -53,10 +53,16 @@ class FishBookTest {
             return Shot(1000L + n * 28, 1280, 720, (ignoti.map { Pesce(it.cls, it.pan + giro * Math.sin(n * 0.1), it.tilt) } + pesci).filter { Math.abs(it.pan - c.pan) < hf / 2 && Math.abs(it.tilt - c.tilt) < vf / 2 }.map {
                 Seen(it.cls, 0.5f, ((0.5 + (it.pan - c.pan) / hf) * 1280).toFloat(), ((0.5 - (it.tilt - c.tilt) / vf) * 720).toFloat(), 60f, 50f) })
         }
+        /** Di quanti gradi la camera guarda piu' in la' di quanto dichiara; null = non conta. */
+        @Volatile var storta: Double? = null
+        private fun trama(pan: Double) = FloatArray(Motion.W * Motion.H) { val x = Math.floorDiv(it % Motion.W + Math.round(pan * Motion.W / CamPose.now().hfov).toInt(), 8); (x * 7919 + it / Motion.W / 8 * 104729 ushr 3) % 5 * 40f }
+        override fun luma(file: File) = storta?.let { trama(0.0) }
+
         /** Fondo fermo con trama, pesci che nuotano avanti e indietro; i soprammobili stanno fermi. */
         override fun luma(): FloatArray? {
             if (guasto || vuoti > 0) { vuoti--; return null }
             if (lento > 0) Thread.sleep(lento)
+            storta?.let { return trama(cam.pos()[0] + it) }
             val n = scatti++; val c = CamPose.now(); val k = Motion.W / c.hfov
             val dove = (cam.pos()[0] * 2).toInt() * 7919   // ogni direzione ha il suo fondo
             val f = FloatArray(Motion.W * Motion.H) { 90f + ((it + dove) * 2654435 ushr 16) % 7 * 3 }
@@ -132,6 +138,71 @@ class FishBookTest {
     /** Vasca davanti alla camera, gia' salvata e contata. */
     private fun contata(): Int { val id = preferito("A", 0.0); fatto { FishBook.rollCall(id) }; return id }
     private fun treAcquario1() { stanza.pesci.addAll(listOf(Pesce(1, -10.0), Pesce(1, 8.0), Pesce(4, 2.0, 5.0))) }
+
+    @Test fun seLaCameraGuardaStortoSiCorregge() {
+        treAcquario1(); val id = contata()
+        for (s in listOf(5.0, -4.0)) {
+            stanza.storta = s; fatto { FishBook.rollCall(id) }
+            assertEquals("riportata sulla vasca", -s, cam.pos()[0], 1.0)
+        }
+        stanza.storta = 0.0; fatto { FishBook.rollCall(id) }; assertEquals(0.0, cam.pos()[0], 0.1)
+    }
+
+    // --- foto ---
+
+    private fun foto(track: Int, pose: String, testo: String) = FishStore.shootTrack(track, pose) { it.writeText(testo) }
+
+    @Test fun siTieneLaFotoPiuBellaDiOgniPosa() {
+        val pid = preferito("A", 0.0); val id = note(pid, 1)[0]
+        fun tieni(posa: String, testo: String, voto: Float) { foto(7, posa, testo); FishStore.keepPhoto(pid, id, 7, posa, voto) }
+        tieni("c", "prima", 10f); tieni("c", "brutta", 5f); tieni("c", "quasi uguale", 10.5f); assertEquals("prima", FishBook.thumb(pid, id)!!.readText())
+        tieni("c", "bella", 20f); tieni("a", "fianco", 3f); assertEquals("bella", FishBook.thumb(pid, id)!!.readText())
+        assertEquals("fianco", FishBook.thumb(pid, id, "a")!!.readText()); assertNull(FishBook.thumb(pid, id, "b"))
+        assertEquals(20.0, vasca(pid).getJSONObject("pics").getJSONObject("$id").getDouble("c"), 0.01)
+        FishBook.drop(pid, id); assertTrue(dir.listFiles()!!.none { it.name.startsWith("${pid}_$id") }); assertFalse(vasca(pid).getJSONObject("pics").has("$id"))
+    }
+
+    @Test fun unFiancoSiRiconosceAncheUnAltroGiorno() {
+        val pid = preferito("A", 0.0); val id = note(pid, 1)[0]; val a = FloatArray(96) { (it / 3 % 8 - 3.5f) * 20 }; val b = FloatArray(96) { -a[it] }
+        assertFalse(FishStore.side(pid, id, a)); assertFalse(FishStore.side(pid, id, a)); assertTrue("girato dall'altra parte", FishStore.side(pid, id, b))
+        assertFalse("alla pagina non serve", vasca(pid).getJSONObject("pics").getJSONObject("$id").has("side"))
+    }
+
+    @Test fun laFotoVecchiaHaUnVotoComeLeAltre() {
+        val pid = preferito("A", 0.0); val id = note(pid, 1)[0]; File(dir, "${pid}_$id.jpg").writeText("vecchia")
+        FishStore.rate(pid, id) { 38f }; FishStore.rate(pid, id) { 5f }; foto(7, "c", "nuova")
+        assertFalse(FishStore.keepPhoto(pid, id, 7, "c", 40f)); assertTrue(FishStore.keepPhoto(pid, id, 7, "c", 45f))
+    }
+
+    /** Aspetti mescolati nel tempo: il pesce 2 in elenco somiglia anche all'1. Le foto dicono chi e'. */
+    @Test fun leFotoValgonoPiuDegliAspettiImparati() {
+        val pid = preferito("A", 0.0); val misto = DoubleArray(20) { if (it == 1 || it == 2) 0.5 else 0.0 }
+        val (a, b) = FishStore.record(pid, listOf(misto, misto), 0) { null }
+        val kin = { i: Int, id: Int -> if ((i == 0) == (id == b)) 1.0 else 0.4 }   // il primo visto e' b, il secondo a
+        assertEquals(listOf(b, a), FishStore.record(pid, listOf(uno(1), uno(2)), 0, kin = kin) { null })
+        assertEquals(listOf(b), FishStore.record(pid, listOf(uno(1)), 0, kin = kin) { null }); assertEquals(0, voci(pid)[a]!!.getInt("seen"))
+    }
+
+    @Test fun nelDubbioNonSiCambiaLaFoto() {
+        val pid = preferito("A", 0.0); val (a, b) = note(pid, 1, 2); File(dir, "${pid}_$a.jpg").writeText("foto 1 scatto 0"); File(dir, "${pid}_$b.jpg").writeText("foto 2 scatto 0")
+        foto(7, "c", "foto 1 scatto 9"); val chi = Faces(stanza, pid); val f = FishStore.trackPhoto(7, "c")
+        assertTrue(chi.isHim(a, f)); assertFalse(chi.isHim(b, f))
+        File(dir, "${pid}_$b.jpg").writeText("foto 1 scatto 1"); assertFalse("due uguali", Faces(stanza, pid).isHim(a, f)); assertFalse("nemmeno all'altro", Faces(stanza, pid).isHim(b, f))
+    }
+
+    @Test fun toltiIPiccoliOgnunoHaLaSuaVoce() {
+        val pid = preferito("A", 0.0); FishStore.record(pid, listOf(uno(1)), 3) { null }; assertTrue(voci(pid).containsKey(99))
+        FishBook.drop(pid, 99); assertEquals(0f, FishStore.cut(pid)!!, 0f)
+        FishBook.place(pid, Census.Pt(0.0, 0.0), 50.0); assertEquals("resta anche cambiando inquadratura", 0f, FishStore.cut(pid)!!, 0f)
+        val t = Tracks(FishStore.cut(pid)); for (i in 0 until 12) t.add(listOf(Seen(0, 0.8f, 200f + i * 25, 200f, 200f, 100f), Seen(0, 0.8f, 200f + i * 25, 500f, 40f, 20f)), i * 28L)
+        assertEquals(0, t.school().first); assertEquals(2, t.together().size)
+    }
+
+    @Test fun chiEToltoMentreLoSiGuardaNonTorna() {
+        val pid = preferito("A", 0.0); val id = note(pid, 1)[0]; FishBook.drop(pid, id)
+        foto(7, "c", "di un altro"); assertFalse(FishStore.keepPhoto(pid, id, 7, "c", 40f)); assertFalse(FishStore.side(pid, id, FloatArray(96)))
+        assertNull(FishBook.thumb(pid, id)); FishBook.forget(pid); FishStore.keepPhoto(pid, id, 7, "c", 40f); assertNull("la vasca non rinasce", vasca(pid))
+    }
 
     // --- pesce indicato col dito ---
 

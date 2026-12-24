@@ -18,8 +18,8 @@ android {
         applicationId = "com.h96.hwstream"
         minSdk = 24
         targetSdk = 30       // evita restrizioni foreground/boot di API 31+ sulle TV box
-        versionCode = 13
-        versionName = "0.5.8"
+        versionCode = 14
+        versionName = "0.5.9"
         // Config privata/opzionale da local.properties (mai nel repo), vedi README
         fun prop(k: String) = "\"" + localProps.getProperty(k, "").replace("\\", "\\\\").replace("\"", "\\\"") + "\""
         buildConfigField("String", "ADMIN_EMAIL", prop("admin.email"))

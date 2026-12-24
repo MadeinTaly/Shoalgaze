@@ -23,10 +23,22 @@ internal interface FishEyes {
     fun near(f: Seen): Shot?
     /** Cio' che si muove nell'ultima immagine a camera ferma ([Movers]), o in quella piu' vicina al fotogramma [seq], anche se la rete non sa che e' un pesce. */
     fun movers(seq: Long? = null): Shot? = Shot(-1, 0, 0, emptyList())
+    /** Le immagini da passare a [movers]: quelle dopo il fotogramma [after], mentre la rete ha guardato solo [now]. */
+    fun pictures(after: Long, now: Long): List<Long> = listOf(now)
     /** Luminanza per [Motion], null se manca. */
     fun luma(): FloatArray?
+    /** La stessa di una miniatura salvata da [view]. */
+    fun luma(file: File): FloatArray? = null
     /** Salva in [file] la foto del pesce [f] dal fotogramma attuale. */
     fun photo(file: File, f: Seen, w: Int, h: Int)
+    /** Quanto verrebbe bella ([Portrait.score]). */
+    fun beauty(f: Seen, w: Int, h: Int, others: List<Seen> = emptyList()): Float = f.s
+    /** La stessa di una foto salvata. */
+    fun beauty(file: File): Float = 0f
+    /** Cio' che si riconosce in una foto salvata, null se non si legge. */
+    fun sketch(file: File): Portrait.Sketch? = look(file)?.let { Portrait.Sketch(it, null) }
+    /** Dove ha i colori ([Portrait.layout]): dice da che parte e' girato. */
+    fun layout(f: Seen, w: Int, h: Int): FloatArray? = null
     /** L'aspetto ([Look]) in una foto salvata, null se non si legge. */
     fun look(file: File): DoubleArray?
     /** L'aspetto del pesce [f] nell'ultimo [shot], largo [w] e alto [h]; null se l'immagine manca. */
@@ -98,6 +110,8 @@ internal object NpuEyes : FishEyes {
         return s
     }
 
+    override fun pictures(after: Long, now: Long) = Movers.live.since(after)
+
     override fun near(f: Seen): Shot? {
         val g = UvcNative.nativeTrackGrab(-1); if (g < 0) return null
         frame = UvcNative.latestFrame()
@@ -111,6 +125,25 @@ internal object NpuEyes : FishEyes {
     override fun luma(): FloatArray? = UvcNative.latestFrame()?.let { f ->
         val w = Math.round(Math.sqrt(f.size / 2 * 16 / 9.0)).toInt(); Motion.luma(f, w, w * 9 / 16) }
 
+    override fun luma(file: File): FloatArray? = BitmapFactory.decodeFile(file.path)?.let { b ->
+        val px = IntArray(Motion.W * Motion.H); Bitmap.createScaledBitmap(b, Motion.W, Motion.H, true).getPixels(px, 0, Motion.W, 0, 0, Motion.W, Motion.H)
+        FloatArray(px.size) { val p = px[it]; 0.3f * (p shr 16 and 255) + 0.59f * (p shr 8 and 255) + 0.11f * (p and 255) } }
+
+    override fun beauty(f: Seen, w: Int, h: Int, others: List<Seen>) = frame?.let { Portrait.score(it, w, h, f, others) } ?: 0f
+
+    override fun beauty(file: File) = pixels(file) { yuv, w, h -> Portrait.score(yuv, w, h, Portrait.inside(w, h)) } ?: 0f
+    override fun sketch(file: File) = look(file)?.let { l -> Portrait.Sketch(l, pixels(file) { yuv, w, h -> Portrait.layout(yuv, w, h, Portrait.inside(w, h)) }) }
+
+    /** Una foto salvata, di nuovo in YUY2 come i fotogrammi. */
+    private fun <T> pixels(file: File, use: (ByteArray, Int, Int) -> T): T? = BitmapFactory.decodeFile(file.path)?.let { b ->
+        val w = b.width and 1.inv(); val h = b.height; val px = IntArray(w * h); b.getPixels(px, 0, w, 0, 0, w, h); val o = ByteArray(w * h * 2)
+        for (i in px.indices) { val r = px[i] shr 16 and 255; val g = px[i] shr 8 and 255; val u = px[i] and 255
+            o[i * 2] = (0.299 * r + 0.587 * g + 0.114 * u).toInt().toByte()
+            o[i * 2 + 1] = (if (i % 2 == 0) 128 - 0.169 * r - 0.331 * g + 0.5 * u else 128 + 0.5 * r - 0.419 * g - 0.081 * u).toInt().coerceIn(0, 255).toByte() }
+        use(o, w, h) }
+
+    override fun layout(f: Seen, w: Int, h: Int) = frame?.let { Portrait.layout(it, w, h, f) }
+
     override fun photo(file: File, f: Seen, w: Int, h: Int) {
         val yuv = frame ?: return
         if (yuv.size != w * h * 2) return
@@ -118,7 +151,7 @@ internal object NpuEyes : FishEyes {
         val l = (f.x - half).toInt().coerceIn(0, w - 2) and 1.inv()   // YUY2: due pixel per gruppo
         val t = (f.y - half).toInt().coerceIn(0, h - 2)
         val r = (f.x + half).toInt().coerceIn(l + 2, w); val b = (f.y + half).toInt().coerceIn(t + 2, h)
-        FileOutputStream(file).use { YuvImage(yuv, ImageFormat.YUY2, w, h, null).compressToJpeg(Rect(l, t, r, b), 85, it) }
+        FileOutputStream(file).use { YuvImage(yuv, ImageFormat.YUY2, w, h, null).compressToJpeg(Rect(l, t, r, b), 92, it) }
     }
 
     override fun look(file: File): DoubleArray? = BitmapFactory.decodeFile(file.path)?.let { b ->

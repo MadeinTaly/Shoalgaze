@@ -21,7 +21,7 @@ internal class TankFinder(private val job: FishBook.Job) {
 
     private fun found(c: Census.Pt) {
         val t = Census.Spot(FishBook.addTank(c), c.pan, c.tilt, Census.FRAME)
-        FishBook.place(t.id, c, Census.FRAME); tanks.add(t); fresh.add(t); job.progress("found", tanks.size)
+        FishBook.place(t.id, c, Census.FRAME, shoot = false); tanks.add(t); fresh.add(t); job.progress("found", tanks.size)
     }
 
     private fun search() {

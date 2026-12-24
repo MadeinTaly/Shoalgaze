@@ -13,7 +13,8 @@ the fish you tap and keeps a roll call of who lives where.
 - **Pan, tilt, zoom**: joystick, pinch, tap to center, saved positions with an automatic tour.
 - **Follow a subject**: tap it and the camera keeps it framed (Rockchip NPU required).
 - **Tanks and roll call** *(experimental)*: finds the tanks by the movement of the fish, then keeps a
-  list with a photo and a name for each one. Fish hidden behind rocks stay on the list as not seen.
+  list with a name and the best photos of each one: a cover, both sides and the front. Schools of small
+  fish are counted as a group. Fish hidden behind rocks stay on the list as not seen.
 - **Always on**: starts at boot, reopens the camera when it drops, stops when nobody is watching.
 - **Permissions per user**, when you put it behind a proxy with login. Any provider works.
 - **Home Assistant** switches in the page, optional.

@@ -21,6 +21,35 @@ class MoversTest {
         assertEquals(listOf(640f), s.fish(rete.fish().map { it.first }).map { it.last.y })
     }
 
+    /** La rete guarda uno sguardo su tre: chi incrocia un attimo un suo pesce resta un altro pesce. */
+    @Test fun chiIncrociaUnPesceDellaReteNonSparisce() {
+        val s = Movers.Strangers(); val rete = Tracks()
+        for (i in 0 until 60) { val net = if (i % 3 == 0) rete.add(listOf(Seen(0, 0.8f, 640f + i, 300f, 60f, 60f)), i * 11L) else emptyList()
+            s.add(Shot(i * 11L, 1280, 720, listOf(sagoma(100f + i * 19, 300f))), net, { null }) { _, _ -> } }
+        assertEquals(1, s.fish(rete.fish().map { it.first }).size)
+    }
+
+    /** Otto pesciolini che cambiano posto a ogni sguardo: nessuno si segue, ma insieme se ne vedono otto. */
+    @Test fun ilBrancoSiContaTuttoInsieme() {
+        val r = java.util.Random(7); val s = Movers.Strangers(); val rete = Tracks()
+        for (i in 0 until 40) { val grande = Seen(0, 0.8f, 200f + i * 5, 200f, 180f, 180f)
+            val net = if (i % 3 == 0) rete.add(listOf(grande), i * 11L) else emptyList()
+            val branco = (0..7).map { Seen(-1, 0.5f, 60f + r.nextInt(1160), 340f + it * 45, 48f, 20f) }
+            s.add(Shot(i * 11L, 1280, 720, branco + Seen(-1, 0.5f, grande.x + 60, 230f, 40f, 40f) + Seen(-1, 0.5f, 1240f, 60f, 40f, 40f)), net, { null }) { _, _ -> } }
+        assertEquals("senza la pinna del grande e senza la pompa", 8, s.shoal(90f, rete.fish().map { it.first }))
+    }
+
+    @Test fun ilBrancoSiContaAncheSeIlVideoSiBlocca() {
+        val r = java.util.Random(7); val s = Movers.Strangers()
+        for (i in 0 until 40) s.add(Shot(i * 11L, 1280, 720, if (i % 10 < 6) emptyList() else (0..6).map { Seen(-1, 0.5f, 60f + r.nextInt(1160), 200f + it * 60, 48f, 20f) }), emptyList(), { null }) { _, _ -> }
+        assertEquals(7, s.shoal(90f, emptyList()))
+    }
+
+    @Test fun iPezziDiUnPesceScuroNonSonoUnBranco() {
+        val s = Movers.Strangers(); for (i in 0 until 40) s.add(Shot(i * 11L, 1280, 720, (0 until if (i % 4 == 0) 5 else 1).map { Seen(-1, 0.5f, 100f + i * 25 + it * 50, 400f + it * 30, 45f, 30f) }), emptyList(), { null }) { _, _ -> }
+        assertEquals(0, s.shoal(90f, emptyList())); assertEquals(0, Movers.Strangers().shoal(90f, emptyList()))
+    }
+
     @Test fun chiPassaDavantiAlVetroNonEUnPesce() {
         val s = Movers.Strangers(); for (i in 0 until 12) s.add(Shot(i * 28L, 1280, 720, listOf(Seen(-1, 0.5f, 200f + i * 80, 360f, 220f, 420f))), emptyList(), { null }) { _, _ -> }
         assertTrue(s.fish().isEmpty())
@@ -30,6 +59,11 @@ class MoversTest {
         val m = Movers(); for (i in 1..20) m.add(i * 11L, FloatArray(Motion.W * Motion.H) { 90f }, ByteArray(1))
         assertEquals(187L, m.last(1280, 720, 190)!!.first.seq); assertEquals(220L, m.last(1280, 720)!!.first.seq)
         assertEquals("gli originali vecchi non ci sono piu'", 154L, m.last(1280, 720, 0)!!.first.seq)
+    }
+
+    @Test fun leImmaginiArrivateDopo() {
+        val m = Movers(); for (i in 1..20) m.add(i * 11L, FloatArray(Motion.W * Motion.H) { 90f }, ByteArray(1))
+        assertEquals(listOf(209L, 220L), m.since(198)); assertEquals("solo quelle intere", 7, m.since(-1).size); assertTrue(m.since(220).isEmpty())
     }
 
     private val fondo = FloatArray(Motion.W * Motion.H) { 60f + (it % Motion.W / 20 % 2) * 60 }

@@ -26,11 +26,15 @@ object FishBook {
     private const val TWIN_MS = 1500L     // infine va bene un suo gemello
     private const val STILL_DEG = 0.8     // quanto attorno a un oggetto fermo non si guarda
     private const val POINTED = 9998      // nome della foto provvisoria del pesce indicato col dito
+    private const val CLOSE = 9997        // e di quelle fatte in primo piano
     private const val STRANGER = 5000     // da qui, quelle dei pesci che la rete non vede
     private const val FRAME_W = 1280.0; private const val FRAME_H = 720.0
     private const val FINE_EVERY = 5      // cercandone uno: sguardi rapidi per i grandi, ogni tanto uno a tutti
     private const val LOOK_PAUSE = 10L    // tra due fotogrammi dell'appello: appena il tempo di lasciare la NPU a chi la chiede
     private const val FIND_PAUSE = 10L    // cercando un pesce si guarda quasi di continuo: appena passa va preso
+    private const val SLIP = 1.0          // gradi fuori posto oltre i quali si riporta la camera sulla vasca: sotto e' il gioco dei motori
+    private const val LATE = 3000L        // appena accesa la camera si assesta da sola dopo la correzione: si riguarda
+    private const val ALIKE = 0.3         // quanto l'immagine deve somigliare alla miniatura per fidarsi dello spostamento misurato
     private const val MISSED_MAX = 5      // immagini perse prima di rinunciare a una vasca
     private const val IDLE = -1; private const val CENSUS = -3
 
@@ -62,7 +66,7 @@ object FishBook {
 
     // --- archivio ---
 
-    fun thumb(pid: Int, cls: Int): File? = FishStore.thumb(pid, cls)
+    fun thumb(pid: Int, cls: Int, pose: String = Portrait.COVER): File? = FishStore.thumb(pid, cls, pose)
     fun view(pid: Int): File? = FishStore.view(pid)
     fun rename(pid: Int, cls: Int, name: String?) { FishStore.rename(pid, cls, name); changed() }
     fun drop(pid: Int, cls: Int) { FishStore.drop(pid, cls); changed() }
@@ -93,11 +97,12 @@ object FishBook {
         PtzController.presetAdd(Census.nextName(presets().map { it.optString("name") }), units(at.pan), units(at.tilt), 0).let { it.getJSONObject(it.length() - 1).optInt("id") }.also { FishStore.setTank(it) }
 
     /** La vasca [pid] sta in [at]: aggiorna posizione e miniatura. */
-    internal fun place(pid: Int, at: Census.Pt, hfov: Double) = place(pid, at, CamPose.zoomFor(hfov))
-    private fun place(pid: Int, at: Census.Pt, zoom: Int) {
+    internal fun place(pid: Int, at: Census.Pt, hfov: Double, shoot: Boolean = true) = place(pid, at, CamPose.zoomFor(hfov), shoot)
+    /** [shoot] falso: la camera non e' ancora li', e la miniatura deve mostrare proprio quella inquadratura ([Job.align]). */
+    private fun place(pid: Int, at: Census.Pt, zoom: Int, shoot: Boolean = true) {
         PtzController.presetMove(pid, units(at.pan), units(at.tilt), zoom)
-        FishStore.cut(pid, null)   // cambiano le taglie in px
-        FishStore.shootTank(pid, eyes::view)
+        if (FishStore.cut(pid) != 0f) FishStore.cut(pid, null)   // cambiano le taglie in px
+        if (shoot) FishStore.shootTank(pid, eyes::view)
         changed("moved" to true)
     }
 
@@ -114,7 +119,7 @@ object FishBook {
             val look = eyes.picked(f, w, h) ?: return
             val (id, was) = FishStore.point(pid, look, blind) { eyes.look(it) }; val new = was == null
             hand = Hand(pid, id, look, blind, was)
-            FishStore.shootTrack(POINTED) { eyes.photo(it, f, w, h) }; FishStore.keepPhoto(pid, id, POINTED)
+            Portraits(eyes).run { offer(POINTED, f, w, h); if (new || thumb(pid, id) == null) keep(pid, id, POINTED) }   // l'utente puo' ancora dire che e' un altro
             Log.i(TAG, "indicato col dito: vasca $pid, voce $id${if (new) " nuova" else ""}${if (blind) ", ignoto alla rete" else ""}")
             changed("picked" to JSONObject().put("tank", pid).put("id", id).put("new", new))
         } catch (e: Exception) { Log.e(TAG, "pesce indicato", e) }   // l'inseguimento prosegue comunque
@@ -129,7 +134,7 @@ object FishBook {
         val h = hand?.takeIf { it.pid == pid && it.id == id } ?: return
         val now = FishStore.split(pid, id, h.was ?: return, h.look, h.blind) ?: return
         hand = null
-        FishStore.keepPhoto(pid, now, POINTED)
+        FishStore.keepPhoto(pid, now, POINTED, Portrait.COVER, 0f)
         changed("picked" to JSONObject().put("tank", pid).put("id", now).put("new", true))
     }
 
@@ -165,15 +170,18 @@ object FishBook {
         private fun own(pid: Int, take: () -> Shot?): Shot? {
             val s = synchronized(Tracker.npu) { check(); take() }
             check(); if (s == null) return null
-            val c = CamPose.now(); val all = spots().filter { it.id == pid || FishStore.isTank(it.id) }
+            val c = seat ?: CamPose.now(); val all = spots().filter { it.id == pid || FishStore.isTank(it.id) }
             val own = s.fish.filter { f -> Census.nearest(all, c.at(f.x / s.w.toDouble(), f.y / s.h.toDouble()))?.id == pid }
             return Shot(s.seq, s.w, s.h, Roster.noMirror(own) { eyes.look(it, s.w, s.h) })
         }
 
+        /** Dove guarda davvero dopo una correzione di [align]: quello che dichiara la camera non vale. */
+        private var seat: CamPose.Pose? = null
+
         /** Va alla vasca [pid]; false se la camera non ci arriva. [quick]: si guarda appena arrivata, senza aspettare che si assesti. */
         fun go(pid: Int, quick: Boolean = false): Boolean {
             check()                        // il tocco che ci ha fermati puo' aver gia' avviato un inseguimento
-            Tracker.stop()
+            Tracker.stop(); seat = null
             if (!eyes.ready()) return false
             StreamGate.keep(30_000); check()
             if (isAt(pid, quick)) return true
@@ -188,6 +196,31 @@ object FishBook {
                 Log.w(TAG, "la camera non si e' mossa: riprovo")
             }
             throw Stopped("la camera non si muove")
+        }
+
+        /**
+         * A volte, soprattutto dopo un'accensione, la camera dichiara il bersaglio ma guarda qualche grado piu' in la' e i pesci di
+         * un lato restano fuori: si confronta con la miniatura della vasca [pid] e si corregge.
+         */
+        fun align(pid: Int) {
+            val want = FishStore.view(pid)?.let { eyes.luma(it) } ?: return; val t = spots().firstOrNull { it.id == pid } ?: return
+            fun slip(): Census.Pt? { val (dx, dy, like) = Motion.shift(want, eyes.luma() ?: return null); val f = CamPose.now().hfov
+                return if (like < ALIKE) null else Census.Pt(dx * f, -dy * f * 9 / 16) }
+            for (i in 0..2) {
+                if (i > 0) pause(LATE)
+                var off = slip() ?: return
+                for (k in 0..4) {   // a volte si dice ferma e sta ancora girando: vale quando due misure concordano
+                    if (Math.hypot(off.pan, off.tilt) < SLIP) return
+                    pause(500); check(); val now = slip() ?: return; val still = Census.dist(now, off) < SLIP / 2
+                    off = now; if (still) break else if (k == 4) return
+                }
+                if (Math.hypot(off.pan, off.tilt) < SLIP) return
+                val c = CamPose.now(); val right = off.pan; val up = off.tilt
+                Log.w(TAG, "vasca $pid: inquadratura fuori di %.1f e %.1f gradi, correggo".format(java.util.Locale.US, right, up))
+                val at = Census.Pt(c.pan + right, c.tilt + up)
+                if (!synchronized(FishBook) { check(); PtzController.setAbsolute(units(at.pan), units(at.tilt), Math.round(c.zoom).toInt()) } || !settle()) return
+                seat = CamPose.Pose(0, t.pan, t.tilt, c.zoom)
+            }
         }
 
         /** La stessa scena: misurato, vasche diverse arrivano a 0,62. */
@@ -207,7 +240,7 @@ object FishBook {
         }
 
         fun point(at: Census.Pt, hfov: Double) {
-            StreamGate.keep(30_000); check()
+            StreamGate.keep(30_000); check(); seat = null
             repeat(3) { if (PtzController.setAbsolute(units(at.pan), units(at.tilt), CamPose.zoomFor(hfov)) && settle()) return }
             throw Stopped("la camera non si ferma")
         }
@@ -302,10 +335,11 @@ object FishBook {
     private fun call(job: Job, pid: Int, label: String) {
         job.progress("fishing", label)
         if (!job.go(pid)) return
-        val tracks = Tracks(FishStore.cut(pid)); var missed = 0; var count = 0; var seq = -1L; var frames = 0
+        job.align(pid)
+        val tracks = Tracks(FishStore.cut(pid)); var missed = 0; var count = 0; var seq = -1L; var frames = 0; var moved = -1L; var looks = 0
         val start = System.currentTimeMillis(); var grown = start; var told = 0L
         val known = FishStore.fish(pid); val all = known.sumOf { it.n }
-        val blind = known.filter { it.blind }.map { it.id }; val met = mutableSetOf<Int>(); val strangers = Movers.Strangers()
+        val blind = known.filter { it.blind }.map { it.id }; val met = mutableSetOf<Int>(); val strangers = Movers.Strangers(); val photos = Portraits(eyes)
         FishStore.clearTracks()
         try {
             if (view(pid) == null) FishStore.shootTank(pid, eyes::view)
@@ -315,10 +349,15 @@ object FishBook {
                 if (s.seq == seq) { job.pause(LOOK_PAUSE); continue }   // il video e' fermo: la stessa immagine non dice niente di nuovo
                 seq = s.seq; missed = 0; frames++
                 val here = tracks.add(s.fish, s.seq) { eyes.look(it, s.w, s.h) }
-                for ((t, f) in here) if (f.s > t.best + 0.03f) { t.best = f.s; FishStore.shootTrack(t.id) { eyes.photo(it, f, s.w, s.h) } }
-                job.movers(pid, s.seq)?.let { m ->   // lo stesso istante della rete, o un pesce che nuota sembrerebbe due
-                    strangers.add(m, here, { eyes.look(it, m.w, m.h) }) { t, f -> FishStore.shootTrack(STRANGER + t.id) { eyes.photo(it, f, m.w, m.h) } }
-                    if (met.size < blind.size) met += blind.filter { moving(Shot(m.seq, m.w, m.h, m.fish.filter { f -> s.fish.none { Movers.same(it, f) } }), known.filter { it.id != FishStore.SMALL }, it) != null }
+                for ((t, f) in here) { t.best = maxOf(t.best, f.s); photos.offer(t.id, f, s.w, s.h, s.fish, t.look) }
+                // tutte le immagini arrivate mentre la rete lavorava: con una sola a sguardo un pesce veloce non si riesce a seguire
+                if (s.seq < moved) moved = -1   // la camera e' ripartita da zero
+                val pics = eyes.pictures(moved, s.seq); val same = pics.minByOrNull { Math.abs(it - s.seq) }
+                for (q in pics) job.movers(pid, q)?.let { m ->
+                    moved = q; looks++
+                    // la rete ha guardato solo quell'istante: altrove un pesce che nuota sembrerebbe due
+                    strangers.add(m, if (q == same) here else emptyList(), { eyes.look(it, m.w, m.h) }) { t, f -> if (t.roams) photos.offer(STRANGER + t.id, f, m.w, m.h, m.fish, t.look) }
+                    if (q == same && met.size < blind.size) met += blind.filter { moving(Shot(m.seq, m.w, m.h, m.fish.filter { f -> s.fish.none { Movers.same(it, f) } }), known.filter { it.id != FishStore.SMALL }, it) != null }
                 }
                 val now = System.currentTimeMillis()
                 if (now - told > stayMs / 50) {
@@ -329,9 +368,9 @@ object FishBook {
                 job.pause(LOOK_PAUSE)
             }
         } finally {   // anche se interrotto: quel che si e' visto vale
-            Log.i(TAG, "vasca $pid: $frames fotogrammi in ${(System.currentTimeMillis() - start) / 1000} s")
+            Log.i(TAG, "vasca $pid: $frames fotogrammi e $looks sguardi al movimento in ${(System.currentTimeMillis() - start) / 1000} s")
             if (exists(pid)) {
-                record(pid, tracks, strangers, job.live)
+                record(pid, tracks, strangers, photos, job.live)
                 FishStore.saw(pid, met)
             } else FishStore.clear(pid)   // cancellata mentre si guardava
             FishStore.clearTracks()
@@ -340,20 +379,28 @@ object FishBook {
 
     /** I pesci dell'appello: visti dalla rete, solo dal movimento, e quanti piccoli in branco (con la foto di uno). */
     private fun seen(tracks: Tracks, strangers: Movers.Strangers): Triple<List<Tracks.Track>, List<Tracks.Track>, Pair<Int, Int?>> {
-        val (n, best) = tracks.school()
-        val (one, more) = strangers.fish(tracks.fish().map { it.first }).partition { it.size >= tracks.edge }
-        return Triple(tracks.together(), one, n + more.size to (best?.id ?: more.firstOrNull()?.let { STRANGER + it.id }))
+        val (n, best) = tracks.school(); val net = tracks.fish().map { it.first }
+        val (one, more) = strangers.fish(net).partition { it.size >= tracks.edge }
+        val shoal = strangers.shoal(tracks.edge, net)   // senza un branco, cio' che si muove di piccolo sono bolle e pezzi di pesce
+        return Triple(tracks.together(), one, (if (shoal == 0) n else maxOf(n + more.size, shoal)) to (best?.id ?: more.firstOrNull()?.let { STRANGER + it.id }))
     }
 
-    private fun record(pid: Int, tracks: Tracks, strangers: Movers.Strangers, whole: Boolean) {
+    private fun record(pid: Int, tracks: Tracks, strangers: Movers.Strangers, photos: Portraits, whole: Boolean) {
         val (seen, moving, school) = seen(tracks, strangers); val (small, photo) = school
-        val ids = FishStore.record(pid, seen.map { it.look }, small, tracks.resting(), moving.map { it.look }, tracks.apart) { eyes.look(it) }
+        val faces = Faces(eyes, pid); val who = seen.map { it.id } + moving.map { STRANGER + it.id }
+        fun kin(i: Int, id: Int) = (listOf(Portrait.COVER) + Portrait.POSES).mapNotNull { faces.like(id, FishStore.trackPhoto(who[i], it)) }.maxOrNull()
+        val ids = FishStore.record(pid, seen.map { it.look }, small, tracks.resting(), moving.map { it.look }, tracks.apart, ::kin) { eyes.look(it) }
         if (whole && tracks.edge > 0) FishStore.cut(pid, tracks.edge)
-        ids.forEachIndexed { i, id -> if (id >= 0) FishStore.keepPhoto(pid, id, if (i < seen.size) seen[i].id else STRANGER + moving[i - seen.size].id) }
-        if (small > 0 && photo != null) FishStore.keepPhoto(pid, FishStore.SMALL, photo)
+        ids.forEachIndexed { i, id -> if (id >= 0) photos.keep(pid, id, who[i], faces) }
+        if (small > 0 && photo != null) photos.keep(pid, FishStore.SMALL, photo)
         spots().firstOrNull { it.id == pid }?.let { t -> FishStore.still(pid, tracks.still().map { CamPose.Pose(0, t.pan, t.tilt, CamPose.zoomFor(t.hfov).toDouble()).at(it.x / FRAME_W, it.y / FRAME_H) }) }
         if (!exists(pid)) FishStore.clear(pid)   // cancellata proprio adesso
         Log.i(TAG, "vasca $pid: ${seen.size} pesci dalla rete e ${moving.size} dal movimento (voci $ids), $small piccoli")
+    }
+
+    /** In primo piano vengono le foto migliori: mentre si segue il pesce [id] si tengono, se e' di sicuro lui. */
+    private fun portray(photos: Portraits, faces: Faces, pid: Int, id: Int, b: Seen, w: Int, h: Int) {
+        photos.offer(CLOSE, b, w, h, zoom = CamPose.ago(Recenter.DELAY).hfov); if (photos.keep(pid, id, CLOSE, faces)) changed()
     }
 
     /** Va all'acquario [pid], aspetta il pesce alla voce [id] e lo segue in primo piano. Se lo perde ricomincia, finche' l'utente non ferma. */
@@ -388,11 +435,11 @@ object FishBook {
                 }
                 if (hit != null) {
                     Log.i(TAG, "pesce $id trovato: ${start - asked} ms per arrivare, ${System.currentTimeMillis() - start} ms e $n sguardi")
-                    val gd = guard; val f = hit
+                    val gd = guard; val f = hit; val photos = Portraits(eyes); val faces = Faces(eyes, pid)
                     synchronized(FishBook) {
                         job.check()
                         Tracker.start(f.x.toDouble() / s.w, f.y.toDouble() / s.h, s.seq, close = since == null || Tracker.mode == 1,
-                            other = gd?.let { { b, w, h -> it.other(eyes.live(b, w, h)) } }) { gen == job.g && find(pid, id, job.g) }
+                            other = gd?.let { { b, w, h -> val l = eyes.live(b, w, h); it.other(l).also { no -> if (!no) portray(photos, faces, pid, id, b, w, h) } } }) { gen == job.g && find(pid, id, job.g) }
                     }
                     return@work
                 }

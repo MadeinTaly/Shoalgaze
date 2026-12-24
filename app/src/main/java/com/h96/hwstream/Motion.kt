@@ -88,6 +88,29 @@ internal class Motion {
             return at((x0 * W).toInt() downTo 3) to at((x1 * W).toInt() until W - 3)
         }
 
+        /**
+         * Di quanto [b] e' spostata rispetto ad [a], in quote di quadro, e quanto si somigliano (fino a 1). Dai contorni: la luce puo'
+         * essere cambiata. Misurato su tre vasche: la stessa 0,39-0,67 anche a giorni di distanza, un'altra al massimo 0,18.
+         */
+        fun shift(a: FloatArray, b: FloatArray): Triple<Double, Double, Double> {
+            val w = W / 2; val h = H / 2
+            fun edges(f: FloatArray): FloatArray {
+                val s = FloatArray(w * h) { val i = it / w * 2 * W + it % w * 2; (f[i] + f[i + 1] + f[i + W] + f[i + W + 1]) / 4 }
+                val e = FloatArray(w * h) { val x = it % w; val y = it / w
+                    if (x == 0 || y == 0 || x == w - 1 || y == h - 1) 0f else minOf(40f, Math.abs(s[it + 1] - s[it - 1]) + Math.abs(s[it + w] - s[it - w])) }
+                val m = e.average().toFloat(); return FloatArray(e.size) { e[it] - m }
+            }
+            val p = edges(a); val q = edges(b); var best = Triple(0.0, 0.0, 0.0)
+            for (dy in -h / 6..h / 6) for (dx in -w / 4..w / 4) {
+                var ab = 0f; var aa = 1f; var bb = 1f
+                for (y in maxOf(0, -dy) until minOf(h, h - dy)) for (x in maxOf(0, -dx) until minOf(w, w - dx)) {
+                    val u = p[y * w + x]; val v = q[(y + dy) * w + x + dx]; ab += u * v; aa += u * u; bb += v * v }
+                val like = ab / Math.sqrt(aa.toDouble() * bb)
+                if (like > best.third) best = Triple(dx.toDouble() / w, dy.toDouble() / h, like)
+            }
+            return best
+        }
+
         const val W = 320; const val H = 180
         private const val BACK = 2
         private const val CW = 32; private const val CH = 18

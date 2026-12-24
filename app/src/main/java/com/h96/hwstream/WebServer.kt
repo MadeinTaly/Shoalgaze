@@ -199,7 +199,7 @@ class WebServer(
     /** Foto di un tipo di pesce in un acquario (?p=posizione&c=tipo), o dell'acquario se manca c. */
     private fun serveThumb(session: IHTTPSession): Response {
         val p = session.params()
-        val f = (p.int("p") ?: -1).let { id -> p.int("c")?.let { FishBook.thumb(id, it) } ?: if (p.containsKey("c")) null else FishBook.view(id) } ?: return text(Status.NOT_FOUND, "404")
+        val f = (p.int("p") ?: -1).let { id -> p.int("c")?.let { FishBook.thumb(id, it, p["s"]?.takeIf { s -> s in Portrait.POSES } ?: Portrait.COVER) } ?: if (p.containsKey("c")) null else FishBook.view(id) } ?: return text(Status.NOT_FOUND, "404")
         return newFixedLengthResponse(Status.OK, "image/jpeg", f.inputStream(), f.length())
             .apply { addHeader("Cache-Control", "max-age=86400") }   // la pagina cambia URL a ogni appello
     }

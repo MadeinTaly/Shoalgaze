@@ -52,4 +52,13 @@ class MotionTest {
     @Test fun senzaVetriNonSiInventa() {
         val (l, r) = Motion.sides(vasca(-1, Motion.W), 0.42, 0.6, 0.3, 0.7); assertNull(l); assertNull(r)
     }
+
+    @Test fun loSpostamentoSiMisuraAncheConUnAltraLuce() {
+        val r = java.util.Random(5); val muro = Array(60) { FloatArray(120) { r.nextInt(200).toFloat() } }
+        fun vista(dx: Int, dy: Int, luce: Float = 1f) = FloatArray(Motion.W * Motion.H) { muro[(it / Motion.W + 80 - dy) / 8][(it % Motion.W + 200 - dx) / 8] * luce }
+        val (x, y, like) = Motion.shift(vista(0, 0), vista(34, -10, 0.7f))
+        assertEquals(34.0 / Motion.W, x, 0.01); assertEquals(-10.0 / Motion.H, y, 0.02); assertTrue("$like", like > 0.8)
+        val altro = FloatArray(Motion.W * Motion.H) { r.nextInt(200).toFloat() }
+        assertTrue("scena diversa", Motion.shift(vista(0, 0), altro).third < 0.3)
+    }
 }
