@@ -8,6 +8,14 @@ Point a USB PTZ camera at your aquariums and watch your fish from any browser. S
 Android device with a USB host port into a camera server that finds the tanks in the room, follows
 the fish you tap and keeps a roll call of who lives where.
 
+<p align="center"><img src="docs/live.png" width="760" alt="Full screen view of a reef tank in the evening, with the camera controls around it"></p>
+<p align="center">
+<img src="docs/roll-call.png" width="230" alt="Roll call of a reef tank on a phone: a photo for each fish and one marked as not seen">
+<img src="docs/discus.jpg" width="520" alt="Five discus and small tetras seen by the camera">
+</p>
+
+Real tanks, seen by the camera used for development.
+
 - **Live video**: hardware H.265 or H.264 decoded in the browser, MJPEG as a fallback, bitrate that
   adapts to each viewer.
 - **Lit by your tank**: the page is water, drawn in WebGL and coloured by what the camera sees. A 3D shoal of
